@@ -39,7 +39,7 @@ const readingTime = formatReadingTime(post.readingTime);
     >
       {post.title}
     </h2>
-    <p class="text-slate-600">{post.excerpt}</p>
+    {post.excerpt && <p class="text-slate-600">{post.excerpt}</p>}
     <div class="flex items-center gap-2 text-sm text-slate-500">
       {post.author && <span>{post.author.name}</span>}
       <span aria-hidden="true">·</span>

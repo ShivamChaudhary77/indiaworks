@@ -1,6 +1,7 @@
 import type { BlogPost, FeaturedImage } from '../../types/content';
 import { mockAuthors } from './authors';
 import { mockCategories } from './categories';
+import { mockFaqs } from './faqs';
 import { normalizeSEO } from '../../lib/seo/normalize';
 
 /**
@@ -35,13 +36,17 @@ function wordCount(html: string): number {
     .filter(Boolean).length;
 }
 
-function withSeo(post: Omit<BlogPost, 'seo' | 'readingTime' | 'url'>): BlogPost {
+function withSeo(post: Omit<BlogPost, 'seo' | 'readingTime' | 'url' | 'relatedFAQs'>): BlogPost {
   const readingTime = post.content ? Math.max(1, Math.round(wordCount(post.content) / 200)) : null;
   const url = `/blog/${post.slug}/`;
+  // Mirrors the real WordPress `related_faqs` relationship field (ACF) — reuses
+  // the reverse links already declared on mock FAQs (FAQ.relatedPostSlugs).
+  const relatedFAQs = mockFaqs.filter((faq) => faq.relatedPostSlugs.includes(post.slug));
   return {
     ...post,
     readingTime,
     url,
+    relatedFAQs,
     seo: normalizeSEO({
       fallbackTitle: post.title,
       fallbackDescription: post.excerpt,

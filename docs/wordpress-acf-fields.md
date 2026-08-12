@@ -1,4 +1,11 @@
-# WordPress + ACF Field Requirements
+# WordPress + ACF Field Requirements (Phase 2 proposal)
+
+> **Superseded by what was actually built.** This was written in Phase 2, before any WordPress
+> configuration existed, as a proposed specification. WordPress was then configured independently
+> with a different (simpler) set of fields — see **`docs/acf-gap-analysis.md`** for what actually
+> exists, how it maps to the frontend, and which of the fields proposed below were _not_ built
+> (they're listed there as future CMS improvements, not invented or auto-created). Kept here for
+> historical context on the original AEO field thinking.
 
 This documents exactly what needs to be configured in WordPress to make `src/lib/content/wordpress.ts`
 a complete implementation of `docs/content-model.md`. **Nothing here has been created in WordPress** —

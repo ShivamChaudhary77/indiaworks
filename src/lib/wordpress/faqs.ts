@@ -1,10 +1,12 @@
 import { wpGetCollection, wpGetBySlug } from './client';
 import { getCategories, resolveCategories } from './categories';
+import { getAcf, nonEmpty } from './acf';
 import { normalizeSEO } from '../seo/normalize';
 import type { WPFAQ } from '../../types/wordpress';
 import type { FAQ, Category } from '../../types/content';
 
-const FAQ_ENDPOINT = '/faq';
+// REST base is "faqs" (confirmed live) — was "faq" in Phase 1/2/early Phase 3.
+const FAQ_ENDPOINT = '/faqs';
 
 function faqUrl(slug: string): string {
   return `/faq/${slug}/`;
@@ -12,7 +14,12 @@ function faqUrl(slug: string): string {
 
 function normalizeFAQ(wp: WPFAQ, categories: Category[]): FAQ {
   const question = wp.title.rendered;
-  const answer = wp.content?.rendered ?? null;
+  const acf = getAcf(wp.acf);
+  // The FAQ CPT lacks native 'editor' support (see docs/acf-gap-analysis.md) —
+  // the answer lives in the ACF `answer` WYSIWYG field, with native
+  // `content.rendered` kept only as a fallback in case that ever changes.
+  const answer = nonEmpty(acf?.answer) ?? nonEmpty(wp.content?.rendered);
+  const shortAnswer = nonEmpty(acf?.short_answer);
   const url = faqUrl(wp.slug);
 
   return {
@@ -20,9 +27,7 @@ function normalizeFAQ(wp: WPFAQ, categories: Category[]): FAQ {
     slug: wp.slug,
     question,
     answer,
-    // No native or ACF field yet for a condensed answer — see
-    // docs/wordpress-acf-fields.md.
-    shortAnswer: null,
+    shortAnswer,
     // Falls back to 0 (stable, arbitrary) until 'page-attributes' support
     // exposes menu_order via REST — see src/types/wordpress.ts.
     order: wp.menu_order ?? 0,

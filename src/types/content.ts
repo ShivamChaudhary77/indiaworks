@@ -102,8 +102,10 @@ export interface BlogPost {
   keyTakeaways: string[];
   importantFacts: string[];
   definitions: Definition[];
-  /** Optional FAQ block rendered at the end of the article. */
+  /** Optional inline FAQ block authored directly on the article (question/answer pairs, no standalone FAQ entity). */
   faq: InlineFAQItem[];
+  /** FAQ CPT entries explicitly linked to this article via WordPress's `related_faqs` relationship field — distinct from `faq` above. See docs/acf-gap-analysis.md. */
+  relatedFAQs: FAQ[];
 
   url: string;
   seo: SEOData;

@@ -7,25 +7,27 @@ manages content (blog articles, FAQs, media, authors, categories); Astro owns ev
 visitor sees — layout, design, routing, performance, and SEO/AEO/GEO. See `PRD.md` for the full
 product requirements and `CLAUDE.md` for the standing project instructions this build follows.
 
-**Status:** Phase 1 (technical foundation) and Phase 2 (frontend-first design system, blog + FAQ
-templates, mock content) complete. Homepage, header/footer, and other marketing pages are not
-built yet. See [Known Issues](#13-known-issues) and [Recommended Next Phase](#14-recommended-next-phase).
+**Status:** Phase 1 (technical foundation), Phase 2 (frontend-first design system, blog + FAQ
+templates), and Phase 3 (real WordPress + ACF integration) complete. The site now renders real
+WordPress content — 41 blog posts, live categories/tags/images. Homepage, header/footer, and other
+marketing pages are not built yet. See [Known Issues](#13-known-issues) and
+[Recommended Next Phase](#14-recommended-next-phase).
 
 **Phase 2 changed the development approach**: the frontend content model (`src/types/content.ts`)
-is now the source of truth, designed around what the templates need — not around WordPress's
-current data shape. Templates render against realistic mock data (`src/data/mock/`) via a content
-adapter (`src/lib/content/`), so WordPress can catch up (real ACF fields, see
-`docs/wordpress-acf-fields.md`) without the frontend being blocked or redesigned. See
+is the source of truth, designed around what the templates need — not around WordPress's data
+shape. **Phase 3 connected it to real WordPress data** once the required ACF fields existed (see
+`docs/acf-gap-analysis.md` for the full field mapping and current data quality). See
 `docs/content-model.md` for the full field-by-field spec.
 
 ## 2. Architecture
 
 ```
-User → Astro Frontend (this repo) → Content Adapter → Mock Data (active) | WordPress REST API (future)
+User → Astro Frontend (this repo) → Content Adapter → WordPress REST API (active) | Mock Data (dev/test)
 ```
 
-`src/lib/content/index.ts` exports the active content source. Components and pages import from
-there and never know or care whether the data came from mock fixtures or WordPress — see
+`src/lib/content/index.ts` exports the active content source — currently `wordpressContentSource`.
+Components and pages import from there and never know or care whether the data came from
+WordPress or mock fixtures; `mockContentSource` remains fully maintained for local development. See
 `docs/frontend-components.md` and `docs/content-model.md`.
 
 ## 3. Local Development
@@ -71,57 +73,61 @@ content scale. Revisit if the content model grows significantly more relational/
 specifically so per-post SEO title/description/canonical/OG/Twitter/schema data is available via
 its `aioseo_head_json` REST field. Without it, no SEO plugin was exposing this data via REST.
 
-## 6. WordPress Content Model (as inspected on the live install)
+## 6. WordPress Content Model (as verified against the live install)
 
-This differs from the PRD's assumption in one important way, discovered during Phase 1 inspection:
+| WordPress post type       | REST base           | Role                                                                                                                                                                                                                     |
+| ------------------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `blog` (custom post type) | `/wp/v2/blogs`      | **The actual blog content** — 41 published articles migrated from the previous site (`india-works.de`). Real article bodies live in the ACF `blog_content` field (see `docs/acf-gap-analysis.md`), not native `content`. |
+| `post` (native)           | `/wp/v2/posts`      | Separate News/press-mention content (9 items). **Not used by this data layer** — out of scope, decided with the project owner.                                                                                           |
+| `faq` (custom post type)  | `/wp/v2/faqs`       | Dedicated FAQ type. **1 published entry** as of Phase 3 (`test-faq-1`) — clearly placeholder/test content, not real FAQ copy yet.                                                                                        |
+| `category` (taxonomy)     | `/wp/v2/categories` | Shared by `blog` and `faq` — there is no dedicated FAQ taxonomy.                                                                                                                                                         |
 
-| WordPress post type       | REST base           | Role                                                                                                                                                                                      |
-| ------------------------- | ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `blog` (custom post type) | `/wp/v2/blog`       | **The actual blog content** — 41 published articles migrated from the previous site (`india-works.de`). This is what `src/lib/wordpress/posts.ts` queries.                                |
-| `post` (native)           | `/wp/v2/posts`      | Separate News/press-mention content (9 items). **Not used by this data layer** — out of Phase 1 scope, decided with the project owner. Revisit as a future "News" content type if needed. |
-| `faq` (custom post type)  | `/wp/v2/faq`        | Dedicated FAQ type, as the PRD wants. Currently 0 published entries.                                                                                                                      |
-| `category` (taxonomy)     | `/wp/v2/categories` | Shared by `blog` and `faq` — **there is no dedicated FAQ taxonomy**. If FAQ topics should differ from blog topics, create a `faq_category` taxonomy in WordPress.                         |
+Both REST bases (`blogs`, `faqs`) changed at least once during development — always confirm live
+via `/wp-json/wp/v2/types` before assuming an endpoint path.
 
-### WordPress-side fixes required (not done by this codebase — needs wp-admin access)
+### Resolved this phase
 
-1. **`blog` and `faq` post types don't expose a `content` field via REST.** Their registration is
-   missing `editor` support. Until this is added (e.g. a checkbox in whichever plugin registered
-   these types, such as Custom Post Type UI → _Additional Supports_ → _Editor_), `Post.content`
-   and `FAQ.answer` will always be `null` from this data layer — confirmed against live data,
-   not a defect in this code. **Open question:** it's possible the underlying `post_content` is
-   itself empty for imported `blog` items (not just hidden from REST) — AIOSEO's auto-generated
-   meta description, which normally derives from post content, was empty for the sampled post.
-   This needs verification once `editor` support is enabled and `content.rendered` is inspectable.
-2. **`faq` is also missing `page-attributes` support**, needed to preserve FAQ ordering via
-   `menu_order`. Until then, `getFAQs()` falls back to ordering by publish date — see the comment
-   in `src/lib/wordpress/faqs.ts`.
-3. **Author display names are unset** — they currently render as the raw admin email
-   (`shivam.kumar@oslohq.com`) instead of a real name. Fix in WordPress under _Users → Profile →
-   Display name_. This matters for AEO/GEO (author E-E-A-T signals).
+- **ACF field values are now exposed via REST** — both field groups ("Blog", "FAQs") have "Show in
+  REST API" enabled. `docs/acf-gap-analysis.md` has the full mapping and verified data quality
+  (e.g. `blog_content` is fully populated on all 41 posts; `blog_summary` on only 2).
+- **`blog` now has `editor`/`excerpt`/`page-attributes`/`thumbnail` REST support.**
+
+### Still open (not fixable from this codebase — needs wp-admin access)
+
+1. **Author display names are unset** — real posts still render `shivam.kumar@oslohq.com` as the
+   byline instead of a real name (_Users → Profile → Display name_). Matters for AEO/GEO.
+2. **`faq` still lacks `editor`/`page-attributes` support** — moot right now since the answer comes
+   from the ACF `answer` field anyway, but ordering (`menu_order`) isn't available if it's ever needed.
+3. **The FAQ dataset is 1 test record** — real FAQ content, and the `related_faqs` relationship
+   field (which requires a minimum of 3 linked FAQs per post), can't be meaningfully exercised
+   until more FAQs are authored.
 
 ## 7. Data Architecture
 
 ```
-Mock data (active)          WordPress REST API (future, once ACF fields exist)
-src/data/mock/*.ts           src/lib/wordpress/{posts,faqs,categories,media,author}.ts
-      ↓                            ↓
-      └──────────┬─────────────────┘
-                 src/lib/content/{mock,wordpress}.ts   — both implement ContentSource
+WordPress REST API (active)                    Mock data (dev/test)
+src/lib/wordpress/{posts,faqs,categories,       src/data/mock/*.ts
+  tags,media,author,acf}.ts
+      ↓                                                ↓
+      └──────────────────────┬─────────────────────────┘
+                 src/lib/content/{wordpress,mock}.ts   — both implement ContentSource
                  src/lib/content/index.ts               — exports the active source
                  src/types/content.ts                   — normalized TypeScript models
                  Astro components / pages
 ```
 
-`src/lib/content/index.ts` currently exports `mockContentSource`. Switching to WordPress later is
-a one-line change there — no component or page touches `mock.ts` or `wordpress.ts` directly, only
-the shared `ContentSource` interface (`src/lib/content/types.ts`).
+`src/lib/content/index.ts` currently exports `wordpressContentSource`. Falling back to mock data
+(e.g. WordPress unreachable during development) is a one-line change there — no component or page
+touches `mock.ts` or `wordpress.ts` directly, only the shared `ContentSource` interface
+(`src/lib/content/types.ts`).
 
-The WordPress side (`src/lib/wordpress/`) is unchanged in spirit from Phase 1 — raw response
-shapes in `src/types/wordpress.ts`, `WordPressAPIError` for network/non-2xx failures, malformed
-records skipped with a `console.warn` rather than failing the page, `null` returned for
-not-found/malformed single-item lookups. It's now updated to fill the richer `BlogPost`/`FAQ`
-model, leaving fields WordPress doesn't have yet (see `docs/wordpress-acf-fields.md`) at their
-empty defaults rather than guessing.
+The WordPress side (`src/lib/wordpress/`) fills the `BlogPost`/`FAQ` model from a mix of native
+fields and ACF fields (`src/lib/wordpress/acf.ts` handles the "not yet exposed" empty-array state
+gracefully) — see `docs/acf-gap-analysis.md` for the full mapping and verified data quality.
+`WordPressAPIError` covers network/non-2xx failures; malformed records are skipped with a
+`console.warn` rather than failing the page; `null`/`[]` returned for not-found or genuinely-empty
+data rather than guessing. `getCategories()`/`getTags()` are memoized per-process since they're
+identical across all pages in a single build.
 
 ## 8. Folder Structure
 
@@ -139,7 +145,7 @@ src/
 │   └── BaseLayout.astro
 ├── lib/
 │   ├── content/          types (ContentSource), mock, wordpress, index (active source), toc, format
-│   ├── wordpress/         client, posts, faqs, categories, media, author (Phase 1, extended)
+│   ├── wordpress/         client, posts, faqs, categories, tags, media, author, acf (ACF empty-state helper)
 │   └── seo/                normalize (SEOData), schema (JSON-LD builders)
 ├── data/
 │   └── mock/               authors.ts, categories.ts, posts.ts, faqs.ts — realistic Phase 2 content
@@ -159,7 +165,8 @@ src/
 
 docs/
 ├── content-model.md         Full field-by-field frontend content spec
-├── wordpress-acf-fields.md  ACF fields required to implement the model in WordPress (not yet created)
+├── wordpress-acf-fields.md  Phase 2 ACF proposal — superseded, kept for historical context
+├── acf-gap-analysis.md      The real ACF configuration: field mapping, data quality, gaps (current)
 └── frontend-components.md   Component library reference
 ```
 
@@ -220,41 +227,41 @@ Not implemented in Phase 1, but nothing blocks it:
 
 ## 13. Known Issues
 
-- **The active content source is mock data, not WordPress** — by design for Phase 2 (see §1), but
-  worth stating plainly: nothing on `/blog/` or `/faq/` reflects real WordPress content yet.
-- **WordPress still needs the fixes from `docs/wordpress-acf-fields.md`** before
-  `wordpressContentSource` (already written, in `src/lib/content/wordpress.ts`) can be switched on:
-  `editor`/`page-attributes` REST support on `blog`/`faq`, real author display names, and every ACF
-  field in that doc. None of it is created in WordPress yet — Phase 2 intentionally did not touch WordPress.
-- **`getFeaturedPosts()` on the WordPress source always returns `[]`** — there's no `featured` ACF
-  field yet, and guessing which posts to feature would be worse than showing none.
-- **WordPress category term counts look stale** (e.g. the `ratgeber` category shows `count: 0`
-  despite being used by published `blog` posts) — a leftover from the content import process, not
+- **`getFeaturedPosts()` always returns `[]`** — there's no `featured` ACF field, confirmed absent
+  from the live ACF export; guessing which posts to feature would be worse than showing none.
+- **`BlogPost.faq` and `.relatedFAQs` are `[]` for all 41 real posts** — the underlying ACF fields
+  exist and the adapter code is written and tested, but no editor has populated them yet (and
+  `related_faqs` requires ≥3 linked FAQs, while only 1 FAQ exists). See `docs/acf-gap-analysis.md`.
+- **AEO fields (`directAnswer`, `keyTakeaways`, `importantFacts`, `definitions`) have no WordPress
+  source at all** — confirmed absent from the ACF export. `QuickAnswer` and the sidebar panels
+  correctly render nothing for real content (not an empty box) rather than erroring.
+- **`blog_summary` (excerpt) is empty on 39 of 41 real posts** — handled gracefully (the excerpt
+  line is hidden, not shown empty) but means most blog cards currently show no summary text.
+- **The FAQ dataset is 1 test record** (`test-faq-1`) — FAQ page/accordion functionality is
+  verified working, but not yet tested against real, varied FAQ content.
+- **Author display names are raw emails** — unchanged from Phase 1/2, still open.
+- **WordPress category term counts look stale** — a leftover from the content import process, not
   something this codebase can fix.
-- **Reading time on mock posts is short** (1–2 min) because the mock articles, while realistic,
-  are shorter than typical production-length content — cosmetic, not a bug in the calculation.
 - **`Astro.props as Props` type assertions** appear in `Heading`, `Text`, and `Section` — Astro's
   automatic `Props`-interface inference didn't hold up for these polymorphic (`as`-prop-driven)
-  components (indexing a lookup object by a prop became implicitly `any` without the cast). Worth
-  a closer look if it recurs in future polymorphic components, but functionally correct as shipped
-  (verified via `astro check`).
+  components. Functionally correct as shipped (verified via `astro check`), worth a closer look if
+  it recurs in future polymorphic components.
 - `npm audit`/dependency scripts have flagged `esbuild` and `fsevents` install scripts as pending
-  review (`npm warn allow-scripts`) — informational, not run automatically; review with
-  `npm approve-scripts` if desired.
+  review (`npm warn allow-scripts`) — informational, not run automatically.
 
 ## 14. Recommended Next Phase
 
-Per the project owner's Phase 2 brief, once the frontend (this phase) is approved:
+Real WordPress content is live in the existing Phase 2 templates. Reasonable next steps:
 
 ```
-WordPress + ACF implementation (docs/wordpress-acf-fields.md)
+Author real FAQ content (only 1 test record exists — accordion/page untested against real variety)
       ↓
-Switch src/lib/content/index.ts from mockContentSource to wordpressContentSource
+Author blog_summary + link related_faqs on posts where editorially useful
       ↓
-Verify real content renders correctly in the already-built templates
+Fix author display names in WordPress (Users → Profile)
       ↓
 Homepage, header/footer, remaining marketing pages
 ```
 
-The frontend templates, component library, and content model built in Phase 2 should not need to
-change for this — that was the point of the adapter architecture.
+The AEO fields (quick answer, key takeaways, etc.) remain a documented future improvement
+(`docs/acf-gap-analysis.md` §4) — not created automatically, per instructions.
