@@ -1,0 +1,48 @@
+---
+import type { Author } from '../../types/content';
+
+interface Props {
+  author: Author;
+  /** @default 'default' */
+  variant?: 'default' | 'compact';
+}
+
+const { author, variant = 'default' } = Astro.props;
+---
+
+<div class="flex items-start gap-4 rounded-lg border border-slate-200 bg-surface p-5">
+  {
+    author.avatarUrl && (
+      <img
+        src={author.avatarUrl}
+        alt=""
+        width="56"
+        height="56"
+        loading="lazy"
+        class="h-14 w-14 shrink-0 rounded-full"
+      />
+    )
+  }
+  <div class="min-w-0">
+    <p class="font-semibold text-slate-900">
+      {author.url ? <a href={author.url}>{author.name}</a> : author.name}
+    </p>
+    {author.role && <p class="text-sm text-brand-700">{author.role}</p>}
+    {
+      variant === 'default' && author.bio && (
+        <p class="mt-2 text-sm leading-relaxed text-slate-600">{author.bio}</p>
+      )
+    }
+    {
+      author.socialUrl && (
+        <a
+          href={author.socialUrl}
+          class="mt-2 inline-block text-sm font-medium text-brand-700 hover:text-brand-900"
+          rel="noopener"
+        >
+          View profile
+        </a>
+      )
+    }
+  </div>
+</div>

@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { defaultSEO } from '../lib/seo/normalize';
+
+// Functional foundation only — final visual design comes later.
+const seo = defaultSEO('/404/', {
+  title: 'Page Not Found',
+  robots: 'noindex, follow',
+});
+---
+
+<BaseLayout seo={seo}>
+  <main
+    class="mx-auto flex min-h-[60vh] max-w-2xl flex-col items-center justify-center gap-4 px-4 text-center"
+  >
+    <h1 class="text-3xl font-semibold">Page not found</h1>
+    <p>The page you're looking for doesn't exist or may have moved.</p>
+    <a href="/">Return to homepage</a>
+  </main>
+</BaseLayout>

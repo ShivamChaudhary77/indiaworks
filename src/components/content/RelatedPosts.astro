@@ -1,0 +1,27 @@
+---
+import BlogCard from '../blog/BlogCard.astro';
+import Heading from '../typography/Heading.astro';
+import type { BlogPost } from '../../types/content';
+
+interface Props {
+  posts: BlogPost[];
+  heading?: string;
+}
+
+const { posts, heading = 'Related articles' } = Astro.props;
+---
+
+{
+  posts.length > 0 && (
+    <div>
+      <Heading as="h2" size="h3" class="mb-6">
+        {heading}
+      </Heading>
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {posts.map((post) => (
+          <BlogCard post={post} variant="compact" />
+        ))}
+      </div>
+    </div>
+  )
+}

@@ -1,0 +1,8 @@
+dist
+.astro
+node_modules
+package-lock.json
+
+# Project instruction docs — not code, left as authored
+CLAUDE.md
+PRD.md

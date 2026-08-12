@@ -1,0 +1,31 @@
+---
+import Canonical from './Canonical.astro';
+import { siteConfig } from '../../config/site';
+import type { SEOData } from '../../types/content';
+
+interface Props {
+  seo: SEOData;
+  type?: 'website' | 'article';
+  locale?: string;
+}
+
+const { seo, type = 'website', locale = siteConfig.defaultLocale } = Astro.props;
+---
+
+<title>{seo.title}</title>
+<meta name="description" content={seo.description} />
+<meta name="robots" content={seo.robots} />
+<Canonical url={seo.canonicalUrl} />
+
+<meta property="og:type" content={type} />
+<meta property="og:site_name" content={siteConfig.name} />
+<meta property="og:title" content={seo.ogTitle} />
+<meta property="og:description" content={seo.ogDescription} />
+<meta property="og:url" content={seo.canonicalUrl} />
+<meta property="og:locale" content={locale} />
+{seo.ogImage && <meta property="og:image" content={seo.ogImage} />}
+
+<meta name="twitter:card" content={seo.twitterImage ? 'summary_large_image' : 'summary'} />
+<meta name="twitter:title" content={seo.twitterTitle} />
+<meta name="twitter:description" content={seo.twitterDescription} />
+{seo.twitterImage && <meta name="twitter:image" content={seo.twitterImage} />}

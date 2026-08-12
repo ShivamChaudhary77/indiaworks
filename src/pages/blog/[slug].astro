@@ -1,0 +1,196 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Section from '../../components/ui/Section.astro';
+import Container from '../../components/ui/Container.astro';
+import Badge from '../../components/ui/Badge.astro';
+import Divider from '../../components/ui/Divider.astro';
+import ResponsiveImage from '../../components/ui/ResponsiveImage.astro';
+import Breadcrumbs from '../../components/navigation/Breadcrumbs.astro';
+import Heading from '../../components/typography/Heading.astro';
+import Callout from '../../components/content/Callout.astro';
+import QuickAnswer from '../../components/content/QuickAnswer.astro';
+import TableOfContents from '../../components/content/TableOfContents.astro';
+import AuthorCard from '../../components/content/AuthorCard.astro';
+import RelatedPosts from '../../components/content/RelatedPosts.astro';
+import FAQSection from '../../components/faq/FAQSection.astro';
+import { content } from '../../lib/content';
+import { formatDate, formatReadingTime } from '../../lib/content/format';
+import { addHeadingIds, extractHeadings } from '../../lib/content/toc';
+import { graph, breadcrumbSchema, articleSchema, faqPageSchema } from '../../lib/seo/schema';
+import { siteConfig } from '../../config/site';
+
+export async function getStaticPaths() {
+  const { items: posts } = await content.getPosts({ perPage: 100 });
+  return posts.map((post) => ({ params: { slug: post.slug } }));
+}
+
+const { slug } = Astro.params;
+const post = await content.getPostBySlug(slug);
+
+if (!post) {
+  return Astro.rewrite('/404');
+}
+
+const relatedPosts = await content.getRelatedPosts(post, 3);
+
+const readingTime = formatReadingTime(post.readingTime);
+const headings = post.content ? extractHeadings(post.content) : [];
+const contentHtml = post.content ? addHeadingIds(post.content) : null;
+
+const breadcrumbs = [
+  { name: 'Home', url: siteConfig.url },
+  { name: 'Blog', url: `${siteConfig.url}/blog/` },
+  ...(post.category
+    ? [{ name: post.category.name, url: `${siteConfig.url}/blog/category/${post.category.slug}/` }]
+    : []),
+  { name: post.title, url: post.seo.canonicalUrl },
+];
+
+const schemaNodes: Record<string, unknown>[] = [breadcrumbSchema(breadcrumbs), articleSchema(post)];
+if (post.faq.length > 0) {
+  schemaNodes.push(faqPageSchema(post.faq));
+}
+const structuredData = graph(...schemaNodes);
+---
+
+<BaseLayout seo={post.seo} type="article" structuredData={structuredData}>
+  <Section spacing="compact" background="surface">
+    <Breadcrumbs items={breadcrumbs.map((b) => ({ name: b.name, url: b.url }))} />
+
+    <div class="mt-6 max-w-3xl">
+      {
+        post.category && (
+          <Badge variant="brand" href={`/blog/category/${post.category.slug}/`}>
+            {post.category.name}
+          </Badge>
+        )
+      }
+      <Heading as="h1" class="mt-4">
+        {post.title}
+      </Heading>
+      <p class="mt-4 text-lg text-slate-600">{post.excerpt}</p>
+
+      <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-slate-500">
+        {post.author && <span class="font-medium text-slate-700">{post.author.name}</span>}
+        <span class="flex items-center gap-x-4">
+          <time datetime={post.publishedAt}>Published {formatDate(post.publishedAt)}</time>
+          {post.updatedAt !== post.publishedAt && <span>Updated {formatDate(post.updatedAt)}</span>}
+          {readingTime && <span>{readingTime}</span>}
+        </span>
+      </div>
+    </div>
+  </Section>
+
+  {
+    post.featuredImage && (
+      <Container>
+        <div class="-mt-4 aspect-[16/9] overflow-hidden rounded-lg bg-brand-50 sm:-mt-8">
+          <ResponsiveImage
+            image={post.featuredImage}
+            sizes="(min-width: 1024px) 900px, 100vw"
+            loading="eager"
+            fetchpriority="high"
+            class="h-full w-full object-cover"
+          />
+        </div>
+      </Container>
+    )
+  }
+
+  <Section spacing="compact">
+    <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_280px]">
+      <div class="min-w-0 max-w-3xl">
+        {
+          post.editorNote && (
+            <Callout variant="tip" title="Editor's note" class="mb-8">
+              {post.editorNote}
+            </Callout>
+          )
+        }
+
+        {
+          (post.directAnswer || post.keyTakeaways.length > 0) && (
+            <div class="mb-8">
+              <QuickAnswer directAnswer={post.directAnswer} keyTakeaways={post.keyTakeaways} />
+            </div>
+          )
+        }
+
+        {
+          contentHtml ? (
+            <div class="prose prose-article prose-slate max-w-none" set:html={contentHtml} />
+          ) : (
+            <p class="text-slate-600">This article's content isn't available yet.</p>
+          )
+        }
+
+        {
+          post.faq.length > 0 && (
+            <div class="mt-12">
+              <FAQSection
+                heading="Frequently asked questions"
+                items={post.faq.map((item, index) => ({
+                  id: `article-faq-${index}`,
+                  question: item.question,
+                  answer: item.answer,
+                }))}
+              />
+            </div>
+          )
+        }
+      </div>
+
+      <aside class="space-y-6 lg:sticky lg:top-8 lg:self-start">
+        <TableOfContents headings={headings} />
+
+        {
+          post.importantFacts.length > 0 && (
+            <div class="rounded-lg border border-slate-200 p-5">
+              <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Key facts</p>
+              <ul class="mt-3 space-y-2 text-sm text-slate-700">
+                {post.importantFacts.map((fact) => (
+                  <li class="flex gap-2">
+                    <span
+                      class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-300"
+                      aria-hidden="true"
+                    />
+                    <span>{fact}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )
+        }
+
+        {
+          post.definitions.length > 0 && (
+            <div class="rounded-lg border border-slate-200 p-5">
+              <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Key terms</p>
+              <dl class="mt-3 space-y-3 text-sm">
+                {post.definitions.map((def) => (
+                  <div>
+                    <dt class="font-medium text-slate-900">{def.term}</dt>
+                    <dd class="mt-0.5 text-slate-600">{def.definition}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          )
+        }
+
+        {post.author && <AuthorCard author={post.author} />}
+      </aside>
+    </div>
+  </Section>
+
+  {
+    relatedPosts.length > 0 && (
+      <>
+        <Divider />
+        <Section spacing="compact">
+          <RelatedPosts posts={relatedPosts} />
+        </Section>
+      </>
+    )
+  }
+</BaseLayout>

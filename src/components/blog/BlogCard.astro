@@ -1,0 +1,53 @@
+---
+import Card from '../ui/Card.astro';
+import Badge from '../ui/Badge.astro';
+import ResponsiveImage from '../ui/ResponsiveImage.astro';
+import { formatDate, formatReadingTime } from '../../lib/content/format';
+import type { BlogPost } from '../../types/content';
+
+interface Props {
+  post: BlogPost;
+  /** @default 'default' */
+  variant?: 'default' | 'compact';
+}
+
+const { post, variant = 'default' } = Astro.props;
+const readingTime = formatReadingTime(post.readingTime);
+---
+
+<Card href={post.url} hoverable class="group flex h-full flex-col">
+  {
+    post.featuredImage && (
+      <div class="aspect-[16/9] overflow-hidden bg-brand-50">
+        <ResponsiveImage
+          image={post.featuredImage}
+          sizes="(min-width: 1024px) 380px, 100vw"
+          class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+        />
+      </div>
+    )
+  }
+  <div class:list={['flex flex-1 flex-col gap-3', variant === 'compact' ? 'p-4' : 'p-5']}>
+    {post.category && <Badge variant="brand">{post.category.name}</Badge>}
+    <h3
+      class:list={[
+        'font-semibold text-slate-900 group-hover:text-brand-700',
+        variant === 'compact' ? 'text-base' : 'text-lg',
+      ]}
+    >
+      {post.title}
+    </h3>
+    {variant === 'default' && <p class="line-clamp-2 text-sm text-slate-600">{post.excerpt}</p>}
+    <div class="mt-auto flex items-center gap-2 pt-2 text-xs text-slate-500">
+      <time datetime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
+      {
+        readingTime && (
+          <>
+            <span aria-hidden="true">·</span>
+            <span>{readingTime}</span>
+          </>
+        )
+      }
+    </div>
+  </div>
+</Card>

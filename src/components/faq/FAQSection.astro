@@ -1,0 +1,50 @@
+---
+import FAQAccordion from './FAQAccordion.astro';
+import Heading from '../typography/Heading.astro';
+import Text from '../typography/Text.astro';
+
+interface FAQSectionItem {
+  id: string | number;
+  question: string;
+  answer: string | null;
+}
+
+interface Props {
+  heading?: string;
+  intro?: string;
+  items: FAQSectionItem[];
+  viewAllHref?: string;
+}
+
+const { heading = 'Frequently asked questions', intro, items, viewAllHref } = Astro.props;
+
+const accordionItems = items.map((item) => ({ ...item, id: String(item.id) }));
+---
+
+{
+  accordionItems.length > 0 && (
+    <div>
+      <div class="mb-6 flex items-end justify-between gap-4">
+        <div>
+          <Heading as="h2" size="h3">
+            {heading}
+          </Heading>
+          {intro && (
+            <Text variant="body" class="mt-2">
+              {intro}
+            </Text>
+          )}
+        </div>
+        {viewAllHref && (
+          <a
+            href={viewAllHref}
+            class="shrink-0 text-sm font-medium text-brand-700 hover:text-brand-900"
+          >
+            View all FAQs →
+          </a>
+        )}
+      </div>
+      <FAQAccordion items={accordionItems} />
+    </div>
+  )
+}

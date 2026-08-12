@@ -1,0 +1,29 @@
+---
+import '../styles/global.css';
+import SEO from '../components/seo/SEO.astro';
+import StructuredData from '../components/seo/StructuredData.astro';
+import { siteConfig } from '../config/site';
+import type { SEOData } from '../types/content';
+
+interface Props {
+  seo: SEOData;
+  type?: 'website' | 'article';
+  /** A fully-formed JSON-LD document, typically built with `graph()` from src/lib/seo/schema.ts */
+  structuredData?: Record<string, unknown>;
+}
+
+const { seo, type = 'website', structuredData } = Astro.props;
+---
+
+<!doctype html>
+<html lang={siteConfig.defaultLocale}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <SEO seo={seo} type={type} />
+    {structuredData && <StructuredData data={structuredData} />}
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

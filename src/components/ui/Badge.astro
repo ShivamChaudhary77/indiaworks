@@ -1,0 +1,34 @@
+---
+interface Props {
+  href?: string;
+  /** @default 'brand' */
+  variant?: 'brand' | 'accent' | 'neutral';
+  class?: string;
+}
+
+const { href, variant = 'brand', class: className } = Astro.props;
+
+const variants = {
+  brand: 'bg-brand-50 text-brand-800',
+  accent: 'bg-accent-100 text-accent-600',
+  neutral: 'bg-slate-100 text-slate-700',
+};
+
+const classes = [
+  'inline-flex items-center rounded-full px-3 py-1 text-xs font-medium',
+  variants[variant],
+  className,
+];
+---
+
+{
+  href ? (
+    <a href={href} class:list={[...classes, 'hover:opacity-80 transition-opacity']}>
+      <slot />
+    </a>
+  ) : (
+    <span class:list={classes}>
+      <slot />
+    </span>
+  )
+}

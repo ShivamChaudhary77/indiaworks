@@ -1,0 +1,28 @@
+---
+interface Props {
+  href?: string;
+  /** @default false */
+  hoverable?: boolean;
+  class?: string;
+}
+
+const { href, hoverable = false, class: className } = Astro.props;
+
+const classes = [
+  'block rounded-lg border border-slate-200 bg-white overflow-hidden',
+  hoverable ? 'transition-colors hover:border-brand-300' : '',
+  className,
+];
+---
+
+{
+  href ? (
+    <a href={href} class:list={classes}>
+      <slot />
+    </a>
+  ) : (
+    <div class:list={classes}>
+      <slot />
+    </div>
+  )
+}

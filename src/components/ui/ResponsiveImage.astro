@@ -1,0 +1,40 @@
+---
+import type { FeaturedImage } from '../../types/content';
+
+interface Props {
+  image: FeaturedImage;
+  /** The `sizes` attribute — how much viewport width the image occupies at each breakpoint. */
+  sizes?: string;
+  class?: string;
+  loading?: 'lazy' | 'eager';
+  /** Set to 'high' for above-the-fold / LCP images. */
+  fetchpriority?: 'high' | 'auto';
+}
+
+const {
+  image,
+  sizes = '100vw',
+  class: className,
+  loading = 'lazy',
+  fetchpriority = 'auto',
+} = Astro.props;
+
+const variants = [...Object.values(image.sizes), image.full];
+const uniqueByWidth = Array.from(new Map(variants.map((v) => [v.width, v])).values()).sort(
+  (a, b) => a.width - b.width,
+);
+const srcset = uniqueByWidth.map((v) => `${v.url} ${v.width}w`).join(', ');
+---
+
+<img
+  src={image.full.url}
+  srcset={srcset}
+  sizes={sizes}
+  width={image.full.width}
+  height={image.full.height}
+  alt={image.alt}
+  loading={loading}
+  decoding="async"
+  fetchpriority={fetchpriority}
+  class={className}
+/>

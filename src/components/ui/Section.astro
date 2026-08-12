@@ -1,0 +1,40 @@
+---
+import Container from './Container.astro';
+
+interface Props {
+  /** @default 'default' */
+  background?: 'default' | 'surface' | 'brand';
+  /** @default 'default' */
+  spacing?: 'default' | 'compact' | 'none';
+  containerSize?: 'default' | 'narrow' | 'wide';
+  class?: string;
+  as?: 'section' | 'div';
+}
+
+const {
+  background = 'default',
+  spacing = 'default',
+  containerSize = 'default',
+  class: className,
+  as = 'section',
+} = Astro.props as Props;
+const Tag = as;
+
+const backgrounds: Record<'default' | 'surface' | 'brand', string> = {
+  default: 'bg-white',
+  surface: 'bg-surface',
+  brand: 'bg-brand-900 text-white',
+};
+
+const spacings: Record<'default' | 'compact' | 'none', string> = {
+  default: 'py-16 sm:py-20 lg:py-24',
+  compact: 'py-10 sm:py-12',
+  none: '',
+};
+---
+
+<Tag class:list={[backgrounds[background], spacings[spacing], className]}>
+  <Container size={containerSize}>
+    <slot />
+  </Container>
+</Tag>

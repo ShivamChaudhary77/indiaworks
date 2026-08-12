@@ -1,0 +1,10 @@
+---
+interface Props {
+  /** A fully-formed JSON-LD document, typically built with `graph()` from src/lib/seo/schema.ts */
+  data: Record<string, unknown>;
+}
+
+const { data } = Astro.props;
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(data)} is:inline />

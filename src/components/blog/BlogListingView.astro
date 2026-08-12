@@ -1,0 +1,61 @@
+---
+import Section from '../ui/Section.astro';
+import Heading from '../typography/Heading.astro';
+import Text from '../typography/Text.astro';
+import CategoryNav from '../navigation/CategoryNav.astro';
+import Pagination from '../navigation/Pagination.astro';
+import FeaturedArticle from './FeaturedArticle.astro';
+import BlogCard from './BlogCard.astro';
+import type { BlogPost, Category, Pagination as PaginationData } from '../../types/content';
+
+interface Props {
+  posts: BlogPost[];
+  pagination: PaginationData;
+  categories: Category[];
+  activeCategorySlug?: string;
+  /** Only shown on the unfiltered first page, so a featured post doesn't vanish once paginated. */
+  featuredPost?: BlogPost | null;
+}
+
+const { posts, pagination, categories, activeCategorySlug, featuredPost } = Astro.props;
+const basePath = activeCategorySlug ? `/blog/category/${activeCategorySlug}/` : '/blog/';
+const gridPosts = featuredPost ? posts.filter((post) => post.id !== featuredPost.id) : posts;
+---
+
+<Section spacing="compact" background="surface">
+  <Heading as="h1">Insights on hiring and relocating skilled talent</Heading>
+  <Text variant="lead" class="mt-4 max-w-2xl">
+    Practical guidance on recruitment, qualification recognition, and immigration for employers and
+    candidates working across India and Germany.
+  </Text>
+</Section>
+
+<Section spacing="compact">
+  <CategoryNav categories={categories} activeSlug={activeCategorySlug} basePath="/blog/" />
+</Section>
+
+{
+  featuredPost && (
+    <Section spacing="none" class="pb-10">
+      <FeaturedArticle post={featuredPost} />
+    </Section>
+  )
+}
+
+<Section spacing="compact">
+  {
+    gridPosts.length > 0 ? (
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {gridPosts.map((post) => (
+          <BlogCard post={post} />
+        ))}
+      </div>
+    ) : (
+      <p class="text-slate-600">No articles in this category yet.</p>
+    )
+  }
+
+  <div class="mt-12">
+    <Pagination pagination={pagination} basePath={basePath} />
+  </div>
+</Section>

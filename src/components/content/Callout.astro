@@ -1,0 +1,23 @@
+---
+interface Props {
+  /** @default 'info' */
+  variant?: 'info' | 'tip' | 'warning';
+  title?: string;
+  class?: string;
+}
+
+const { variant = 'info', title, class: className } = Astro.props;
+
+const styles = {
+  info: 'border-brand-600 bg-brand-50',
+  tip: 'border-accent-500 bg-accent-100',
+  warning: 'border-amber-600 bg-amber-50',
+};
+---
+
+<aside class:list={['rounded-r-md border-l-4 px-5 py-4', styles[variant], className]}>
+  {title && <p class="mb-1 font-semibold text-slate-900">{title}</p>}
+  <div class="text-sm leading-relaxed text-slate-700">
+    <slot />
+  </div>
+</aside>

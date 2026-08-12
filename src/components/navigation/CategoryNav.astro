@@ -1,0 +1,36 @@
+---
+import type { Category } from '../../types/content';
+
+interface Props {
+  categories: Category[];
+  activeSlug?: string;
+  /** e.g. "/blog/" — categories link to `${basePath}category/${slug}/` */
+  basePath: string;
+  allLabel?: string;
+}
+
+const { categories, activeSlug, basePath, allLabel = 'All' } = Astro.props;
+
+function linkClasses(isActive: boolean): string {
+  return [
+    'shrink-0 rounded-full px-4 py-1.5 text-sm font-medium transition-colors',
+    isActive ? 'bg-brand-900 text-white' : 'text-slate-600 hover:bg-surface',
+  ].join(' ');
+}
+---
+
+<nav aria-label="Filter articles by category" class="flex gap-2 overflow-x-auto pb-1">
+  <a href={basePath} class={linkClasses(!activeSlug)}>
+    {allLabel}
+  </a>
+  {
+    categories.map((category) => (
+      <a
+        href={`${basePath}category/${category.slug}/`}
+        class={linkClasses(activeSlug === category.slug)}
+      >
+        {category.name}
+      </a>
+    ))
+  }
+</nav>

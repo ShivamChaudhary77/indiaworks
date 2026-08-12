@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import BlogListingView from '../../../components/blog/BlogListingView.astro';
+import Breadcrumbs from '../../../components/navigation/Breadcrumbs.astro';
+import Section from '../../../components/ui/Section.astro';
+import { content } from '../../../lib/content';
+import { defaultSEO } from '../../../lib/seo/normalize';
+import { graph, breadcrumbSchema } from '../../../lib/seo/schema';
+import { siteConfig } from '../../../config/site';
+
+const PER_PAGE = 12;
+
+export async function getStaticPaths() {
+  const categories = await content.getCategories();
+  return categories.map((category) => ({ params: { slug: category.slug } }));
+}
+
+const { slug } = Astro.params;
+const categories = await content.getCategories();
+const activeCategory = categories.find((c) => c.slug === slug);
+
+if (!activeCategory) {
+  return Astro.rewrite('/404');
+}
+
+const { items: posts, pagination } = await content.getPosts({
+  page: 1,
+  perPage: PER_PAGE,
+  categorySlug: slug,
+});
+
+const seo = defaultSEO(`/blog/category/${slug}/`, {
+  title: `${activeCategory.name} | Blog | ${siteConfig.name}`,
+  description: `Articles in ${activeCategory.name}.`,
+});
+
+const breadcrumbs = [
+  { name: 'Home', url: siteConfig.url },
+  { name: 'Blog', url: `${siteConfig.url}/blog/` },
+  { name: activeCategory.name, url: `${siteConfig.url}/blog/category/${slug}/` },
+];
+const structuredData = graph(breadcrumbSchema(breadcrumbs));
+---
+
+<BaseLayout seo={seo} structuredData={structuredData}>
+  <Section spacing="compact" background="surface">
+    <Breadcrumbs items={breadcrumbs.map((b) => ({ name: b.name, url: b.url }))} />
+  </Section>
+  <BlogListingView
+    posts={posts}
+    pagination={pagination}
+    categories={categories}
+    activeCategorySlug={slug}
+  />
+</BaseLayout>

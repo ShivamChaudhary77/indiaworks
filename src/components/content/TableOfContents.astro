@@ -1,0 +1,26 @@
+---
+import type { TocHeading } from '../../lib/content/toc';
+
+interface Props {
+  headings: TocHeading[];
+}
+
+const { headings } = Astro.props;
+---
+
+{
+  headings.length > 0 && (
+    <nav aria-label="Table of contents" class="rounded-lg border border-slate-200 bg-surface p-5">
+      <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">On this page</p>
+      <ul class="mt-3 space-y-2 text-sm">
+        {headings.map((heading) => (
+          <li class:list={[heading.level === 3 && 'pl-4']}>
+            <a href={`#${heading.id}`} class="text-slate-600 hover:text-brand-700">
+              {heading.text}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )
+}

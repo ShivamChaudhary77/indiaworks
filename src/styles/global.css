@@ -1,0 +1,64 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+
+/**
+ * Design tokens. Palette is a deliberate choice for Phase 2 — a restrained,
+ * editorial "deep navy + warm amber" pairing suited to a professional
+ * India↔Germany recruitment brand: trustworthy and international (navy)
+ * without reading as generic corporate-SaaS blue, with a warm accent used
+ * sparingly for CTAs and highlights. No brand guidelines exist yet — revisit
+ * once real brand assets are provided.
+ */
+@theme {
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif,
+    'Apple Color Emoji', 'Segoe UI Emoji';
+
+  --color-brand-950: #0c1a30;
+  --color-brand-900: #14284a;
+  --color-brand-800: #1b3557;
+  --color-brand-700: #1f3e68;
+  --color-brand-600: #27507e;
+  --color-brand-500: #2e5c8f;
+  --color-brand-300: #a9bfd8;
+  --color-brand-200: #c9d6e6;
+  --color-brand-100: #e7edf5;
+  --color-brand-50: #f3f6fa;
+
+  --color-accent-600: #b45e09;
+  --color-accent-500: #d97706;
+  --color-accent-200: #f6d5a8;
+  --color-accent-100: #fcead3;
+
+  --color-surface: #faf9f6;
+}
+
+@layer base {
+  body {
+    @apply bg-white text-slate-900 antialiased;
+  }
+
+  ::selection {
+    @apply bg-accent-200 text-brand-950;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-600;
+  }
+}
+
+@layer components {
+  /* Article body typography — tuned to the brand palette on top of Tailwind Typography defaults. */
+  .prose-article {
+    --tw-prose-body: theme(colors.slate.700);
+    --tw-prose-headings: theme(colors.slate.900);
+    --tw-prose-links: theme(colors.brand.700);
+    --tw-prose-bold: theme(colors.slate.900);
+    --tw-prose-bullets: theme(colors.brand.200);
+    --tw-prose-quotes: theme(colors.slate.900);
+    --tw-prose-quote-borders: theme(colors.accent.500);
+    --tw-prose-captions: theme(colors.slate.500);
+    --tw-prose-th-borders: theme(colors.slate.200);
+    --tw-prose-td-borders: theme(colors.slate.100);
+  }
+}

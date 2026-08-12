@@ -1,0 +1,41 @@
+---
+interface Props {
+  directAnswer?: string | null;
+  keyTakeaways?: string[];
+}
+
+const { directAnswer, keyTakeaways = [] } = Astro.props;
+const hasContent = Boolean(directAnswer) || keyTakeaways.length > 0;
+---
+
+{
+  hasContent && (
+    <section
+      aria-label="Quick answer"
+      class="rounded-lg border border-brand-200 bg-brand-50 px-6 py-5"
+    >
+      {directAnswer && (
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wide text-brand-700">Quick Answer</p>
+          <p class="mt-2 text-base leading-relaxed text-slate-800">{directAnswer}</p>
+        </div>
+      )}
+      {keyTakeaways.length > 0 && (
+        <div class:list={[directAnswer && 'mt-5']}>
+          <p class="text-xs font-semibold uppercase tracking-wide text-brand-700">Key Takeaways</p>
+          <ul class="mt-2 space-y-1.5">
+            {keyTakeaways.map((point) => (
+              <li class="flex gap-2 text-sm leading-relaxed text-slate-800">
+                <span
+                  class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-500"
+                  aria-hidden="true"
+                />
+                <span>{point}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </section>
+  )
+}

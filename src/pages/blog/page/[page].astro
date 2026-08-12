@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import BlogListingView from '../../../components/blog/BlogListingView.astro';
+import Breadcrumbs from '../../../components/navigation/Breadcrumbs.astro';
+import Section from '../../../components/ui/Section.astro';
+import { content } from '../../../lib/content';
+import { defaultSEO } from '../../../lib/seo/normalize';
+import { graph, breadcrumbSchema } from '../../../lib/seo/schema';
+import { siteConfig } from '../../../config/site';
+
+const PER_PAGE = 4;
+
+export async function getStaticPaths() {
+  // Astro extracts getStaticPaths into its own module at build time, so it
+  // can't reliably close over sibling top-level consts — the page size is
+  // duplicated here rather than referencing PER_PAGE above.
+  const { pagination } = await content.getPosts({ page: 1, perPage: 4 });
+  // Page 1 is served by /blog/ — only generate page 2+.
+  return Array.from({ length: pagination.totalPages - 1 }, (_, i) => ({
+    params: { page: String(i + 2) },
+  }));
+}
+
+const pageNumber = Number(Astro.params.page);
+const { items: posts, pagination } = await content.getPosts({
+  page: pageNumber,
+  perPage: PER_PAGE,
+});
+
+if (posts.length === 0) {
+  return Astro.rewrite('/404');
+}
+
+const categories = await content.getCategories();
+
+const seo = defaultSEO(`/blog/page/${pageNumber}/`, {
+  title: `Blog — Page ${pageNumber} | ${siteConfig.name}`,
+  description: 'Practical guidance on recruitment, qualification recognition, and immigration.',
+  robots: 'noindex, follow',
+});
+
+const breadcrumbs = [
+  { name: 'Home', url: siteConfig.url },
+  { name: 'Blog', url: `${siteConfig.url}/blog/` },
+  { name: `Page ${pageNumber}`, url: `${siteConfig.url}/blog/page/${pageNumber}/` },
+];
+const structuredData = graph(breadcrumbSchema(breadcrumbs));
+---
+
+<BaseLayout seo={seo} structuredData={structuredData}>
+  <Section spacing="compact" background="surface">
+    <Breadcrumbs items={breadcrumbs.map((b) => ({ name: b.name, url: b.url }))} />
+  </Section>
+  <BlogListingView posts={posts} pagination={pagination} categories={categories} />
+</BaseLayout>

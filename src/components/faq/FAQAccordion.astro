@@ -1,0 +1,75 @@
+---
+export interface AccordionItem {
+  id: string;
+  question: string;
+  answer: string | null;
+}
+
+interface Props {
+  items: AccordionItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<div class="divide-y divide-slate-200 border-y border-slate-200" data-faq-accordion>
+  {
+    items.map((item) => {
+      const panelId = `faq-panel-${item.id}`;
+      const buttonId = `faq-button-${item.id}`;
+      return (
+        <div>
+          <h3 class="text-base">
+            <button
+              id={buttonId}
+              type="button"
+              class="flex w-full items-center justify-between gap-4 py-4 text-left font-medium text-slate-900 hover:text-brand-700"
+              aria-expanded="false"
+              aria-controls={panelId}
+            >
+              <span>{item.question}</span>
+              <svg
+                class="h-5 w-5 shrink-0 text-slate-400 transition-transform duration-200"
+                data-faq-icon
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <path d="M5 7.5L10 12.5L15 7.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </h3>
+          <div
+            id={panelId}
+            role="region"
+            aria-labelledby={buttonId}
+            hidden
+            class="pb-4 text-sm leading-relaxed text-slate-600 [&_a]:text-brand-700 [&_a]:underline"
+            set:html={item.answer ?? '<p>Answer coming soon.</p>'}
+          />
+        </div>
+      );
+    })
+  }
+</div>
+
+<script>
+  function initFaqAccordion(accordion: Element) {
+    accordion.addEventListener('click', (event) => {
+      const button = (event.target as HTMLElement).closest('button[aria-controls]');
+      if (!button || !accordion.contains(button)) return;
+
+      const panel = document.getElementById(button.getAttribute('aria-controls') ?? '');
+      if (!panel) return;
+
+      const expanded = button.getAttribute('aria-expanded') === 'true';
+      button.setAttribute('aria-expanded', String(!expanded));
+      panel.hidden = expanded;
+      button.querySelector('[data-faq-icon]')?.classList.toggle('rotate-180', !expanded);
+    });
+  }
+
+  document.querySelectorAll('[data-faq-accordion]').forEach(initFaqAccordion);
+</script>

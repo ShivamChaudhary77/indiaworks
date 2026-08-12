@@ -1,0 +1,102 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Section from '../../components/ui/Section.astro';
+import Heading from '../../components/typography/Heading.astro';
+import Text from '../../components/typography/Text.astro';
+import Breadcrumbs from '../../components/navigation/Breadcrumbs.astro';
+import FAQAccordion from '../../components/faq/FAQAccordion.astro';
+import { content } from '../../lib/content';
+import { defaultSEO } from '../../lib/seo/normalize';
+import { graph, breadcrumbSchema, faqPageSchema } from '../../lib/seo/schema';
+import { siteConfig } from '../../config/site';
+
+const [faqs, categories] = await Promise.all([content.getFAQs(), content.getFAQCategories()]);
+
+const faqsByCategory = categories
+  .map((category) => ({
+    category,
+    items: faqs.filter((faq) => faq.category?.id === category.id),
+  }))
+  .filter((group) => group.items.length > 0);
+
+const uncategorized = faqs.filter((faq) => !faq.category);
+
+const seo = defaultSEO('/faq/', {
+  title: `Frequently Asked Questions | ${siteConfig.name}`,
+  description:
+    'Answers to common questions about how IndiaWorks recruits, relocates, and supports skilled professionals hired by German employers.',
+});
+
+const breadcrumbs = [
+  { name: 'Home', url: siteConfig.url },
+  { name: 'FAQ', url: `${siteConfig.url}/faq/` },
+];
+
+// This page is dedicated FAQ content with genuinely visible Q&A for every
+// item — the case where FAQPage schema is appropriate (see schema.ts).
+const structuredData = graph(breadcrumbSchema(breadcrumbs), faqPageSchema(faqs));
+---
+
+<BaseLayout seo={seo} structuredData={structuredData}>
+  <Section spacing="compact" background="surface">
+    <Breadcrumbs items={breadcrumbs} />
+    <Heading as="h1" class="mt-6"> Frequently asked questions </Heading>
+    <Text variant="lead" class="mt-4 max-w-2xl">
+      Answers to the questions employers and candidates ask most often about working with
+      IndiaWorks.
+    </Text>
+  </Section>
+
+  <Section spacing="compact">
+    <nav aria-label="Jump to FAQ category" class="flex flex-wrap gap-2">
+      {
+        faqsByCategory.map(({ category }) => (
+          <a
+            href={`#${category.slug}`}
+            class="rounded-full px-4 py-1.5 text-sm font-medium text-slate-600 hover:bg-surface"
+          >
+            {category.name}
+          </a>
+        ))
+      }
+    </nav>
+  </Section>
+
+  <Section spacing="compact" containerSize="narrow">
+    <div class="space-y-12">
+      {
+        faqsByCategory.map(({ category, items }) => (
+          <div id={category.slug} class="scroll-mt-8">
+            <Heading as="h2" size="h3" class="mb-4">
+              {category.name}
+            </Heading>
+            <FAQAccordion
+              items={items.map((faq) => ({
+                id: String(faq.id),
+                question: faq.question,
+                answer: faq.answer,
+              }))}
+            />
+          </div>
+        ))
+      }
+
+      {
+        uncategorized.length > 0 && (
+          <div>
+            <Heading as="h2" size="h3" class="mb-4">
+              More questions
+            </Heading>
+            <FAQAccordion
+              items={uncategorized.map((faq) => ({
+                id: String(faq.id),
+                question: faq.question,
+                answer: faq.answer,
+              }))}
+            />
+          </div>
+        )
+      }
+    </div>
+  </Section>
+</BaseLayout>

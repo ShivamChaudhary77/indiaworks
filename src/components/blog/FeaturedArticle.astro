@@ -1,0 +1,57 @@
+---
+import Badge from '../ui/Badge.astro';
+import ResponsiveImage from '../ui/ResponsiveImage.astro';
+import { formatDate, formatReadingTime } from '../../lib/content/format';
+import type { BlogPost } from '../../types/content';
+
+interface Props {
+  post: BlogPost;
+}
+
+const { post } = Astro.props;
+const readingTime = formatReadingTime(post.readingTime);
+---
+
+<a
+  href={post.url}
+  class="group grid gap-6 overflow-hidden rounded-lg border border-slate-200 bg-white lg:grid-cols-2 lg:gap-0"
+>
+  {
+    post.featuredImage && (
+      <div class="aspect-[16/9] overflow-hidden bg-brand-50 lg:aspect-auto">
+        <ResponsiveImage
+          image={post.featuredImage}
+          sizes="(min-width: 1024px) 600px, 100vw"
+          loading="eager"
+          fetchpriority="high"
+          class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+        />
+      </div>
+    )
+  }
+  <div class="flex flex-col justify-center gap-4 p-6 sm:p-8">
+    <div class="flex items-center gap-3">
+      {post.category && <Badge variant="accent">{post.category.name}</Badge>}
+      <span class="text-xs font-medium uppercase tracking-wide text-slate-500">Featured</span>
+    </div>
+    <h2
+      class="text-2xl font-semibold tracking-tight text-slate-900 group-hover:text-brand-700 sm:text-3xl"
+    >
+      {post.title}
+    </h2>
+    <p class="text-slate-600">{post.excerpt}</p>
+    <div class="flex items-center gap-2 text-sm text-slate-500">
+      {post.author && <span>{post.author.name}</span>}
+      <span aria-hidden="true">·</span>
+      <time datetime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
+      {
+        readingTime && (
+          <>
+            <span aria-hidden="true">·</span>
+            <span>{readingTime}</span>
+          </>
+        )
+      }
+    </div>
+  </div>
+</a>

@@ -1,0 +1,71 @@
+---
+import type { Pagination as PaginationData } from '../../types/content';
+
+interface Props {
+  pagination: PaginationData;
+  /** e.g. "/blog/" — page 1 lives here, later pages at `${basePath}page/2/` etc. */
+  basePath: string;
+}
+
+const { pagination, basePath } = Astro.props;
+const { page, totalPages } = pagination;
+
+function pageUrl(n: number): string {
+  return n <= 1 ? basePath : `${basePath}page/${n}/`;
+}
+
+const prevUrl = page > 1 ? pageUrl(page - 1) : null;
+const nextUrl = page < totalPages ? pageUrl(page + 1) : null;
+
+// Show current page ±1, plus first/last, with ellipses for gaps.
+const pages = new Set<number>([1, totalPages, page, page - 1, page + 1]);
+const pageNumbers = [...pages].filter((n) => n >= 1 && n <= totalPages).sort((a, b) => a - b);
+---
+
+{
+  totalPages > 1 && (
+    <nav aria-label="Pagination" class="flex items-center justify-center gap-1">
+      <a
+        href={prevUrl ?? undefined}
+        aria-disabled={!prevUrl}
+        class:list={[
+          'rounded-md px-3 py-2 text-sm font-medium',
+          prevUrl ? 'text-slate-700 hover:bg-surface' : 'pointer-events-none text-slate-300',
+        ]}
+      >
+        Previous
+      </a>
+
+      {pageNumbers.map((n, index) => (
+        <>
+          {index > 0 && pageNumbers[index - 1] !== n - 1 && (
+            <span class="px-2 text-sm text-slate-400" aria-hidden="true">
+              …
+            </span>
+          )}
+          <a
+            href={pageUrl(n)}
+            aria-current={n === page ? 'page' : undefined}
+            class:list={[
+              'min-w-9 rounded-md px-3 py-2 text-center text-sm font-medium',
+              n === page ? 'bg-brand-900 text-white' : 'text-slate-700 hover:bg-surface',
+            ]}
+          >
+            {n}
+          </a>
+        </>
+      ))}
+
+      <a
+        href={nextUrl ?? undefined}
+        aria-disabled={!nextUrl}
+        class:list={[
+          'rounded-md px-3 py-2 text-sm font-medium',
+          nextUrl ? 'text-slate-700 hover:bg-surface' : 'pointer-events-none text-slate-300',
+        ]}
+      >
+        Next
+      </a>
+    </nav>
+  )
+}
