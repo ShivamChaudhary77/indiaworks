@@ -1,0 +1,31 @@
+---
+import Section from '../ui/Section.astro';
+import Heading from '../typography/Heading.astro';
+import Text from '../typography/Text.astro';
+import ServiceCard from './ServiceCard.astro';
+import type { ServiceItem } from '../../types/marketing';
+
+interface Props {
+  heading: string;
+  description?: string;
+  items: ServiceItem[];
+}
+
+const { heading, description, items } = Astro.props as Props;
+---
+
+<Section>
+  <div class="max-w-2xl">
+    <Heading as="h2">{heading}</Heading>
+    {
+      description && (
+        <Text variant="lead" class="mt-4">
+          {description}
+        </Text>
+      )
+    }
+  </div>
+  <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+    {items.map((service) => <ServiceCard service={service} />)}
+  </div>
+</Section>

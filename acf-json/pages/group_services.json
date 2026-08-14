@@ -1,0 +1,670 @@
+[
+  {
+    "key": "group_services",
+    "title": "Services Detail (/fuer-unternehmen/leistungen/)",
+    "fields": [
+      {
+        "key": "group_svc_hero",
+        "label": "Hero",
+        "name": "hero",
+        "type": "group",
+        "instructions": "",
+        "required": 0,
+        "layout": "block",
+        "sub_fields": [
+          {
+            "key": "field_svc_hero_heading",
+            "label": "Heading",
+            "name": "heading",
+            "type": "text",
+            "instructions": "",
+            "required": 1,
+            "default_value": "Effizient. Rechtssicher. Zukunftsorientiert.",
+            "placeholder": "",
+            "maxlength": "",
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_svc_hero_subheading",
+            "label": "Subheading",
+            "name": "subheading",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "default_value": "Unsere Leistungen – Ihr Erfolg",
+            "placeholder": "",
+            "maxlength": "",
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_svc_hero_description",
+            "label": "Description",
+            "name": "description",
+            "type": "textarea",
+            "instructions": "",
+            "required": 1,
+            "default_value": "IndiaWorks vermittelt Fachkräfte und Azubis aus Indien – mit einem klar strukturierten Prozess, der Ihnen Zeit spart und Ihr Unternehmen voranbringt.",
+            "placeholder": "",
+            "rows": 4,
+            "new_lines": "",
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_svc_hero_cta",
+            "label": "CTA",
+            "name": "cta",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_svc_hero_cta_link",
+                "label": "Link",
+                "name": "link",
+                "type": "link",
+                "instructions": "",
+                "required": 1,
+                "return_format": "array",
+                "default_value": {
+                  "title": "Unverbindlich informieren",
+                  "url": "/kontakt/",
+                  "target": ""
+                },
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_svc_hero_cta_style",
+                "label": "Style",
+                "name": "style",
+                "type": "select",
+                "instructions": "",
+                "required": 0,
+                "choices": {
+                  "primary": "Primary",
+                  "secondary": "Secondary",
+                  "ghost": "Ghost"
+                },
+                "default_value": "primary",
+                "allow_null": 0,
+                "multiple": 0,
+                "ui": 0,
+                "return_format": "value",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              }
+            ],
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          }
+        ],
+        "wrapper": {
+          "width": "",
+          "class": "",
+          "id": ""
+        }
+      },
+      {
+        "key": "group_svc_advantages",
+        "label": "Advantages (\"Ihre Vorteile mit IndiaWorks\")",
+        "name": "advantages",
+        "type": "group",
+        "instructions": "",
+        "required": 0,
+        "layout": "block",
+        "sub_fields": [
+          {
+            "key": "field_svc_adv_heading",
+            "label": "Heading",
+            "name": "heading",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "default_value": "Ihre Vorteile mit IndiaWorks",
+            "placeholder": "",
+            "maxlength": "",
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_svc_adv_item_1",
+            "label": "Item 1",
+            "name": "item_1",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_svc_adv_item_1_text",
+                "label": "Text",
+                "name": "text",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Schnelle und effiziente Prozesse: Wir übernehmen den gesamten Ablauf für Sie.",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              }
+            ],
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_svc_adv_item_2",
+            "label": "Item 2",
+            "name": "item_2",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_svc_adv_item_2_text",
+                "label": "Text",
+                "name": "text",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Globale Rekrutierung mit lokalen Partnern: Exklusiver Zugang zu Magic Billion, Indiens führendem Anbieter für Fachkräfte.",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              }
+            ],
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_svc_adv_item_3",
+            "label": "Item 3",
+            "name": "item_3",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_svc_adv_item_3_text",
+                "label": "Text",
+                "name": "text",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Nachhaltige Besetzung offener Stellen: Fachkräfte mit langfristiger Perspektive.",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              }
+            ],
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_svc_adv_cta",
+            "label": "CTA",
+            "name": "cta",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_svc_adv_cta_link",
+                "label": "Link",
+                "name": "link",
+                "type": "link",
+                "instructions": "",
+                "required": 0,
+                "return_format": "array",
+                "default_value": {
+                  "title": "Lassen Sie uns sprechen",
+                  "url": "/kontakt/",
+                  "target": ""
+                },
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_svc_adv_cta_style",
+                "label": "Style",
+                "name": "style",
+                "type": "select",
+                "instructions": "",
+                "required": 0,
+                "choices": {
+                  "primary": "Primary",
+                  "secondary": "Secondary",
+                  "ghost": "Ghost"
+                },
+                "default_value": "primary",
+                "allow_null": 0,
+                "multiple": 0,
+                "ui": 0,
+                "return_format": "value",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              }
+            ],
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          }
+        ],
+        "wrapper": {
+          "width": "",
+          "class": "",
+          "id": ""
+        }
+      },
+      {
+        "key": "group_svc_services",
+        "label": "Services (\"Unsere Leistungen auf einen Blick\")",
+        "name": "services",
+        "type": "group",
+        "instructions": "IMPORTANT: this dedicated services page lists only 4 services live, while the Homepage ACF group (acf-json/group_homepage_fields.json) lists 6. This discrepancy is real (confirmed independently, not a fetch error) — see docs/phase-4d-acf-pages.md for the flag. Do not silently reconcile; 4 slots here matches what is actually live on this URL.",
+        "required": 0,
+        "layout": "block",
+        "sub_fields": [
+          {
+            "key": "field_svc_svc_heading",
+            "label": "Heading",
+            "name": "heading",
+            "type": "text",
+            "instructions": "",
+            "required": 1,
+            "default_value": "Unsere Leistungen auf einen Blick",
+            "placeholder": "",
+            "maxlength": "",
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_svc_svc_item_1",
+            "label": "Item 1",
+            "name": "item_1",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_svc_svc_item_1_title",
+                "label": "Title",
+                "name": "title",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Fachkräftevermittlung",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_svc_svc_item_1_description",
+                "label": "Description",
+                "name": "description",
+                "type": "textarea",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Passgenaue Talente für Ihr Unternehmen. Wir übernehmen die Vorauswahl qualifizierter Kandidaten und steuern den gesamten Prozess.",
+                "placeholder": "",
+                "rows": 2,
+                "new_lines": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              }
+            ],
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_svc_svc_item_2",
+            "label": "Item 2",
+            "name": "item_2",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_svc_svc_item_2_title",
+                "label": "Title",
+                "name": "title",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Visa- und Anerkennungsprozesse",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_svc_svc_item_2_description",
+                "label": "Description",
+                "name": "description",
+                "type": "textarea",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Wir kümmern uns um alle bürokratischen Hürden und stellen sicher, dass alles rechtssicher abläuft.",
+                "placeholder": "",
+                "rows": 2,
+                "new_lines": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              }
+            ],
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_svc_svc_item_3",
+            "label": "Item 3",
+            "name": "item_3",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_svc_svc_item_3_title",
+                "label": "Title",
+                "name": "title",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Onboarding & Integration",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_svc_svc_item_3_description",
+                "label": "Description",
+                "name": "description",
+                "type": "textarea",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Erfolgreicher Start durch gezielte Unterstützung wie Schulungen für die Fachkräfte aber auch die Arbeitgeber.",
+                "placeholder": "",
+                "rows": 2,
+                "new_lines": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              }
+            ],
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_svc_svc_item_4",
+            "label": "Item 4",
+            "name": "item_4",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_svc_svc_item_4_title",
+                "label": "Title",
+                "name": "title",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Langfristige Begleitung",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_svc_svc_item_4_description",
+                "label": "Description",
+                "name": "description",
+                "type": "textarea",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Unterstützung über die Einstellung hinaus. Mit der IndiaWorks und Magic Billion Alumni-Community stellen wir langfristigen Erfolg sicher.",
+                "placeholder": "",
+                "rows": 2,
+                "new_lines": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              }
+            ],
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          }
+        ],
+        "wrapper": {
+          "width": "",
+          "class": "",
+          "id": ""
+        }
+      },
+      {
+        "key": "group_svc_final_cta",
+        "label": "Final CTA",
+        "name": "final_cta",
+        "type": "group",
+        "instructions": "",
+        "required": 0,
+        "layout": "block",
+        "sub_fields": [
+          {
+            "key": "field_svc_fc_heading",
+            "label": "Heading",
+            "name": "heading",
+            "type": "text",
+            "instructions": "",
+            "required": 1,
+            "default_value": "Durchstarten mit IndiaWorks!",
+            "placeholder": "",
+            "maxlength": "",
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_svc_fc_description",
+            "label": "Description",
+            "name": "description",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "default_value": "Nutzen Sie unsere bewährten Lösungen und sichern Sie sich qualifizierte Talente für die Zukunft.",
+            "placeholder": "",
+            "rows": 2,
+            "new_lines": "",
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_svc_fc_cta",
+            "label": "CTA",
+            "name": "cta",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_svc_fc_cta_link",
+                "label": "Link",
+                "name": "link",
+                "type": "link",
+                "instructions": "",
+                "required": 1,
+                "return_format": "array",
+                "default_value": {
+                  "title": "Jetzt unverbindlich anfragen",
+                  "url": "/kontakt/",
+                  "target": ""
+                },
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_svc_fc_cta_style",
+                "label": "Style",
+                "name": "style",
+                "type": "select",
+                "instructions": "",
+                "required": 0,
+                "choices": {
+                  "primary": "Primary",
+                  "secondary": "Secondary",
+                  "ghost": "Ghost"
+                },
+                "default_value": "primary",
+                "allow_null": 0,
+                "multiple": 0,
+                "ui": 0,
+                "return_format": "value",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              }
+            ],
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          }
+        ],
+        "wrapper": {
+          "width": "",
+          "class": "",
+          "id": ""
+        }
+      }
+    ],
+    "location": [
+      [
+        {
+          "param": "post_type",
+          "operator": "==",
+          "value": "page"
+        }
+      ]
+    ],
+    "menu_order": 30,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 1
+  }
+]

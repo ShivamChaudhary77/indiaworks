@@ -28,6 +28,9 @@ export default defineConfig({
       }),
       WORDPRESS_URL: envField.string({ context: 'server', access: 'public' }),
       WORDPRESS_API_URL: envField.string({ context: 'server', access: 'public' }),
+      // The WordPress Page ID for the homepage — single source of truth, per
+      // docs/homepage-wordpress-integration.md. Not hardcoded elsewhere.
+      WORDPRESS_HOME_ID: envField.number({ context: 'server', access: 'public', default: 3779 }),
     },
   },
 

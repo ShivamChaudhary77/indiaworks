@@ -1,0 +1,1178 @@
+[
+  {
+    "key": "group_press",
+    "title": "Press (/uber-uns/presse/)",
+    "fields": [
+      {
+        "key": "group_pr_hero",
+        "label": "Hero",
+        "name": "hero",
+        "type": "group",
+        "instructions": "",
+        "required": 0,
+        "layout": "block",
+        "sub_fields": [
+          {
+            "key": "field_pr_hero_heading",
+            "label": "Heading",
+            "name": "heading",
+            "type": "text",
+            "instructions": "",
+            "required": 1,
+            "default_value": "IndiaWorks in den Medien",
+            "placeholder": "",
+            "maxlength": "",
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_pr_hero_subheading",
+            "label": "Subheading",
+            "name": "subheading",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "default_value": "Was andere über uns sagen",
+            "placeholder": "",
+            "maxlength": "",
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_pr_hero_description",
+            "label": "Description",
+            "name": "description",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "default_value": "Hier finden Sie ausgewählte Presseberichte, Interviews und Erwähnungen in Fachmedien – als weiterer Beleg für unsere Seriosität und Wirkung.",
+            "placeholder": "",
+            "rows": 2,
+            "new_lines": "",
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          }
+        ],
+        "wrapper": {
+          "width": "",
+          "class": "",
+          "id": ""
+        }
+      },
+      {
+        "key": "group_pr_featured",
+        "label": "Featured Item",
+        "name": "featured_item",
+        "type": "group",
+        "instructions": "",
+        "required": 0,
+        "layout": "block",
+        "sub_fields": [
+          {
+            "key": "field_pr_feat_title",
+            "label": "Title",
+            "name": "title",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "default_value": "Fachkraft Busfahrer: Von Indien ins Land der StVo",
+            "placeholder": "",
+            "maxlength": "",
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_pr_feat_description",
+            "label": "Description",
+            "name": "description",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "default_value": "In Deutschland könnten bis 2030 an die 87.000 Busfahrer fehlen, warnt der Bus-Verband. Gesucht werden also Fachkräfte – auch in Indien. Doch Bus fahren in Deutschland ist eine ganz andere Sache als Bus fahren in Indien.",
+            "placeholder": "",
+            "rows": 3,
+            "new_lines": "",
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_pr_feat_cta_label",
+            "label": "CTA Label",
+            "name": "cta_label",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "default_value": "Jetzt reinhören",
+            "placeholder": "",
+            "maxlength": "",
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_pr_feat_cta_url",
+            "label": "CTA URL",
+            "name": "cta_url",
+            "type": "url",
+            "instructions": "",
+            "required": 0,
+            "default_value": "https://www.swr.de/swrkultur/leben-und-gesellschaft/fachkraft-busfahrer-von-indien-ins-land-der-stvo-matinee-swr-kultur-20250330-100.html",
+            "placeholder": "",
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          }
+        ],
+        "wrapper": {
+          "width": "",
+          "class": "",
+          "id": ""
+        }
+      },
+      {
+        "key": "group_pr_list",
+        "label": "Press List (\"Ausgewählte Presseartikel aus der Region, Deutschland und der Welt\")",
+        "name": "press_list",
+        "type": "group",
+        "instructions": "Item 7 (FAZ) links to a third-party PDF reproduction on magicbillion.in, not FAZ's own site — real live behavior, not an extraction error; worth flagging for link-rot/licensing awareness before republishing.",
+        "required": 0,
+        "layout": "block",
+        "sub_fields": [
+          {
+            "key": "field_pr_list_heading",
+            "label": "Heading",
+            "name": "heading",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "default_value": "Ausgewählte Presseartikel aus der Region, Deutschland und der Welt",
+            "placeholder": "",
+            "maxlength": "",
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_pr_item_item_1",
+            "label": "Press Item 1",
+            "name": "item_1",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_pr_item_item_1_date",
+                "label": "Date Label",
+                "name": "date",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Audiobeitrag vom 9. Februar 2023",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_pr_item_item_1_title",
+                "label": "Title",
+                "name": "title",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "The great German sausage crisis",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_pr_item_item_1_excerpt",
+                "label": "Excerpt",
+                "name": "excerpt",
+                "type": "textarea",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Im Jahr 2002 gab es in Deutschland etwa 19.000 kleine, nachbarschaftliche Metzgereien. Sie produzierten und verkauften unter anderem das „große Emblem\" der deutschen Nationalkost - die Wurst.",
+                "placeholder": "",
+                "rows": 2,
+                "new_lines": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_pr_item_item_1_cta_label",
+                "label": "CTA Label",
+                "name": "cta_label",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Reinhören",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_pr_item_item_1_url",
+                "label": "URL",
+                "name": "url",
+                "type": "url",
+                "instructions": "",
+                "required": 0,
+                "default_value": "https://www.bbc.co.uk/sounds/play/w3ct304x",
+                "placeholder": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              }
+            ],
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_pr_item_item_2",
+            "label": "Press Item 2",
+            "name": "item_2",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_pr_item_item_2_date",
+                "label": "Date Label",
+                "name": "date",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Video vom 09. Januar 2025",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_pr_item_item_2_title",
+                "label": "Title",
+                "name": "title",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Viele Jobs, keine Bewerber",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_pr_item_item_2_excerpt",
+                "label": "Excerpt",
+                "name": "excerpt",
+                "type": "textarea",
+                "instructions": "",
+                "required": 0,
+                "default_value": "In Deutschland werden verzweifelt Fachkräfte gesucht, 1,8 Millionen Stellen sind momentan nicht besetzt. Vor allem in der Sozialarbeit, Kinderbetreuung und Pflege fehlen Arbeitskräfte, ebenso im Handwerk.",
+                "placeholder": "",
+                "rows": 2,
+                "new_lines": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_pr_item_item_2_cta_label",
+                "label": "CTA Label",
+                "name": "cta_label",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Anschauen",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_pr_item_item_2_url",
+                "label": "URL",
+                "name": "url",
+                "type": "url",
+                "instructions": "",
+                "required": 0,
+                "default_value": "https://www.ardmediathek.de/video/Y3JpZDovL3N3ci5kZS9hZXgvbzE4NzE1Nzc",
+                "placeholder": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              }
+            ],
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_pr_item_item_3",
+            "label": "Press Item 3",
+            "name": "item_3",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_pr_item_item_3_date",
+                "label": "Date Label",
+                "name": "date",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Artikel vom 3. März 2023",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_pr_item_item_3_title",
+                "label": "Title",
+                "name": "title",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Indische Metzger-Azubis bewähren sich in Südbaden",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_pr_item_item_3_excerpt",
+                "label": "Excerpt",
+                "name": "excerpt",
+                "type": "textarea",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Vor einem halben Jahr haben 13 Inder ihre Ausbildung im südbadischen Fleischerhandwerk begonnen. Nun ziehen die Organisatoren eine erste, positive Bilanz. Im Sommer kommen neue Azubis.",
+                "placeholder": "",
+                "rows": 2,
+                "new_lines": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_pr_item_item_3_cta_label",
+                "label": "CTA Label",
+                "name": "cta_label",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Lesen",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_pr_item_item_3_url",
+                "label": "URL",
+                "name": "url",
+                "type": "url",
+                "instructions": "",
+                "required": 0,
+                "default_value": "https://www.badische-zeitung.de/indische-metzger-azubis-bewaehren-sich-in-suedbaden--246033462.html",
+                "placeholder": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              }
+            ],
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_pr_item_item_4",
+            "label": "Press Item 4",
+            "name": "item_4",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_pr_item_item_4_date",
+                "label": "Date Label",
+                "name": "date",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Artikel vom 27. Dezember 2022",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_pr_item_item_4_title",
+                "label": "Title",
+                "name": "title",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Gekommen, um Wurst zu wiegen",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_pr_item_item_4_excerpt",
+                "label": "Excerpt",
+                "name": "excerpt",
+                "type": "textarea",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Sie sind IT-Expertin oder Mechaniker. Jetzt sind 13 Menschen aus Indien nach Südbaden gezogen, um in Metzgereien ausgebildet zu werden. Dort hofft man, dass sie bleiben.",
+                "placeholder": "",
+                "rows": 2,
+                "new_lines": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_pr_item_item_4_cta_label",
+                "label": "CTA Label",
+                "name": "cta_label",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Lesen",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_pr_item_item_4_url",
+                "label": "URL",
+                "name": "url",
+                "type": "url",
+                "instructions": "",
+                "required": 0,
+                "default_value": "https://www.zeit.de/arbeit/2022-12/indische-fachkraefte-suedbaden-deutsche-metzgerei-ausbildung-fachkraeftemangel",
+                "placeholder": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              }
+            ],
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_pr_item_item_5",
+            "label": "Press Item 5",
+            "name": "item_5",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_pr_item_item_5_date",
+                "label": "Date Label",
+                "name": "date",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "(Datum nicht bestätigt)",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_pr_item_item_5_title",
+                "label": "Title",
+                "name": "title",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Aus Indien nach Südbaden – Auszubildende fürs Handwerk",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_pr_item_item_5_excerpt",
+                "label": "Excerpt",
+                "name": "excerpt",
+                "type": "textarea",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Der Fachkräftemangel im Handwerk wird immer spürbarer. Viele Betriebe finden kaum mehr geeignete Auszubildende. Das Fachkräfteeinwanderungsgesetz bietet Möglichkeiten.",
+                "placeholder": "",
+                "rows": 2,
+                "new_lines": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_pr_item_item_5_cta_label",
+                "label": "CTA Label",
+                "name": "cta_label",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Lesen",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_pr_item_item_5_url",
+                "label": "URL",
+                "name": "url",
+                "type": "url",
+                "instructions": "",
+                "required": 0,
+                "default_value": "https://www.hwk-freiburg.de/ains-ah/",
+                "placeholder": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              }
+            ],
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_pr_item_item_6",
+            "label": "Press Item 6",
+            "name": "item_6",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_pr_item_item_6_date",
+                "label": "Date Label",
+                "name": "date",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Artikel vom 13. April 2023",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_pr_item_item_6_title",
+                "label": "Title",
+                "name": "title",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Recruiting: Emotionen wecken",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_pr_item_item_6_excerpt",
+                "label": "Excerpt",
+                "name": "excerpt",
+                "type": "textarea",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Wie findet und bindet man Mitarbeitende? Diese Frage stellt sich jedes Unternehmen – und jüngst auch der Marketing-Talk in Freiburg. Dort gab es Antworten von Branchenvertretern aus dem Baugewerbe, Gastronomie und Handwerk.",
+                "placeholder": "",
+                "rows": 2,
+                "new_lines": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_pr_item_item_6_cta_label",
+                "label": "CTA Label",
+                "name": "cta_label",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Lesen",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_pr_item_item_6_url",
+                "label": "URL",
+                "name": "url",
+                "type": "url",
+                "instructions": "",
+                "required": 0,
+                "default_value": "https://www.netzwerk-suedbaden.de/recruiting-emotionen-wecken/",
+                "placeholder": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              }
+            ],
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_pr_item_item_7",
+            "label": "Press Item 7",
+            "name": "item_7",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_pr_item_item_7_date",
+                "label": "Date Label",
+                "name": "date",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Artikel vom 14. Februar 2024",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_pr_item_item_7_title",
+                "label": "Title",
+                "name": "title",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "„Die Inder sind mein Kapital\"",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_pr_item_item_7_excerpt",
+                "label": "Excerpt",
+                "name": "excerpt",
+                "type": "textarea",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Deutschland hat zu wenig, Indien zu viele Fachkräfte. Der badische Metzgermeister Joachim Lederer erkennt darin das Potential für eine Revolution.",
+                "placeholder": "",
+                "rows": 2,
+                "new_lines": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_pr_item_item_7_cta_label",
+                "label": "CTA Label",
+                "name": "cta_label",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Lesen",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_pr_item_item_7_url",
+                "label": "URL",
+                "name": "url",
+                "type": "url",
+                "instructions": "",
+                "required": 0,
+                "default_value": "https://germany.magicbillion.in/wp-content/uploads/2024/03/FAZ-14022024-die-inder-sind-mein-kapital-artikel-erweitert.pdf",
+                "placeholder": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              }
+            ],
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_pr_item_item_8",
+            "label": "Press Item 8",
+            "name": "item_8",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_pr_item_item_8_date",
+                "label": "Date Label",
+                "name": "date",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Artikel vom 16. Mai 2023",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_pr_item_item_8_title",
+                "label": "Title",
+                "name": "title",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "What Everyone - Except the U.S. - Has Learned About Immigration",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_pr_item_item_8_excerpt",
+                "label": "Excerpt",
+                "name": "excerpt",
+                "type": "textarea",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Washington remains divided over allowing more foreign workers while global rivals lower barriers to ease persistent labor shortages.",
+                "placeholder": "",
+                "rows": 2,
+                "new_lines": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_pr_item_item_8_cta_label",
+                "label": "CTA Label",
+                "name": "cta_label",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Lesen",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_pr_item_item_8_url",
+                "label": "URL",
+                "name": "url",
+                "type": "url",
+                "instructions": "",
+                "required": 0,
+                "default_value": "https://www.wsj.com/economy/the-worlds-biggest-economies-cautiously-open-their-doors-to-more-foreign-workers-664c3549",
+                "placeholder": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              }
+            ],
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_pr_item_item_9",
+            "label": "Press Item 9",
+            "name": "item_9",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_pr_item_item_9_date",
+                "label": "Date Label",
+                "name": "date",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Artikel vom 09. September 2024",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_pr_item_item_9_title",
+                "label": "Title",
+                "name": "title",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "An den Fleisch- und Käsetheken fehlt das Personal",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_pr_item_item_9_excerpt",
+                "label": "Excerpt",
+                "name": "excerpt",
+                "type": "textarea",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Ist die Bedientheke ein Auslaufmodell? Laut Lebensmittelhandel wird es immer schwerer, den Tresen durchgehend zu besetzen. Manche Supermärkte verkürzen ihn nun – oder rekrutieren Personal in Indien.",
+                "placeholder": "",
+                "rows": 2,
+                "new_lines": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_pr_item_item_9_cta_label",
+                "label": "CTA Label",
+                "name": "cta_label",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Lesen",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_pr_item_item_9_url",
+                "label": "URL",
+                "name": "url",
+                "type": "url",
+                "instructions": "",
+                "required": 0,
+                "default_value": "https://www.spiegel.de/wirtschaft/service/supermaerkte-in-deutschland-an-fleisch-und-kaese-theken-fehlt-das-personal-a-fff0b811-7d76-446d-8cab-81d56d1a775a",
+                "placeholder": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              }
+            ],
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          }
+        ],
+        "wrapper": {
+          "width": "",
+          "class": "",
+          "id": ""
+        }
+      },
+      {
+        "key": "group_pr_contact",
+        "label": "Press Contact (\"Pressekontakt\")",
+        "name": "press_contact",
+        "type": "group",
+        "instructions": "",
+        "required": 0,
+        "layout": "block",
+        "sub_fields": [
+          {
+            "key": "field_pr_pc_heading",
+            "label": "Heading",
+            "name": "heading",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "default_value": "Pressekontakt",
+            "placeholder": "",
+            "maxlength": "",
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_pr_pc_description",
+            "label": "Description",
+            "name": "description",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "default_value": "Sie möchten über IndiaWorks berichten? Gerne stellen wir Ihnen Bildmaterial, Ansprechpartner oder Informationen zur Verfügung.",
+            "placeholder": "",
+            "rows": 2,
+            "new_lines": "",
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_pr_pc_name",
+            "label": "Contact Name",
+            "name": "contact_name",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "default_value": "Chiara Adam-Gupta",
+            "placeholder": "",
+            "maxlength": "",
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_pr_pc_role",
+            "label": "Contact Role",
+            "name": "contact_role",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "default_value": "Program Managerin",
+            "placeholder": "",
+            "maxlength": "",
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_pr_pc_email",
+            "label": "Contact Email",
+            "name": "contact_email",
+            "type": "email",
+            "instructions": "",
+            "required": 0,
+            "default_value": "chiara@india-works.de",
+            "placeholder": "",
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_pr_pc_linkedin",
+            "label": "Contact LinkedIn URL",
+            "name": "contact_linkedin",
+            "type": "url",
+            "instructions": "",
+            "required": 0,
+            "default_value": "https://linkedin.com/in/chiara-adam235/",
+            "placeholder": "",
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          }
+        ],
+        "wrapper": {
+          "width": "",
+          "class": "",
+          "id": ""
+        }
+      }
+    ],
+    "location": [
+      [
+        {
+          "param": "post_type",
+          "operator": "==",
+          "value": "page"
+        }
+      ]
+    ],
+    "menu_order": 140,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 1
+  }
+]

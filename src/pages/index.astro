@@ -1,17 +1,58 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/sections/Hero.astro';
+import TrustBar from '../components/sections/TrustBar.astro';
+import ServiceGrid from '../components/sections/ServiceGrid.astro';
+import AudienceSection from '../components/sections/AudienceSection.astro';
+import ProcessSteps from '../components/sections/ProcessSteps.astro';
+import FeaturedContent from '../components/sections/FeaturedContent.astro';
+import FAQPreview from '../components/sections/FAQPreview.astro';
+import CTASection from '../components/sections/CTASection.astro';
+import { content } from '../lib/content';
+import { getHomepage } from '../lib/wordpress/homepage';
+import { mockHomepage } from '../data/homepage/mockHomepage';
+import { defaultSEO } from '../lib/seo/normalize';
+import { graph, organizationSchema, websiteSchema } from '../lib/seo/schema';
+import { siteConfig } from '../config/site';
 
+// Production content source is WordPress (Page ID = WORDPRESS_HOME_ID, see
+// astro.config.mjs). Mock data is a resilience fallback only — used when the
+// WordPress request fails, not as the primary source. See
+// docs/homepage-wordpress-integration.md.
+const wpHomepage = await getHomepage();
+if (!wpHomepage) {
+  console.warn('Homepage: falling back to local mock data — WordPress homepage fetch failed.');
+}
+const homepage = wpHomepage ?? mockHomepage;
+
+const [{ items: latestPosts }, faqs] = await Promise.all([
+  content.getPosts({ perPage: 3 }),
+  content.getFAQs(),
+]);
+
+const seo = defaultSEO('/', {
+  title: siteConfig.defaultTitle,
+  description: siteConfig.defaultDescription,
+});
+
+const structuredData = graph(organizationSchema(), websiteSchema());
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
-    <meta name="viewport" content="width=device-width" />
-    <meta name="generator" content={Astro.generator} />
-    <title>Astro</title>
-  </head>
-  <body>
-    <h1>Astro</h1>
-  </body>
-</html>
+<BaseLayout seo={seo} structuredData={structuredData}>
+  <Hero content={homepage.hero} />
+  <TrustBar items={homepage.trustBar} />
+  <ServiceGrid
+    heading={homepage.services.heading}
+    description={homepage.services.description ?? undefined}
+    items={homepage.services.items}
+  />
+  <AudienceSection heading={homepage.audience.heading} items={homepage.audience.items} />
+  <ProcessSteps heading={homepage.process.heading} steps={homepage.process.steps} />
+  <FeaturedContent heading={homepage.featuredContentHeading} posts={latestPosts} />
+  <FAQPreview faqs={faqs.slice(0, 4)} />
+  <CTASection
+    heading={homepage.finalCta.heading}
+    description={homepage.finalCta.description ?? undefined}
+    cta={homepage.finalCta.cta}
+  />
+</BaseLayout>

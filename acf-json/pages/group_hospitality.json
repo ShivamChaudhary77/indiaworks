@@ -1,0 +1,1281 @@
+[
+  {
+    "key": "group_ihg",
+    "title": "Industry — Hospitality (/branchen/gastgewerbe/)",
+    "fields": [
+      {
+        "key": "group_ihg_hero",
+        "label": "Hero",
+        "name": "hero",
+        "type": "group",
+        "instructions": "",
+        "required": 0,
+        "layout": "block",
+        "sub_fields": [
+          {
+            "key": "field_ihg_hero_heading",
+            "label": "Heading",
+            "name": "heading",
+            "type": "text",
+            "instructions": "",
+            "required": 1,
+            "default_value": "Verlässliche Kräfte für Küche, Service und Hotel",
+            "placeholder": "",
+            "maxlength": "",
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_ihg_hero_tagline",
+            "label": "Tagline",
+            "name": "tagline",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "default_value": "Damit der Laden läuft – mit motivierten Talenten aus Indien.",
+            "placeholder": "",
+            "maxlength": "",
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_ihg_hero_description",
+            "label": "Description",
+            "name": "description",
+            "type": "textarea",
+            "instructions": "",
+            "required": 1,
+            "default_value": "IndiaWorks bringt ausgebildete Fachkräfte und Azubis ins europäische Gastgewerbe – qualifiziert, sprachlich vorbereitet und langfristig planbar.",
+            "placeholder": "",
+            "rows": 4,
+            "new_lines": "",
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_ihg_hero_cta",
+            "label": "CTA",
+            "name": "cta",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_ihg_hero_cta_link",
+                "label": "Link",
+                "name": "link",
+                "type": "link",
+                "instructions": "",
+                "required": 1,
+                "return_format": "array",
+                "default_value": {
+                  "title": "Fachkräfte sichern",
+                  "url": "/kontakt/",
+                  "target": ""
+                },
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_ihg_hero_cta_style",
+                "label": "Style",
+                "name": "style",
+                "type": "select",
+                "instructions": "",
+                "required": 0,
+                "choices": {
+                  "primary": "Primary",
+                  "secondary": "Secondary",
+                  "ghost": "Ghost"
+                },
+                "default_value": "primary",
+                "allow_null": 0,
+                "multiple": 0,
+                "ui": 0,
+                "return_format": "value",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              }
+            ],
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          }
+        ],
+        "wrapper": {
+          "width": "",
+          "class": "",
+          "id": ""
+        }
+      },
+      {
+        "key": "group_ihg_roles",
+        "label": "Roles We Place",
+        "name": "roles",
+        "type": "group",
+        "instructions": "",
+        "required": 0,
+        "layout": "block",
+        "sub_fields": [
+          {
+            "key": "field_ihg_roles_heading",
+            "label": "Heading",
+            "name": "heading",
+            "type": "text",
+            "instructions": "",
+            "required": 1,
+            "default_value": "Fachkräfte für Ihre Anforderungen",
+            "placeholder": "",
+            "maxlength": "",
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_ihg_roles_intro",
+            "label": "Intro",
+            "name": "intro",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "default_value": "Die Herausforderungen im Gastgewerbe sind vielfältig: hohe Fluktuation, Fachkräftemangel, Saisonalität. IndiaWorks vermittelt verlässliche und qualifizierte Talente",
+            "placeholder": "",
+            "rows": 2,
+            "new_lines": "",
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_ihg_roles_item_1",
+            "label": "Role 1",
+            "name": "item_1",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_ihg_roles_item_1_title",
+                "label": "Title",
+                "name": "title",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Küche",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_ihg_roles_item_1_description",
+                "label": "Description",
+                "name": "description",
+                "type": "textarea",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Köche, Küchenhilfen mit Ausbildung, Spezialisten für internationale Küche",
+                "placeholder": "",
+                "rows": 2,
+                "new_lines": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              }
+            ],
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_ihg_roles_item_2",
+            "label": "Role 2",
+            "name": "item_2",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_ihg_roles_item_2_title",
+                "label": "Title",
+                "name": "title",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Service",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_ihg_roles_item_2_description",
+                "label": "Description",
+                "name": "description",
+                "type": "textarea",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Restaurantfachleute, Servicekräfte mit Berufserfahrung und Sprachkenntnissen in der Landessprache",
+                "placeholder": "",
+                "rows": 2,
+                "new_lines": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              }
+            ],
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_ihg_roles_item_3",
+            "label": "Role 3",
+            "name": "item_3",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_ihg_roles_item_3_title",
+                "label": "Title",
+                "name": "title",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Housekeeping",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_ihg_roles_item_3_description",
+                "label": "Description",
+                "name": "description",
+                "type": "textarea",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Reinigungspersonal mit Erfahrung in Hotellerie und Gastronomie",
+                "placeholder": "",
+                "rows": 2,
+                "new_lines": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              }
+            ],
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_ihg_roles_item_4",
+            "label": "Role 4",
+            "name": "item_4",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_ihg_roles_item_4_title",
+                "label": "Title",
+                "name": "title",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Hotelmanagement",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_ihg_roles_item_4_description",
+                "label": "Description",
+                "name": "description",
+                "type": "textarea",
+                "instructions": "",
+                "required": 0,
+                "default_value": "ausgebildete Kräfte mit internationalem Background",
+                "placeholder": "",
+                "rows": 2,
+                "new_lines": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              }
+            ],
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_ihg_roles_cta",
+            "label": "CTA",
+            "name": "cta",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_ihg_roles_cta_link",
+                "label": "Link",
+                "name": "link",
+                "type": "link",
+                "instructions": "",
+                "required": 0,
+                "return_format": "array",
+                "default_value": {
+                  "title": "Mehr erfahren",
+                  "url": "/fuer-unternehmen/fachkraefte/",
+                  "target": ""
+                },
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_ihg_roles_cta_style",
+                "label": "Style",
+                "name": "style",
+                "type": "select",
+                "instructions": "",
+                "required": 0,
+                "choices": {
+                  "primary": "Primary",
+                  "secondary": "Secondary",
+                  "ghost": "Ghost"
+                },
+                "default_value": "primary",
+                "allow_null": 0,
+                "multiple": 0,
+                "ui": 0,
+                "return_format": "value",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              }
+            ],
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          }
+        ],
+        "wrapper": {
+          "width": "",
+          "class": "",
+          "id": ""
+        }
+      },
+      {
+        "key": "group_ihg_process",
+        "label": "Process",
+        "name": "process",
+        "type": "group",
+        "instructions": "",
+        "required": 0,
+        "layout": "block",
+        "sub_fields": [
+          {
+            "key": "field_ihg_proc_heading",
+            "label": "Heading",
+            "name": "heading",
+            "type": "text",
+            "instructions": "",
+            "required": 1,
+            "default_value": "So läuft die Vermittlung ab",
+            "placeholder": "",
+            "maxlength": "",
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_ihg_proc_subheading",
+            "label": "Subheading",
+            "name": "subheading",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "default_value": "Von der ersten Anfrage bis zum erfolgreichen Onboarding: So kommen Ihre neuen Teammitglieder strukturiert und sicher in Ihren Betrieb.",
+            "placeholder": "",
+            "maxlength": "",
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_ihg_step_item_1",
+            "label": "Step 1",
+            "name": "item_1",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_ihg_step_item_1_title",
+                "label": "Title",
+                "name": "title",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Bedarf klären",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_ihg_step_item_1_description",
+                "label": "Description",
+                "name": "description",
+                "type": "textarea",
+                "instructions": "",
+                "required": 0,
+                "default_value": "gemeinsam mit Ihnen entwickeln wir das passende Anforderungsprofil",
+                "placeholder": "",
+                "rows": 2,
+                "new_lines": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              }
+            ],
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_ihg_step_item_2",
+            "label": "Step 2",
+            "name": "item_2",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_ihg_step_item_2_title",
+                "label": "Title",
+                "name": "title",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Auswahl & Gespräche",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_ihg_step_item_2_description",
+                "label": "Description",
+                "name": "description",
+                "type": "textarea",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Sie lernen gezielt vorqualifizierte Kandidaten kennen",
+                "placeholder": "",
+                "rows": 2,
+                "new_lines": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              }
+            ],
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_ihg_step_item_3",
+            "label": "Step 3",
+            "name": "item_3",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_ihg_step_item_3_title",
+                "label": "Title",
+                "name": "title",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Vorbereitung",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_ihg_step_item_3_description",
+                "label": "Description",
+                "name": "description",
+                "type": "textarea",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Sprachkurse, interkulturelles Training, Visum, Anreise",
+                "placeholder": "",
+                "rows": 2,
+                "new_lines": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              }
+            ],
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_ihg_step_item_4",
+            "label": "Step 4",
+            "name": "item_4",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_ihg_step_item_4_title",
+                "label": "Title",
+                "name": "title",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Ankommen & Durchstarten",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_ihg_step_item_4_description",
+                "label": "Description",
+                "name": "description",
+                "type": "textarea",
+                "instructions": "",
+                "required": 0,
+                "default_value": "wir begleiten Integration und Onboarding",
+                "placeholder": "",
+                "rows": 2,
+                "new_lines": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              }
+            ],
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_ihg_proc_cta",
+            "label": "CTA",
+            "name": "cta",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_ihg_proc_cta_link",
+                "label": "Link",
+                "name": "link",
+                "type": "link",
+                "instructions": "",
+                "required": 0,
+                "return_format": "array",
+                "default_value": {
+                  "title": "Unser Prozess",
+                  "url": "/fuer-unternehmen/prozess/",
+                  "target": ""
+                },
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_ihg_proc_cta_style",
+                "label": "Style",
+                "name": "style",
+                "type": "select",
+                "instructions": "",
+                "required": 0,
+                "choices": {
+                  "primary": "Primary",
+                  "secondary": "Secondary",
+                  "ghost": "Ghost"
+                },
+                "default_value": "primary",
+                "allow_null": 0,
+                "multiple": 0,
+                "ui": 0,
+                "return_format": "value",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              }
+            ],
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          }
+        ],
+        "wrapper": {
+          "width": "",
+          "class": "",
+          "id": ""
+        }
+      },
+      {
+        "key": "group_ihg_testimonials",
+        "label": "Testimonials",
+        "name": "testimonials",
+        "type": "group",
+        "instructions": "Fixed slots (not a Repeater — ACF Free constraint) sized to the richest industry page (Handwerk, 4 testimonials); other industries use fewer slots and leave the rest empty.",
+        "required": 0,
+        "layout": "block",
+        "sub_fields": [
+          {
+            "key": "field_ihg_testi_item_1",
+            "label": "Testimonial 1",
+            "name": "item_1",
+            "type": "group",
+            "instructions": "Optional slot — not used by this industry (fewer testimonials exist live than the max slot count across all 4 industry pages).",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_ihg_testi_item_1_quote",
+                "label": "Quote",
+                "name": "quote",
+                "type": "textarea",
+                "instructions": "",
+                "required": 0,
+                "default_value": "",
+                "placeholder": "",
+                "rows": 4,
+                "new_lines": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_ihg_testi_item_1_name",
+                "label": "Name",
+                "name": "name",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_ihg_testi_item_1_role",
+                "label": "Role",
+                "name": "role",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_ihg_testi_item_1_employer",
+                "label": "Employer",
+                "name": "employer",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_ihg_testi_item_1_image",
+                "label": "Photo",
+                "name": "image",
+                "type": "image",
+                "instructions": "No default — an image from the old site was not migrated. Upload a real image manually; do not invent a media ID.",
+                "required": 0,
+                "return_format": "array",
+                "preview_size": "medium",
+                "library": "all",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              }
+            ],
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_ihg_testi_item_2",
+            "label": "Testimonial 2",
+            "name": "item_2",
+            "type": "group",
+            "instructions": "Optional slot — not used by this industry (fewer testimonials exist live than the max slot count across all 4 industry pages).",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_ihg_testi_item_2_quote",
+                "label": "Quote",
+                "name": "quote",
+                "type": "textarea",
+                "instructions": "",
+                "required": 0,
+                "default_value": "",
+                "placeholder": "",
+                "rows": 4,
+                "new_lines": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_ihg_testi_item_2_name",
+                "label": "Name",
+                "name": "name",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_ihg_testi_item_2_role",
+                "label": "Role",
+                "name": "role",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_ihg_testi_item_2_employer",
+                "label": "Employer",
+                "name": "employer",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_ihg_testi_item_2_image",
+                "label": "Photo",
+                "name": "image",
+                "type": "image",
+                "instructions": "No default — an image from the old site was not migrated. Upload a real image manually; do not invent a media ID.",
+                "required": 0,
+                "return_format": "array",
+                "preview_size": "medium",
+                "library": "all",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              }
+            ],
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_ihg_testi_item_3",
+            "label": "Testimonial 3",
+            "name": "item_3",
+            "type": "group",
+            "instructions": "Optional slot — not used by this industry (fewer testimonials exist live than the max slot count across all 4 industry pages).",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_ihg_testi_item_3_quote",
+                "label": "Quote",
+                "name": "quote",
+                "type": "textarea",
+                "instructions": "",
+                "required": 0,
+                "default_value": "",
+                "placeholder": "",
+                "rows": 4,
+                "new_lines": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_ihg_testi_item_3_name",
+                "label": "Name",
+                "name": "name",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_ihg_testi_item_3_role",
+                "label": "Role",
+                "name": "role",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_ihg_testi_item_3_employer",
+                "label": "Employer",
+                "name": "employer",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_ihg_testi_item_3_image",
+                "label": "Photo",
+                "name": "image",
+                "type": "image",
+                "instructions": "No default — an image from the old site was not migrated. Upload a real image manually; do not invent a media ID.",
+                "required": 0,
+                "return_format": "array",
+                "preview_size": "medium",
+                "library": "all",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              }
+            ],
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_ihg_testi_item_4",
+            "label": "Testimonial 4",
+            "name": "item_4",
+            "type": "group",
+            "instructions": "Optional slot — not used by this industry (fewer testimonials exist live than the max slot count across all 4 industry pages).",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_ihg_testi_item_4_quote",
+                "label": "Quote",
+                "name": "quote",
+                "type": "textarea",
+                "instructions": "",
+                "required": 0,
+                "default_value": "",
+                "placeholder": "",
+                "rows": 4,
+                "new_lines": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_ihg_testi_item_4_name",
+                "label": "Name",
+                "name": "name",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_ihg_testi_item_4_role",
+                "label": "Role",
+                "name": "role",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_ihg_testi_item_4_employer",
+                "label": "Employer",
+                "name": "employer",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_ihg_testi_item_4_image",
+                "label": "Photo",
+                "name": "image",
+                "type": "image",
+                "instructions": "No default — an image from the old site was not migrated. Upload a real image manually; do not invent a media ID.",
+                "required": 0,
+                "return_format": "array",
+                "preview_size": "medium",
+                "library": "all",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              }
+            ],
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          }
+        ],
+        "wrapper": {
+          "width": "",
+          "class": "",
+          "id": ""
+        }
+      },
+      {
+        "key": "group_ihg_final_cta",
+        "label": "Final CTA",
+        "name": "final_cta",
+        "type": "group",
+        "instructions": "",
+        "required": 0,
+        "layout": "block",
+        "sub_fields": [
+          {
+            "key": "field_ihg_fc_heading",
+            "label": "Heading",
+            "name": "heading",
+            "type": "text",
+            "instructions": "",
+            "required": 1,
+            "default_value": "Kontaktieren Sie uns!",
+            "placeholder": "",
+            "maxlength": "",
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_ihg_fc_subheading",
+            "label": "Subheading",
+            "name": "subheading",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "default_value": "Sichern Sie jetzt Ihre Servicequalität für morgen",
+            "placeholder": "",
+            "maxlength": "",
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_ihg_fc_description",
+            "label": "Description",
+            "name": "description",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "default_value": "Besetzen Sie offene Stellen mit qualifizierten Talenten, bevor es Engpässe gibt.",
+            "placeholder": "",
+            "rows": 2,
+            "new_lines": "",
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_ihg_fc_cta",
+            "label": "CTA",
+            "name": "cta",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_ihg_fc_cta_link",
+                "label": "Link",
+                "name": "link",
+                "type": "link",
+                "instructions": "",
+                "required": 1,
+                "return_format": "array",
+                "default_value": {
+                  "title": "Jetzt unverbindlich anfragen",
+                  "url": "/kontakt/",
+                  "target": ""
+                },
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_ihg_fc_cta_style",
+                "label": "Style",
+                "name": "style",
+                "type": "select",
+                "instructions": "",
+                "required": 0,
+                "choices": {
+                  "primary": "Primary",
+                  "secondary": "Secondary",
+                  "ghost": "Ghost"
+                },
+                "default_value": "primary",
+                "allow_null": 0,
+                "multiple": 0,
+                "ui": 0,
+                "return_format": "value",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              }
+            ],
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          }
+        ],
+        "wrapper": {
+          "width": "",
+          "class": "",
+          "id": ""
+        }
+      }
+    ],
+    "location": [
+      [
+        {
+          "param": "post_type",
+          "operator": "==",
+          "value": "page"
+        }
+      ]
+    ],
+    "menu_order": 90,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 1
+  }
+]

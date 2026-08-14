@@ -1,0 +1,31 @@
+---
+import Section from '../ui/Section.astro';
+import Heading from '../typography/Heading.astro';
+import BlogCard from '../blog/BlogCard.astro';
+import type { BlogPost } from '../../types/content';
+
+interface Props {
+  heading: string;
+  posts: BlogPost[];
+}
+
+const { heading, posts } = Astro.props as Props;
+---
+
+{
+  posts.length > 0 && (
+    <Section background="surface">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <Heading as="h2">{heading}</Heading>
+        <a href="/blog/" class="text-sm font-medium text-brand-700 hover:text-brand-900">
+          View all articles →
+        </a>
+      </div>
+      <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {posts.map((post) => (
+          <BlogCard post={post} />
+        ))}
+      </div>
+    </Section>
+  )
+}

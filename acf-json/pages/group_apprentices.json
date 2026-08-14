@@ -1,0 +1,939 @@
+[
+  {
+    "key": "group_apprentices",
+    "title": "Apprentices (/fuer-unternehmen/azubis/)",
+    "fields": [
+      {
+        "key": "group_azu_hero",
+        "label": "Hero",
+        "name": "hero",
+        "type": "group",
+        "instructions": "",
+        "required": 0,
+        "layout": "block",
+        "sub_fields": [
+          {
+            "key": "field_azu_hero_heading",
+            "label": "Heading",
+            "name": "heading",
+            "type": "text",
+            "instructions": "",
+            "required": 1,
+            "default_value": "Auszubildende aus Indien",
+            "placeholder": "",
+            "maxlength": "",
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_azu_hero_subheading",
+            "label": "Subheading",
+            "name": "subheading",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "default_value": "Nachwuchs sichern, mit den passenden Azubis für Ihr Unternehmen",
+            "placeholder": "",
+            "maxlength": "",
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_azu_hero_description",
+            "label": "Description",
+            "name": "description",
+            "type": "textarea",
+            "instructions": "",
+            "required": 1,
+            "default_value": "IndiaWorks unterstützt Sie bei der Gewinnung und Integration junger Talente aus Indien – gezielt, strukturiert und mit Perspektive.",
+            "placeholder": "",
+            "rows": 4,
+            "new_lines": "",
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_azu_hero_cta",
+            "label": "CTA",
+            "name": "cta",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_azu_hero_cta_link",
+                "label": "Link",
+                "name": "link",
+                "type": "link",
+                "instructions": "",
+                "required": 1,
+                "return_format": "array",
+                "default_value": {
+                  "title": "Ausbildungsplätze besetzen",
+                  "url": "/kontakt/",
+                  "target": ""
+                },
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_azu_hero_cta_style",
+                "label": "Style",
+                "name": "style",
+                "type": "select",
+                "instructions": "",
+                "required": 0,
+                "choices": {
+                  "primary": "Primary",
+                  "secondary": "Secondary",
+                  "ghost": "Ghost"
+                },
+                "default_value": "primary",
+                "allow_null": 0,
+                "multiple": 0,
+                "ui": 0,
+                "return_format": "value",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              }
+            ],
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          }
+        ],
+        "wrapper": {
+          "width": "",
+          "class": "",
+          "id": ""
+        }
+      },
+      {
+        "key": "group_azu_why_india",
+        "label": "Why India (\"Warum Azubis aus Indien\")",
+        "name": "why_india",
+        "type": "group",
+        "instructions": "",
+        "required": 0,
+        "layout": "block",
+        "sub_fields": [
+          {
+            "key": "field_azu_wi_heading",
+            "label": "Heading",
+            "name": "heading",
+            "type": "text",
+            "instructions": "",
+            "required": 1,
+            "default_value": "Warum Azubis aus Indien",
+            "placeholder": "",
+            "maxlength": "",
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_azu_wi_item_1",
+            "label": "Item 1",
+            "name": "item_1",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_azu_wi_item_1_text",
+                "label": "Text",
+                "name": "text",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Jung und bildungshungrig: Über 65 % der Bevölkerung ist unter 35 Jahre alt",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              }
+            ],
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_azu_wi_item_2",
+            "label": "Item 2",
+            "name": "item_2",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_azu_wi_item_2_text",
+                "label": "Text",
+                "name": "text",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Motivierte Talente: Hohe Migrationsbereitschaft und großes Interesse an qualifizierten Ausbildungen in Europa.",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              }
+            ],
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_azu_wi_item_3",
+            "label": "Item 3",
+            "name": "item_3",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_azu_wi_item_3_text",
+                "label": "Text",
+                "name": "text",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Sprachlich vorbereitet: Sprachkurse in der Landessprache und Vorbereitung auf B1-Niveau vor Einreise.",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              }
+            ],
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_azu_wi_item_4",
+            "label": "Item 4",
+            "name": "item_4",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_azu_wi_item_4_text",
+                "label": "Text",
+                "name": "text",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Langfristige Perspektive: Ziel ist eine abgeschlossene Ausbildung und anschließende Beschäftigung in Ihrem Betrieb.",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              }
+            ],
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_azu_wi_item_5",
+            "label": "Item 5",
+            "name": "item_5",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_azu_wi_item_5_text",
+                "label": "Text",
+                "name": "text",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Kulturelle Offenheit: Interkulturelle Trainings vor Abreise und starke Anpassungsfähigkeit.",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              }
+            ],
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_azu_wi_cta",
+            "label": "CTA",
+            "name": "cta",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_azu_wi_cta_link",
+                "label": "Link",
+                "name": "link",
+                "type": "link",
+                "instructions": "",
+                "required": 0,
+                "return_format": "array",
+                "default_value": {
+                  "title": "Unser Prozess",
+                  "url": "/fuer-unternehmen/prozess/",
+                  "target": ""
+                },
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_azu_wi_cta_style",
+                "label": "Style",
+                "name": "style",
+                "type": "select",
+                "instructions": "",
+                "required": 0,
+                "choices": {
+                  "primary": "Primary",
+                  "secondary": "Secondary",
+                  "ghost": "Ghost"
+                },
+                "default_value": "primary",
+                "allow_null": 0,
+                "multiple": 0,
+                "ui": 0,
+                "return_format": "value",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              }
+            ],
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          }
+        ],
+        "wrapper": {
+          "width": "",
+          "class": "",
+          "id": ""
+        }
+      },
+      {
+        "key": "group_azu_video_feature",
+        "label": "Video Feature (\"Adarshs Weg in die Kfz-Ausbildung\")",
+        "name": "video_feature",
+        "type": "group",
+        "instructions": "",
+        "required": 0,
+        "layout": "block",
+        "sub_fields": [
+          {
+            "key": "field_azu_vf_heading",
+            "label": "Heading",
+            "name": "heading",
+            "type": "text",
+            "instructions": "Live site shows both \"Adarsh\" (heading) and \"Ardash\" (body text) — [CONTENT NEEDS MANUAL REVIEW], confirm correct spelling before publishing.",
+            "required": 0,
+            "default_value": "Adarshs Weg in die Kfz-Ausbildung",
+            "placeholder": "",
+            "maxlength": "",
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_azu_vf_description",
+            "label": "Description",
+            "name": "description",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "default_value": "In diesem Video spricht Adarsh offen über seinen Alltag, seine Herausforderungen und was ihn jeden Tag motiviert. Handirk und Aditi haben ihn vor Ort besucht und spannende Einblicke in seine persönliche Reise und wertvolle Erfahrungen mitgebracht.",
+            "placeholder": "",
+            "rows": 3,
+            "new_lines": "",
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_azu_vf_video_url",
+            "label": "Video URL",
+            "name": "video_url",
+            "type": "url",
+            "instructions": "Empty — video embed source (YouTube/Vimeo/etc.) was not resolvable via automated extraction. [CONTENT NEEDS MANUAL REVIEW]",
+            "required": 0,
+            "default_value": "",
+            "placeholder": "",
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          }
+        ],
+        "wrapper": {
+          "width": "",
+          "class": "",
+          "id": ""
+        }
+      },
+      {
+        "key": "group_azu_sectors",
+        "label": "Sectors Teaser",
+        "name": "sectors",
+        "type": "group",
+        "instructions": "No card content duplicated here — reuses the canonical 4 industry cards from group_industries_overview.json.",
+        "required": 0,
+        "layout": "block",
+        "sub_fields": [
+          {
+            "key": "field_azu_sec_heading",
+            "label": "Heading",
+            "name": "heading",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "default_value": "In welchen Branchen vermitteln wir Azubis?",
+            "placeholder": "",
+            "maxlength": "",
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_azu_sec_description",
+            "label": "Description",
+            "name": "description",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "default_value": "Wir sind spezialisiert auf Schlüsselbranchen mit akutem Personalbedarf. Sprechen Sie uns an, sollte Ihre Branche nicht aufgeführt sein. Unsere Partnerschaft mit dem Indischen Marktführer Magic Billion ermöglicht eine flexible und schnelle Besetzung der meisten Berufsfelder.",
+            "placeholder": "",
+            "rows": 3,
+            "new_lines": "",
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          }
+        ],
+        "wrapper": {
+          "width": "",
+          "class": "",
+          "id": ""
+        }
+      },
+      {
+        "key": "group_azu_case_study",
+        "label": "Case Study (\"Harithas Geschichte bei Galileo\")",
+        "name": "case_study",
+        "type": "group",
+        "instructions": "",
+        "required": 0,
+        "layout": "block",
+        "sub_fields": [
+          {
+            "key": "field_azu_cs_heading",
+            "label": "Heading",
+            "name": "heading",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "default_value": "Harithas Geschichte bei Galileo: Ausbildung im Schwarzwald",
+            "placeholder": "",
+            "maxlength": "",
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_azu_cs_description",
+            "label": "Description",
+            "name": "description",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "default_value": "Im Rahmen eines TV-Beitrags hat das ProSieben-Wissensmagazin Galileo Haritha einen Tag lang begleitet. Der Film zeigt eindrucksvoll, wie unsere indischen Fachkräfte in Deutschland Fuß fassen.",
+            "placeholder": "",
+            "rows": 3,
+            "new_lines": "",
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_azu_cs_link",
+            "label": "Link",
+            "name": "link",
+            "type": "url",
+            "instructions": "Empty — no destination URL for this feature (external video vs. internal post) was resolvable via automated extraction. [CONTENT NEEDS MANUAL REVIEW]",
+            "required": 0,
+            "default_value": "",
+            "placeholder": "",
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          }
+        ],
+        "wrapper": {
+          "width": "",
+          "class": "",
+          "id": ""
+        }
+      },
+      {
+        "key": "group_azu_mini_process",
+        "label": "Mini Process (\"Strukturiert und erprobt\")",
+        "name": "mini_process",
+        "type": "group",
+        "instructions": "This condensed 4-step overview is distinct from the detailed 6-step process on /fuer-unternehmen/prozess/ (group_process.json) — do not merge them, the live site keeps them separate.",
+        "required": 0,
+        "layout": "block",
+        "sub_fields": [
+          {
+            "key": "field_azu_mp_heading",
+            "label": "Heading",
+            "name": "heading",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "default_value": "Strukturiert und erprobt",
+            "placeholder": "",
+            "maxlength": "",
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_azu_mp_subheading",
+            "label": "Subheading",
+            "name": "subheading",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "default_value": "Was Unternehmen erwartet",
+            "placeholder": "",
+            "maxlength": "",
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_azu_mp_item_1",
+            "label": "Step 1",
+            "name": "item_1",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_azu_mp_item_1_title",
+                "label": "Title",
+                "name": "title",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Zielgerichtete Auswahl",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_azu_mp_item_1_description",
+                "label": "Description",
+                "name": "description",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Azubis mit passenden Profilen und echtem Interesse am Beruf",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              }
+            ],
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_azu_mp_item_2",
+            "label": "Step 2",
+            "name": "item_2",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_azu_mp_item_2_title",
+                "label": "Title",
+                "name": "title",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Sprachliche Vorbereitung",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_azu_mp_item_2_description",
+                "label": "Description",
+                "name": "description",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "bis B1 mit anerkannten Partnern",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              }
+            ],
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_azu_mp_item_3",
+            "label": "Step 3",
+            "name": "item_3",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_azu_mp_item_3_title",
+                "label": "Title",
+                "name": "title",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Kulturelle Orientierung",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_azu_mp_item_3_description",
+                "label": "Description",
+                "name": "description",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "interkulturelle Trainings",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              }
+            ],
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_azu_mp_item_4",
+            "label": "Step 4",
+            "name": "item_4",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_azu_mp_item_4_title",
+                "label": "Title",
+                "name": "title",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Administrative Unterstützung",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_azu_mp_item_4_description",
+                "label": "Description",
+                "name": "description",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Visa, Anreise, Behörden",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              }
+            ],
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          }
+        ],
+        "wrapper": {
+          "width": "",
+          "class": "",
+          "id": ""
+        }
+      },
+      {
+        "key": "group_azu_final_cta",
+        "label": "Final CTA",
+        "name": "final_cta",
+        "type": "group",
+        "instructions": "",
+        "required": 0,
+        "layout": "block",
+        "sub_fields": [
+          {
+            "key": "field_azu_fc_heading",
+            "label": "Heading",
+            "name": "heading",
+            "type": "text",
+            "instructions": "",
+            "required": 1,
+            "default_value": "Kontaktieren Sie uns!",
+            "placeholder": "",
+            "maxlength": "",
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_azu_fc_subheading",
+            "label": "Subheading",
+            "name": "subheading",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "default_value": "Jetzt Fachkräftenachwuchs sichern",
+            "placeholder": "",
+            "maxlength": "",
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_azu_fc_description",
+            "label": "Description",
+            "name": "description",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "default_value": "Setzen Sie auf qualifizierte, vorbereitete Auszubildende aus Indien. Gemeinsam machen wir Ihre Ausbildungsplätze zukunftsfähig.",
+            "placeholder": "",
+            "rows": 2,
+            "new_lines": "",
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_azu_fc_cta",
+            "label": "CTA",
+            "name": "cta",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_azu_fc_cta_link",
+                "label": "Link",
+                "name": "link",
+                "type": "link",
+                "instructions": "",
+                "required": 1,
+                "return_format": "array",
+                "default_value": {
+                  "title": "Jetzt unverbindlich anfragen",
+                  "url": "/kontakt/",
+                  "target": ""
+                },
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_azu_fc_cta_style",
+                "label": "Style",
+                "name": "style",
+                "type": "select",
+                "instructions": "",
+                "required": 0,
+                "choices": {
+                  "primary": "Primary",
+                  "secondary": "Secondary",
+                  "ghost": "Ghost"
+                },
+                "default_value": "primary",
+                "allow_null": 0,
+                "multiple": 0,
+                "ui": 0,
+                "return_format": "value",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              }
+            ],
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          }
+        ],
+        "wrapper": {
+          "width": "",
+          "class": "",
+          "id": ""
+        }
+      }
+    ],
+    "location": [
+      [
+        {
+          "param": "post_type",
+          "operator": "==",
+          "value": "page"
+        }
+      ]
+    ],
+    "menu_order": 60,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 1
+  }
+]

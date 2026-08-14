@@ -1,0 +1,75 @@
+[
+  {
+    "key": "group_news_category",
+    "title": "News Category (/category/nachrichten/)",
+    "fields": [
+      {
+        "key": "field_nc_heading_override",
+        "label": "Heading Override",
+        "name": "heading_override",
+        "type": "text",
+        "instructions": "Optional. Live page shows the H1 \"Nachrichten\" — likely just the native WordPress category title, so this field is only needed if a distinct display heading is wanted. Leave empty to use the category's own title.",
+        "required": 0,
+        "default_value": "",
+        "placeholder": "",
+        "maxlength": "",
+        "wrapper": {
+          "width": "",
+          "class": "",
+          "id": ""
+        }
+      },
+      {
+        "key": "field_nc_intro_description",
+        "label": "Intro Description",
+        "name": "intro_description",
+        "type": "textarea",
+        "instructions": "Empty — confirmed live: this archive page has no unique intro/description copy beyond the H1, only the post listing itself. Use the native WordPress category \"Description\" field for this instead if one is wanted; do not fabricate copy.",
+        "required": 0,
+        "default_value": "",
+        "placeholder": "",
+        "rows": 3,
+        "new_lines": "",
+        "wrapper": {
+          "width": "",
+          "class": "",
+          "id": ""
+        }
+      },
+      {
+        "key": "field_nc_hero_image",
+        "label": "Hero/Banner Image",
+        "name": "hero_image",
+        "type": "image",
+        "instructions": "A banner image placeholder was detected live but its actual content could not be confirmed via automated extraction — [CONTENT NEEDS MANUAL REVIEW]. Optional; upload manually if the category page should keep a banner.",
+        "required": 0,
+        "return_format": "array",
+        "preview_size": "medium",
+        "library": "all",
+        "wrapper": {
+          "width": "",
+          "class": "",
+          "id": ""
+        }
+      }
+    ],
+    "location": [
+      [
+        {
+          "param": "taxonomy",
+          "operator": "==",
+          "value": "category"
+        }
+      ]
+    ],
+    "menu_order": 170,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "Attaches to the Category taxonomy (this is a taxonomy archive, not a WordPress Page, unlike all other groups in this set). Confirmed live: no unique page content exists beyond the H1 and the post listing itself — the future Astro category page should consume the existing Blog/Post REST API for the listing, not duplicate posts here. See docs/phase-4d-acf-pages.md §16.",
+    "show_in_rest": 1
+  }
+]

@@ -1,0 +1,29 @@
+---
+import Section from '../ui/Section.astro';
+import Heading from '../typography/Heading.astro';
+import type { ProcessStep } from '../../types/marketing';
+
+interface Props {
+  heading: string;
+  steps: ProcessStep[];
+}
+
+const { heading, steps } = Astro.props as Props;
+---
+
+<Section>
+  <Heading as="h2">{heading}</Heading>
+  <ol class="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-5">
+    {
+      steps.map((step, index) => (
+        <li class="relative">
+          <span class="flex h-9 w-9 items-center justify-center rounded-full bg-brand-900 text-sm font-semibold text-white">
+            {index + 1}
+          </span>
+          <h3 class="mt-4 text-base font-semibold text-slate-900">{step.title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600">{step.description}</p>
+        </li>
+      ))
+    }
+  </ol>
+</Section>

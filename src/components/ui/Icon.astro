@@ -1,0 +1,41 @@
+---
+/**
+ * Minimal inline-SVG icon set — no external icon library dependency.
+ * Add new icons only when an actual component needs them.
+ */
+const icons = {
+  menu: 'M3.75 6.75h16.5M3.75 12h16.5M3.75 17.25h16.5',
+  close: 'M6 18 18 6M6 6l12 12',
+  'arrow-right': 'M4.5 12h15m0 0-6-6m6 6-6 6',
+  check: 'm4.5 12.75 6 6 9-13.5',
+  'chevron-down': 'm5 7.5 5 5 5-5',
+  shield: 'M12 3.5 5 6v5.5c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6l-7-2.5Z',
+  users:
+    'M15 19v-1.5a3.5 3.5 0 0 0-3.5-3.5h-4A3.5 3.5 0 0 0 4 17.5V19M11 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm7.5 3a2.5 2.5 0 1 0 0-5m1.5 8v-1a3 3 0 0 0-2.5-2.96',
+  briefcase:
+    'M4 8.25h16a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.25a1 1 0 0 1 1-1Zm5-2.5h6a1 1 0 0 1 1 1v1.5H8v-1.5a1 1 0 0 1 1-1Z',
+  compass: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm3.5-12.5-2 5-5 2 2-5 5-2Z',
+} as const;
+
+export type IconName = keyof typeof icons;
+
+interface Props {
+  name: IconName;
+  class?: string;
+}
+
+const { name, class: className } = Astro.props as Props;
+---
+
+<svg
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  class={className}
+>
+  <path d={icons[name]}></path>
+</svg>

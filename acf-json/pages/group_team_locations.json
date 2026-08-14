@@ -1,0 +1,2173 @@
+[
+  {
+    "key": "group_team_locations",
+    "title": "Team & Locations (/uber-uns/team-standorte/)",
+    "fields": [
+      {
+        "key": "group_tl_hero",
+        "label": "Hero",
+        "name": "hero",
+        "type": "group",
+        "instructions": "",
+        "required": 0,
+        "layout": "block",
+        "sub_fields": [
+          {
+            "key": "field_tl_hero_heading",
+            "label": "Heading",
+            "name": "heading",
+            "type": "text",
+            "instructions": "",
+            "required": 1,
+            "default_value": "Menschen hinter IndiaWorks",
+            "placeholder": "",
+            "maxlength": "",
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_tl_hero_subheading",
+            "label": "Subheading",
+            "name": "subheading",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "default_value": "Stark im Team. International im Netzwerk. Persönlich in der Zusammenarbeit.",
+            "placeholder": "",
+            "maxlength": "",
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_tl_hero_intro",
+            "label": "Intro",
+            "name": "intro",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "default_value": "Lernen Sie die Menschen kennen, die IndiaWorks tragen – in Deutschland und Indien.",
+            "placeholder": "",
+            "rows": 2,
+            "new_lines": "",
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          }
+        ],
+        "wrapper": {
+          "width": "",
+          "class": "",
+          "id": ""
+        }
+      },
+      {
+        "key": "group_tl_leadership_intro",
+        "label": "Leadership Intro",
+        "name": "leadership_intro",
+        "type": "group",
+        "instructions": "Heading used live: \"IndiaWorks wird geleitet von erfahrenen Gründern\" — modeled as a fixed heading in the founders group below rather than duplicated here.",
+        "required": 0,
+        "layout": "block",
+        "sub_fields": [
+          {
+            "key": "field_tl_li_text",
+            "label": "Text",
+            "name": "text",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "default_value": "IndiaWorks mit Sitz in der Schwarzwaldmetropole Freiburg im Breisgau setzt die jahrelange, erfolgreiche Arbeit des indischen Marktführers Magic Billion in Deutschland und Europa fort. Wir beraten Sie auf Deutsch und Englisch und unterstützen mit unseren erfahrenen Experten in allen Schritten. Vom Erstkontakt bis zur Einreise Ihrer indischen Mitarbeiter. Wir kümmern uns um das Recruiting, den Spracherwerb und das interkulturelle Training, das Anerkennungsverfahren und das Visum.",
+            "placeholder": "",
+            "rows": 4,
+            "new_lines": "",
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          }
+        ],
+        "wrapper": {
+          "width": "",
+          "class": "",
+          "id": ""
+        }
+      },
+      {
+        "key": "group_tl_founders",
+        "label": "Founders (\"IndiaWorks wird geleitet von erfahrenen Gründern\")",
+        "name": "founders",
+        "type": "group",
+        "instructions": "",
+        "required": 0,
+        "layout": "block",
+        "sub_fields": [
+          {
+            "key": "field_tl_founders_heading",
+            "label": "Heading",
+            "name": "heading",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "default_value": "IndiaWorks wird geleitet von erfahrenen Gründern",
+            "placeholder": "",
+            "maxlength": "",
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_tl_founders_item_1",
+            "label": "Founder 1",
+            "name": "item_1",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_tl_founders_item_1_name",
+                "label": "Name",
+                "name": "name",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Dr. Handirk von Ungern-Sternberg",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_tl_founders_item_1_title",
+                "label": "Title",
+                "name": "title",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Geschäftsführer",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_tl_founders_item_1_bio",
+                "label": "Bio",
+                "name": "bio",
+                "type": "textarea",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Handirk von Ungern-Sternberg ist promovierter Ökonom mit Abschlüssen der Albert-Ludwigs-Universität Freiburg und der Universität Tübingen und verfügt über umfassende Erfahrung im öffentlichen Dienst. Als Führungskraft in einer Wirtschaftskammer hat er die Fachkräftesicherung im Handwerk durch Anwerbeprogramme von Azubis aus Indien befördert. Zudem war Handirk in verschiedenen öffentlichen Institutionen für Anerkennungsverfahren von Studienleistungen und ausländischen Abschlüssen verantwortlich.",
+                "placeholder": "",
+                "rows": 5,
+                "new_lines": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_tl_founders_item_1_linkedin",
+                "label": "LinkedIn URL",
+                "name": "linkedin",
+                "type": "url",
+                "instructions": "",
+                "required": 0,
+                "default_value": "https://linkedin.com/in/dr-handirk-von-ungern-sternberg-124aba2b5/",
+                "placeholder": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              }
+            ],
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_tl_founders_item_2",
+            "label": "Founder 2",
+            "name": "item_2",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_tl_founders_item_2_name",
+                "label": "Name",
+                "name": "name",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Aditi Banerjee",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_tl_founders_item_2_title",
+                "label": "Title",
+                "name": "title",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Geschäftsführerin",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_tl_founders_item_2_bio",
+                "label": "Bio",
+                "name": "bio",
+                "type": "textarea",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Aditi Banerjee ist Ökonomin mit einem Masterabschluss der George Washington University und einem Bachelor der Eliteuniversität Lady Shri Ram College in Neu-Delhi. Sie ist Mitbegründerin und Geschäftsführerin von Magic Billion, der führenden Personalvermittlung in Indien. Zuvor war Aditi über zwölf Jahre im Finanzsektor für namhafte Firmen und Institutionen tätig, darunter der British Asian Trust von König Charles III., die Surgo Stiftung, die Boston Consulting Group und die Weltbank. Mit ihrer Arbeit baut sie Brücken zwischen Fachkräften aus Indien und westlichen Arbeitgebern.",
+                "placeholder": "",
+                "rows": 5,
+                "new_lines": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_tl_founders_item_2_linkedin",
+                "label": "LinkedIn URL",
+                "name": "linkedin",
+                "type": "url",
+                "instructions": "",
+                "required": 0,
+                "default_value": "https://linkedin.com/in/aditibanerjee2005/",
+                "placeholder": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              }
+            ],
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          }
+        ],
+        "wrapper": {
+          "width": "",
+          "class": "",
+          "id": ""
+        }
+      },
+      {
+        "key": "group_tl_team",
+        "label": "Team (\"Persönliche Ansprechpartner\")",
+        "name": "team",
+        "type": "group",
+        "instructions": "DATA INTEGRITY NOTE (from live-site audit, not an extraction error): the live page shows a duplicated \"Sophie Dieckmann\" card and a second, conflicting \"Maria Casadei\" card that reused Sophie's description/LinkedIn URL. This field group uses the one clean, non-conflicting entry for each of the 10 people — do not re-introduce the duplicate/conflicting card when entering content. [CONTENT NEEDS MANUAL REVIEW] — flag to the client for correction on the live site too.",
+        "required": 0,
+        "layout": "block",
+        "sub_fields": [
+          {
+            "key": "field_tl_team_heading",
+            "label": "Heading",
+            "name": "heading",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "default_value": "Persönliche Ansprechpartner",
+            "placeholder": "",
+            "maxlength": "",
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_tl_team_item_1",
+            "label": "Member 1",
+            "name": "item_1",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_tl_team_item_1_name",
+                "label": "Name",
+                "name": "name",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Chiara Adam-Gupta",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_tl_team_item_1_title",
+                "label": "Title",
+                "name": "title",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Program Managerin",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_tl_team_item_1_description",
+                "label": "Description",
+                "name": "description",
+                "type": "textarea",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Expertin für deutsch-indische Zusammenarbeit und Fachkräfte",
+                "placeholder": "",
+                "rows": 2,
+                "new_lines": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_tl_team_item_1_linkedin",
+                "label": "LinkedIn URL",
+                "name": "linkedin",
+                "type": "url",
+                "instructions": "",
+                "required": 0,
+                "default_value": "https://linkedin.com/in/chiara-adam235/",
+                "placeholder": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_tl_team_item_1_photo",
+                "label": "Photo",
+                "name": "photo",
+                "type": "image",
+                "instructions": "No default — an image from the old site was not migrated. Upload a real image manually; do not invent a media ID.",
+                "required": 0,
+                "return_format": "array",
+                "preview_size": "medium",
+                "library": "all",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              }
+            ],
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_tl_team_item_2",
+            "label": "Member 2",
+            "name": "item_2",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_tl_team_item_2_name",
+                "label": "Name",
+                "name": "name",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Namit Grover",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_tl_team_item_2_title",
+                "label": "Title",
+                "name": "title",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "General Manager - Delivery und Kundenerfolg",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_tl_team_item_2_description",
+                "label": "Description",
+                "name": "description",
+                "type": "textarea",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Sorgt für eine reibungslose Kundenbelieferung und dauerhafte globale Partnerschaften.",
+                "placeholder": "",
+                "rows": 2,
+                "new_lines": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_tl_team_item_2_linkedin",
+                "label": "LinkedIn URL",
+                "name": "linkedin",
+                "type": "url",
+                "instructions": "",
+                "required": 0,
+                "default_value": "https://linkedin.com/in/namit-grover-pmp-csm-yellow-belt-989435119/",
+                "placeholder": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_tl_team_item_2_photo",
+                "label": "Photo",
+                "name": "photo",
+                "type": "image",
+                "instructions": "No default — an image from the old site was not migrated. Upload a real image manually; do not invent a media ID.",
+                "required": 0,
+                "return_format": "array",
+                "preview_size": "medium",
+                "library": "all",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              }
+            ],
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_tl_team_item_3",
+            "label": "Member 3",
+            "name": "item_3",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_tl_team_item_3_name",
+                "label": "Name",
+                "name": "name",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Ipsa Sweta Dhal",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_tl_team_item_3_title",
+                "label": "Title",
+                "name": "title",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Junior Program Managerin",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_tl_team_item_3_description",
+                "label": "Description",
+                "name": "description",
+                "type": "textarea",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Expertin für Indo-Deutsche Zusammenarbeit",
+                "placeholder": "",
+                "rows": 2,
+                "new_lines": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_tl_team_item_3_linkedin",
+                "label": "LinkedIn URL",
+                "name": "linkedin",
+                "type": "url",
+                "instructions": "",
+                "required": 0,
+                "default_value": "https://linkedin.com/in/ipsa-sweta-dhal-0b771b172/",
+                "placeholder": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_tl_team_item_3_photo",
+                "label": "Photo",
+                "name": "photo",
+                "type": "image",
+                "instructions": "No default — an image from the old site was not migrated. Upload a real image manually; do not invent a media ID.",
+                "required": 0,
+                "return_format": "array",
+                "preview_size": "medium",
+                "library": "all",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              }
+            ],
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_tl_team_item_4",
+            "label": "Member 4",
+            "name": "item_4",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_tl_team_item_4_name",
+                "label": "Name",
+                "name": "name",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Andreas Sigrist",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_tl_team_item_4_title",
+                "label": "Title",
+                "name": "title",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Deutschlehrer",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_tl_team_item_4_description",
+                "label": "Description",
+                "name": "description",
+                "type": "textarea",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Experte für Indo-Deutsche Zusammenarbeit mit dem Schwerpunkt Sprachentwicklung",
+                "placeholder": "",
+                "rows": 2,
+                "new_lines": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_tl_team_item_4_linkedin",
+                "label": "LinkedIn URL",
+                "name": "linkedin",
+                "type": "url",
+                "instructions": "",
+                "required": 0,
+                "default_value": "https://linkedin.com/in/andreas-sigrist-547574393/",
+                "placeholder": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_tl_team_item_4_photo",
+                "label": "Photo",
+                "name": "photo",
+                "type": "image",
+                "instructions": "No default — an image from the old site was not migrated. Upload a real image manually; do not invent a media ID.",
+                "required": 0,
+                "return_format": "array",
+                "preview_size": "medium",
+                "library": "all",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              }
+            ],
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_tl_team_item_5",
+            "label": "Member 5",
+            "name": "item_5",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_tl_team_item_5_name",
+                "label": "Name",
+                "name": "name",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Akshit Sharma",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_tl_team_item_5_title",
+                "label": "Title",
+                "name": "title",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Assistant Manager – Internationale Geschäftsentwicklung",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_tl_team_item_5_description",
+                "label": "Description",
+                "name": "description",
+                "type": "textarea",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Förderung der globalen Marktexpansion durch internationale Fachkräfte- und Partnerschaftsprogramme",
+                "placeholder": "",
+                "rows": 2,
+                "new_lines": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_tl_team_item_5_linkedin",
+                "label": "LinkedIn URL",
+                "name": "linkedin",
+                "type": "url",
+                "instructions": "",
+                "required": 0,
+                "default_value": "https://linkedin.com/in/akshit-sharma-93963a24a/",
+                "placeholder": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_tl_team_item_5_photo",
+                "label": "Photo",
+                "name": "photo",
+                "type": "image",
+                "instructions": "No default — an image from the old site was not migrated. Upload a real image manually; do not invent a media ID.",
+                "required": 0,
+                "return_format": "array",
+                "preview_size": "medium",
+                "library": "all",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              }
+            ],
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_tl_team_item_6",
+            "label": "Member 6",
+            "name": "item_6",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_tl_team_item_6_name",
+                "label": "Name",
+                "name": "name",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Sophie Dieckmann",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_tl_team_item_6_title",
+                "label": "Title",
+                "name": "title",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Referentin Integration",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_tl_team_item_6_description",
+                "label": "Description",
+                "name": "description",
+                "type": "textarea",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Ansprechpartnerin für indische Azubis und Fachkräfte in deutschen Betrieben",
+                "placeholder": "",
+                "rows": 2,
+                "new_lines": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_tl_team_item_6_linkedin",
+                "label": "LinkedIn URL",
+                "name": "linkedin",
+                "type": "url",
+                "instructions": "",
+                "required": 0,
+                "default_value": "https://linkedin.com/in/sophie-d-6b72863b2/",
+                "placeholder": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_tl_team_item_6_photo",
+                "label": "Photo",
+                "name": "photo",
+                "type": "image",
+                "instructions": "No default — an image from the old site was not migrated. Upload a real image manually; do not invent a media ID.",
+                "required": 0,
+                "return_format": "array",
+                "preview_size": "medium",
+                "library": "all",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              }
+            ],
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_tl_team_item_7",
+            "label": "Member 7",
+            "name": "item_7",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_tl_team_item_7_name",
+                "label": "Name",
+                "name": "name",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Maria Casadei",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_tl_team_item_7_title",
+                "label": "Title",
+                "name": "title",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Program Managerin",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_tl_team_item_7_description",
+                "label": "Description",
+                "name": "description",
+                "type": "textarea",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Expertin für die indo-italienische Zusammenarbeit mit Schwerpunkt auf grenzüberschreitender Rekrutierung sowie kultureller Abstimmung zwischen Indien und Europa.",
+                "placeholder": "",
+                "rows": 2,
+                "new_lines": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_tl_team_item_7_linkedin",
+                "label": "LinkedIn URL",
+                "name": "linkedin",
+                "type": "url",
+                "instructions": "",
+                "required": 0,
+                "default_value": "https://linkedin.com/in/maria-casadei-81bb04113/",
+                "placeholder": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_tl_team_item_7_photo",
+                "label": "Photo",
+                "name": "photo",
+                "type": "image",
+                "instructions": "No default — an image from the old site was not migrated. Upload a real image manually; do not invent a media ID.",
+                "required": 0,
+                "return_format": "array",
+                "preview_size": "medium",
+                "library": "all",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              }
+            ],
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_tl_team_item_8",
+            "label": "Member 8",
+            "name": "item_8",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_tl_team_item_8_name",
+                "label": "Name",
+                "name": "name",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Marla Budde",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_tl_team_item_8_title",
+                "label": "Title",
+                "name": "title",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Junior Program Managerin",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_tl_team_item_8_description",
+                "label": "Description",
+                "name": "description",
+                "type": "textarea",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Expertin für interkulturelle Kommunikation und internationale Zusammenarbeit.",
+                "placeholder": "",
+                "rows": 2,
+                "new_lines": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_tl_team_item_8_linkedin",
+                "label": "LinkedIn URL",
+                "name": "linkedin",
+                "type": "url",
+                "instructions": "",
+                "required": 0,
+                "default_value": "https://linkedin.com/in/marla-budde-0928131bb/",
+                "placeholder": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_tl_team_item_8_photo",
+                "label": "Photo",
+                "name": "photo",
+                "type": "image",
+                "instructions": "No default — an image from the old site was not migrated. Upload a real image manually; do not invent a media ID.",
+                "required": 0,
+                "return_format": "array",
+                "preview_size": "medium",
+                "library": "all",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              }
+            ],
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_tl_team_item_9",
+            "label": "Member 9",
+            "name": "item_9",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_tl_team_item_9_name",
+                "label": "Name",
+                "name": "name",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Britta Höppner",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_tl_team_item_9_title",
+                "label": "Title",
+                "name": "title",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Relationship Managerin",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_tl_team_item_9_description",
+                "label": "Description",
+                "name": "description",
+                "type": "textarea",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Expertin für Kliniken und Gesundheitswesen sowie nachhaltige Kundenbeziehungen im Gesundheitssektor.",
+                "placeholder": "",
+                "rows": 2,
+                "new_lines": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_tl_team_item_9_linkedin",
+                "label": "LinkedIn URL",
+                "name": "linkedin",
+                "type": "url",
+                "instructions": "",
+                "required": 0,
+                "default_value": "https://linkedin.com/in/britta-höppner-b6467b155/",
+                "placeholder": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_tl_team_item_9_photo",
+                "label": "Photo",
+                "name": "photo",
+                "type": "image",
+                "instructions": "No default — an image from the old site was not migrated. Upload a real image manually; do not invent a media ID.",
+                "required": 0,
+                "return_format": "array",
+                "preview_size": "medium",
+                "library": "all",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              }
+            ],
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_tl_team_item_10",
+            "label": "Member 10",
+            "name": "item_10",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_tl_team_item_10_name",
+                "label": "Name",
+                "name": "name",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Dr. Josefine Hoffmann",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_tl_team_item_10_title",
+                "label": "Title",
+                "name": "title",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Program Managerin",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_tl_team_item_10_description",
+                "label": "Description",
+                "name": "description",
+                "type": "textarea",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Regionalwissenschaftlerin und Historikerin Expertin für deutsch-indische Ausbildungskooperationen",
+                "placeholder": "",
+                "rows": 2,
+                "new_lines": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_tl_team_item_10_linkedin",
+                "label": "LinkedIn URL",
+                "name": "linkedin",
+                "type": "url",
+                "instructions": "",
+                "required": 0,
+                "default_value": "https://linkedin.com/in/josefine-carla-hoffmann-825478194",
+                "placeholder": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_tl_team_item_10_photo",
+                "label": "Photo",
+                "name": "photo",
+                "type": "image",
+                "instructions": "No default — an image from the old site was not migrated. Upload a real image manually; do not invent a media ID.",
+                "required": 0,
+                "return_format": "array",
+                "preview_size": "medium",
+                "library": "all",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              }
+            ],
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          }
+        ],
+        "wrapper": {
+          "width": "",
+          "class": "",
+          "id": ""
+        }
+      },
+      {
+        "key": "group_tl_advisory_board",
+        "label": "Advisory Board (\"Beirat\")",
+        "name": "advisory_board",
+        "type": "group",
+        "instructions": "One advisor bio (\"Hanna Böhme\") on the live site includes a forward-dated claim (\"seit Januar 2026\") — transcribed as-is per the no-rewrite rule; [CONTENT NEEDS MANUAL REVIEW] before publishing.",
+        "required": 0,
+        "layout": "block",
+        "sub_fields": [
+          {
+            "key": "field_tl_ab_heading",
+            "label": "Heading",
+            "name": "heading",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "default_value": "Beirat",
+            "placeholder": "",
+            "maxlength": "",
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_tl_ab_intro",
+            "label": "Intro",
+            "name": "intro",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "default_value": "IndiaWorks wird unterstützt von einem ehrenamtlichen Beirat mit prominenten Persönlichkeiten aus Verbänden, Wirtschaft, Verwaltung, Bildung und Tech.",
+            "placeholder": "",
+            "rows": 2,
+            "new_lines": "",
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_tl_ab_item_1",
+            "label": "Advisor 1",
+            "name": "item_1",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_tl_ab_item_1_name",
+                "label": "Name",
+                "name": "name",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Basab Banerjee",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_tl_ab_item_1_title",
+                "label": "Title",
+                "name": "title",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Mitgründer von Magic Billion und Regierungsberater von Westbengalen",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_tl_ab_item_1_bio",
+                "label": "Bio",
+                "name": "bio",
+                "type": "textarea",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Vor der Gründung von Magic Billion war Basab Experte für globale Fachkräftemobilität bei der indischen Regierung und NSDC, Berater der ADB, und arbeitete an Projekten in Indien und Bangladesch. Er entwickelte Qualifikationsstrategien und leitete bei NSDC die Abteilung für Normen und Qualitätssicherung.",
+                "placeholder": "",
+                "rows": 4,
+                "new_lines": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              }
+            ],
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_tl_ab_item_2",
+            "label": "Advisor 2",
+            "name": "item_2",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_tl_ab_item_2_name",
+                "label": "Name",
+                "name": "name",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Hanna Böhme",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_tl_ab_item_2_title",
+                "label": "Title",
+                "name": "title",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Geschäftsführerin Freiburg Wirtschaft Touristik und Messe",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_tl_ab_item_2_bio",
+                "label": "Bio",
+                "name": "bio",
+                "type": "textarea",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Hanna Böhme leitete acht Jahre die Freiburg Wirtschaft Touristik und Messe (FWTM). Davor war sie 15 Jahre für die Landesbank Baden-Württemberg tätig, unter anderem als Leiterin der German Centers in Peking und Singapur. Sie studierte in Marburg, Taipeh und London.",
+                "placeholder": "",
+                "rows": 4,
+                "new_lines": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              }
+            ],
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_tl_ab_item_3",
+            "label": "Advisor 3",
+            "name": "item_3",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_tl_ab_item_3_name",
+                "label": "Name",
+                "name": "name",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Iris Becker",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_tl_ab_item_3_title",
+                "label": "Title",
+                "name": "title",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Repräsentantin von Baden-Württemberg in Maharashtra",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_tl_ab_item_3_bio",
+                "label": "Bio",
+                "name": "bio",
+                "type": "textarea",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Iris Becker gründete 2000 Let's bridge IT in Freiburg mit einer Niederlassung in Pune. Seit über 25 Jahren begleitet sie deutsche und indische Unternehmen bei der Marktexpansion und leitet seit 2010 den German Indian Roundtable in Freiburg und Karlsruhe.",
+                "placeholder": "",
+                "rows": 4,
+                "new_lines": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              }
+            ],
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_tl_ab_item_4",
+            "label": "Advisor 4",
+            "name": "item_4",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_tl_ab_item_4_name",
+                "label": "Name",
+                "name": "name",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Joachim \"Joggi\" Lederer",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_tl_ab_item_4_title",
+                "label": "Title",
+                "name": "title",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Landesinnungsmeister der Fleischer in Baden-Württemberg",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_tl_ab_item_4_bio",
+                "label": "Bio",
+                "name": "bio",
+                "type": "textarea",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Joachim \"Joggi\" Lederer leistet Pionierarbeit bei der Gewinnung und Integration von indischen Azubis für das Fleischerhandwerk. Er ist gefragter Referent und bundesweit für seinen Berufszweig aktiv. In seinem Metzgerbetrieb in Weil am Rhein bildet Joggi seit 30 Jahren erfolgreich internationalen Nachwuchs aus.",
+                "placeholder": "",
+                "rows": 4,
+                "new_lines": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              }
+            ],
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_tl_ab_item_5",
+            "label": "Advisor 5",
+            "name": "item_5",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_tl_ab_item_5_name",
+                "label": "Name",
+                "name": "name",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Sebastian Lauk",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_tl_ab_item_5_title",
+                "label": "Title",
+                "name": "title",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Experte für Online-Marketing in Start-Ups",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_tl_ab_item_5_bio",
+                "label": "Bio",
+                "name": "bio",
+                "type": "textarea",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Sebastian Lauk ist ein erfahrener Marketing-Executive im B2B-SaaS-Bereich mit mehr als 15 Jahren Erfahrung. Er ist spezialisiert auf ganzheitliches Marketing und die Entwicklung von Full-Funnel Strategien. Weiterhin engagiert er sich ehrenamtlich beim Sportverein und begeistert sich für innovative Technologien und Sport.",
+                "placeholder": "",
+                "rows": 4,
+                "new_lines": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              }
+            ],
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          }
+        ],
+        "wrapper": {
+          "width": "",
+          "class": "",
+          "id": ""
+        }
+      },
+      {
+        "key": "group_tl_locations",
+        "label": "Locations (\"Unsere Standorte\")",
+        "name": "locations",
+        "type": "group",
+        "instructions": "",
+        "required": 0,
+        "layout": "block",
+        "sub_fields": [
+          {
+            "key": "field_tl_loc_heading",
+            "label": "Heading",
+            "name": "heading",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "default_value": "Unsere Standorte",
+            "placeholder": "",
+            "maxlength": "",
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_tl_loc_item_1",
+            "label": "Location 1",
+            "name": "item_1",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_tl_loc_item_1_city",
+                "label": "City",
+                "name": "city",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Freiburg",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_tl_loc_item_1_address",
+                "label": "Street Address",
+                "name": "address",
+                "type": "text",
+                "instructions": "Empty — only city names are confirmed live for non-Freiburg locations. [CONTENT NEEDS MANUAL REVIEW]",
+                "required": 0,
+                "default_value": "",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              }
+            ],
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_tl_loc_item_2",
+            "label": "Location 2",
+            "name": "item_2",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_tl_loc_item_2_city",
+                "label": "City",
+                "name": "city",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "London",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_tl_loc_item_2_address",
+                "label": "Street Address",
+                "name": "address",
+                "type": "text",
+                "instructions": "Empty — only city names are confirmed live for non-Freiburg locations. [CONTENT NEEDS MANUAL REVIEW]",
+                "required": 0,
+                "default_value": "",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              }
+            ],
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_tl_loc_item_3",
+            "label": "Location 3",
+            "name": "item_3",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_tl_loc_item_3_city",
+                "label": "City",
+                "name": "city",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Delhi",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_tl_loc_item_3_address",
+                "label": "Street Address",
+                "name": "address",
+                "type": "text",
+                "instructions": "Empty — only city names are confirmed live for non-Freiburg locations. [CONTENT NEEDS MANUAL REVIEW]",
+                "required": 0,
+                "default_value": "",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              }
+            ],
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_tl_loc_item_4",
+            "label": "Location 4",
+            "name": "item_4",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_tl_loc_item_4_city",
+                "label": "City",
+                "name": "city",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Kolkata",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_tl_loc_item_4_address",
+                "label": "Street Address",
+                "name": "address",
+                "type": "text",
+                "instructions": "Empty — only city names are confirmed live for non-Freiburg locations. [CONTENT NEEDS MANUAL REVIEW]",
+                "required": 0,
+                "default_value": "",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              }
+            ],
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_tl_loc_item_5",
+            "label": "Location 5",
+            "name": "item_5",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_tl_loc_item_5_city",
+                "label": "City",
+                "name": "city",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Pune",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_tl_loc_item_5_address",
+                "label": "Street Address",
+                "name": "address",
+                "type": "text",
+                "instructions": "Empty — only city names are confirmed live for non-Freiburg locations. [CONTENT NEEDS MANUAL REVIEW]",
+                "required": 0,
+                "default_value": "",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              }
+            ],
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_tl_loc_item_6",
+            "label": "Location 6",
+            "name": "item_6",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_tl_loc_item_6_city",
+                "label": "City",
+                "name": "city",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Bangalore",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_tl_loc_item_6_address",
+                "label": "Street Address",
+                "name": "address",
+                "type": "text",
+                "instructions": "Empty — only city names are confirmed live for non-Freiburg locations. [CONTENT NEEDS MANUAL REVIEW]",
+                "required": 0,
+                "default_value": "",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              }
+            ],
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_tl_loc_item_7",
+            "label": "Location 7",
+            "name": "item_7",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_tl_loc_item_7_city",
+                "label": "City",
+                "name": "city",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Chandigarh",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_tl_loc_item_7_address",
+                "label": "Street Address",
+                "name": "address",
+                "type": "text",
+                "instructions": "Empty — only city names are confirmed live for non-Freiburg locations. [CONTENT NEEDS MANUAL REVIEW]",
+                "required": 0,
+                "default_value": "",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              }
+            ],
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          }
+        ],
+        "wrapper": {
+          "width": "",
+          "class": "",
+          "id": ""
+        }
+      },
+      {
+        "key": "group_tl_final_cta",
+        "label": "Final CTA",
+        "name": "final_cta",
+        "type": "group",
+        "instructions": "",
+        "required": 0,
+        "layout": "block",
+        "sub_fields": [
+          {
+            "key": "field_tl_fc_heading",
+            "label": "Heading",
+            "name": "heading",
+            "type": "text",
+            "instructions": "",
+            "required": 1,
+            "default_value": "Kontaktieren Sie uns!",
+            "placeholder": "",
+            "maxlength": "",
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_tl_fc_subheading",
+            "label": "Subheading",
+            "name": "subheading",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "default_value": "So erreichen Sie uns",
+            "placeholder": "",
+            "maxlength": "",
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_tl_fc_description",
+            "label": "Description",
+            "name": "description",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "default_value": "Sie möchten mit uns arbeiten, eine Frage stellen oder einfach mal hören, wie IndiaWorks Sie unterstützen kann?",
+            "placeholder": "",
+            "rows": 2,
+            "new_lines": "",
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_tl_fc_cta",
+            "label": "CTA",
+            "name": "cta",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_tl_fc_cta_link",
+                "label": "Link",
+                "name": "link",
+                "type": "link",
+                "instructions": "",
+                "required": 1,
+                "return_format": "array",
+                "default_value": {
+                  "title": "Jetzt unverbindlich Kontakt aufnehmen",
+                  "url": "/kontakt/",
+                  "target": ""
+                },
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_tl_fc_cta_style",
+                "label": "Style",
+                "name": "style",
+                "type": "select",
+                "instructions": "",
+                "required": 0,
+                "choices": {
+                  "primary": "Primary",
+                  "secondary": "Secondary",
+                  "ghost": "Ghost"
+                },
+                "default_value": "primary",
+                "allow_null": 0,
+                "multiple": 0,
+                "ui": 0,
+                "return_format": "value",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              }
+            ],
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          }
+        ],
+        "wrapper": {
+          "width": "",
+          "class": "",
+          "id": ""
+        }
+      }
+    ],
+    "location": [
+      [
+        {
+          "param": "post_type",
+          "operator": "==",
+          "value": "page"
+        }
+      ]
+    ],
+    "menu_order": 130,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 1
+  }
+]

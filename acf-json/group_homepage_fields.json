@@ -1,0 +1,1885 @@
+[
+  {
+    "key": "group_hp_homepage_fields",
+    "title": "Homepage",
+    "fields": [
+      {
+        "key": "field_hp_hero",
+        "label": "Hero",
+        "name": "hero",
+        "type": "group",
+        "instructions": "The above-the-fold section at the top of the homepage.",
+        "required": 1,
+        "layout": "block",
+        "sub_fields": [
+          {
+            "key": "field_hp_hero_eyebrow",
+            "label": "Eyebrow",
+            "name": "eyebrow",
+            "type": "text",
+            "instructions": "Small label shown above the heading.",
+            "required": 0,
+            "default_value": "Qualifiziertes Fachpersonal für den Mittelstand"
+          },
+          {
+            "key": "field_hp_hero_heading",
+            "label": "Heading",
+            "name": "heading",
+            "type": "text",
+            "instructions": "Main H1. Keep it a single clear statement of what IndiaWorks does.",
+            "required": 1,
+            "default_value": "Fachkräftemangel lösen. Mit Menschen, die wirklich wollen."
+          },
+          {
+            "key": "field_hp_hero_description",
+            "label": "Description",
+            "name": "description",
+            "type": "textarea",
+            "instructions": "Supporting paragraph below the heading.",
+            "required": 1,
+            "rows": 3,
+            "default_value": "IndiaWorks bringt engagierte Talente aus Indien in Ihr Unternehmen – nachhaltig, transparent und finanzierbar: Faire, ethische Zuwanderung und Integration."
+          },
+          {
+            "key": "field_hp_hero_primary_cta",
+            "label": "Primary CTA",
+            "name": "primary_cta",
+            "type": "group",
+            "instructions": "",
+            "required": 1,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_hp_hero_primary_cta_link",
+                "label": "Link",
+                "name": "link",
+                "type": "link",
+                "instructions": "Button text, URL, and open-in-new-tab setting.",
+                "required": 1,
+                "return_format": "array",
+                "default_value": {
+                  "title": "Einstellung indischer Talente",
+                  "url": "/contact/",
+                  "target": ""
+                }
+              },
+              {
+                "key": "field_hp_hero_primary_cta_style",
+                "label": "Style",
+                "name": "style",
+                "type": "select",
+                "instructions": "Visual style — must match one of the frontend's supported button variants.",
+                "required": 1,
+                "choices": {
+                  "primary": "Primary",
+                  "secondary": "Secondary",
+                  "ghost": "Ghost / text link"
+                },
+                "default_value": "primary",
+                "allow_null": 0,
+                "multiple": 0,
+                "ui": 0
+              }
+            ]
+          },
+          {
+            "key": "field_hp_hero_secondary_cta",
+            "label": "Secondary CTA (optional)",
+            "name": "secondary_cta",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_hp_hero_secondary_cta_link",
+                "label": "Link",
+                "name": "link",
+                "type": "link",
+                "instructions": "Button text, URL, and open-in-new-tab setting.",
+                "required": 0,
+                "return_format": "array",
+                "default_value": ""
+              },
+              {
+                "key": "field_hp_hero_secondary_cta_style",
+                "label": "Style",
+                "name": "style",
+                "type": "select",
+                "instructions": "Visual style — must match one of the frontend's supported button variants.",
+                "required": 0,
+                "choices": {
+                  "primary": "Primary",
+                  "secondary": "Secondary",
+                  "ghost": "Ghost / text link"
+                },
+                "default_value": "secondary",
+                "allow_null": 0,
+                "multiple": 0,
+                "ui": 0
+              }
+            ]
+          },
+          {
+            "key": "field_hp_hero_image",
+            "label": "Image",
+            "name": "image",
+            "type": "image",
+            "instructions": "Hero photo/illustration. Set descriptive alt text on the Media Library attachment — the frontend reads alt text from there, not a separate field. Existing website image needs to be uploaded to WordPress Media Library.",
+            "required": 1,
+            "return_format": "array",
+            "preview_size": "large",
+            "default_value": ""
+          }
+        ]
+      },
+      {
+        "key": "field_hp_certification",
+        "label": "Certification / Partnership Strip",
+        "name": "certification_strip",
+        "type": "group",
+        "instructions": "Trust strip beneath the hero. No matching Astro component exists yet — field prepared ahead of frontend build.",
+        "required": 0,
+        "layout": "block",
+        "sub_fields": [
+          {
+            "key": "field_hp_certification_text",
+            "label": "Statement",
+            "name": "text",
+            "type": "text",
+            "required": 0,
+            "default_value": "Offizieller Partner der WE-Fair Fachkräfteallianz – Deutschlands Allianz für faire Fachkräftegewinnung."
+          },
+          {
+            "key": "field_hp_certification_logo",
+            "label": "Logo",
+            "name": "logo",
+            "type": "image",
+            "instructions": "Not yet uploaded to the Media Library.",
+            "required": 0,
+            "return_format": "array",
+            "preview_size": "medium",
+            "default_value": ""
+          }
+        ]
+      },
+      {
+        "key": "field_hp_stats",
+        "label": "Stats",
+        "name": "stats",
+        "type": "group",
+        "instructions": "Verified performance statistics only — do not enter unverified or estimated figures. ACF Free is active on this install, which doesn't include the Repeater field type — this is a fixed set of slots (Group fields) instead of an add/remove-able list. Leave a slot's Title empty to hide that item on the frontend once the Astro integration reads this field (not yet built).",
+        "required": 0,
+        "layout": "block",
+        "sub_fields": [
+          {
+            "key": "field_hp_stats_item_1",
+            "label": "Stat 1",
+            "name": "item_1",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_hp_stats_item_1_value",
+                "label": "Value",
+                "name": "value",
+                "type": "text",
+                "instructions": "e.g. \"650+\" or \"93%\"",
+                "required": 0,
+                "default_value": "650+"
+              },
+              {
+                "key": "field_hp_stats_item_1_label",
+                "label": "Label",
+                "name": "label",
+                "type": "text",
+                "instructions": "What the value measures.",
+                "required": 0,
+                "default_value": "Fachkräfte & Azubis erfolgreich vermittelt."
+              }
+            ]
+          },
+          {
+            "key": "field_hp_stats_item_2",
+            "label": "Stat 2",
+            "name": "item_2",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_hp_stats_item_2_value",
+                "label": "Value",
+                "name": "value",
+                "type": "text",
+                "instructions": "e.g. \"650+\" or \"93%\"",
+                "required": 0,
+                "default_value": "93%"
+              },
+              {
+                "key": "field_hp_stats_item_2_label",
+                "label": "Label",
+                "name": "label",
+                "type": "text",
+                "instructions": "What the value measures.",
+                "required": 0,
+                "default_value": "Erfolgsquote nach der Probezeit"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "field_hp_trust_bar",
+        "label": "Trust Bar",
+        "name": "trust_bar",
+        "type": "group",
+        "instructions": "Short qualitative trust statements (not statistics — use Stats for numbers). Maps to TrustBar.astro. ACF Free is active on this install, which doesn't include the Repeater field type — this is a fixed set of slots (Group fields) instead of an add/remove-able list. Leave a slot's Title empty to hide that item on the frontend once the Astro integration reads this field (not yet built).",
+        "required": 1,
+        "layout": "block",
+        "sub_fields": [
+          {
+            "key": "field_hp_trust_bar_item_1",
+            "label": "Item 1",
+            "name": "item_1",
+            "type": "group",
+            "instructions": "",
+            "required": 1,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_hp_trust_bar_item_1_label",
+                "label": "Label",
+                "name": "label",
+                "type": "text",
+                "required": 0,
+                "default_value": "Ethische Rekrutierung"
+              },
+              {
+                "key": "field_hp_trust_bar_item_1_icon",
+                "label": "Icon",
+                "name": "icon",
+                "type": "select",
+                "instructions": "Must match one of the frontend's supported icons.",
+                "required": 0,
+                "choices": {
+                  "shield": "Shield",
+                  "users": "Users",
+                  "briefcase": "Briefcase",
+                  "compass": "Compass",
+                  "check": "Check"
+                },
+                "default_value": "shield",
+                "allow_null": 0,
+                "multiple": 0,
+                "ui": 0
+              }
+            ]
+          },
+          {
+            "key": "field_hp_trust_bar_item_2",
+            "label": "Item 2",
+            "name": "item_2",
+            "type": "group",
+            "instructions": "",
+            "required": 1,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_hp_trust_bar_item_2_label",
+                "label": "Label",
+                "name": "label",
+                "type": "text",
+                "required": 0,
+                "default_value": "Transparente Prozesse"
+              },
+              {
+                "key": "field_hp_trust_bar_item_2_icon",
+                "label": "Icon",
+                "name": "icon",
+                "type": "select",
+                "instructions": "Must match one of the frontend's supported icons.",
+                "required": 0,
+                "choices": {
+                  "shield": "Shield",
+                  "users": "Users",
+                  "briefcase": "Briefcase",
+                  "compass": "Compass",
+                  "check": "Check"
+                },
+                "default_value": "check",
+                "allow_null": 0,
+                "multiple": 0,
+                "ui": 0
+              }
+            ]
+          },
+          {
+            "key": "field_hp_trust_bar_item_3",
+            "label": "Item 3",
+            "name": "item_3",
+            "type": "group",
+            "instructions": "",
+            "required": 1,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_hp_trust_bar_item_3_label",
+                "label": "Label",
+                "name": "label",
+                "type": "text",
+                "required": 0,
+                "default_value": "Nachhaltige Integration"
+              },
+              {
+                "key": "field_hp_trust_bar_item_3_icon",
+                "label": "Icon",
+                "name": "icon",
+                "type": "select",
+                "instructions": "Must match one of the frontend's supported icons.",
+                "required": 0,
+                "choices": {
+                  "shield": "Shield",
+                  "users": "Users",
+                  "briefcase": "Briefcase",
+                  "compass": "Compass",
+                  "check": "Check"
+                },
+                "default_value": "compass",
+                "allow_null": 0,
+                "multiple": 0,
+                "ui": 0
+              }
+            ]
+          },
+          {
+            "key": "field_hp_trust_bar_item_4",
+            "label": "Item 4",
+            "name": "item_4",
+            "type": "group",
+            "instructions": "Optional 4th item — no matching content confirmed from the existing site.",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_hp_trust_bar_item_4_label",
+                "label": "Label",
+                "name": "label",
+                "type": "text",
+                "required": 0,
+                "default_value": ""
+              },
+              {
+                "key": "field_hp_trust_bar_item_4_icon",
+                "label": "Icon",
+                "name": "icon",
+                "type": "select",
+                "instructions": "Must match one of the frontend's supported icons.",
+                "required": 0,
+                "choices": {
+                  "shield": "Shield",
+                  "users": "Users",
+                  "briefcase": "Briefcase",
+                  "compass": "Compass",
+                  "check": "Check"
+                },
+                "default_value": "users",
+                "allow_null": 0,
+                "multiple": 0,
+                "ui": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "field_hp_services",
+        "label": "Services",
+        "name": "services",
+        "type": "group",
+        "instructions": "Maps to ServiceGrid.astro / ServiceCard.astro. ACF Free is active on this install, which doesn't include the Repeater field type — this is a fixed set of slots (Group fields) instead of an add/remove-able list. Leave a slot's Title empty to hide that item on the frontend once the Astro integration reads this field (not yet built).",
+        "required": 1,
+        "layout": "block",
+        "sub_fields": [
+          {
+            "key": "field_hp_services_heading",
+            "label": "Section Heading",
+            "name": "heading",
+            "type": "text",
+            "required": 1,
+            "default_value": "Internationale Fachkräfte strukturiert gewinnen"
+          },
+          {
+            "key": "field_hp_services_description",
+            "label": "Section Description",
+            "name": "description",
+            "type": "textarea",
+            "required": 0,
+            "rows": 2,
+            "default_value": "IndiaWorks unterstützt Unternehmen in Deutschland und Europa dabei, qualifizierte Talente aus Indien effizient, transparent und compliant zu rekrutieren."
+          },
+          {
+            "key": "field_hp_services_item_1",
+            "label": "Service 1",
+            "name": "item_1",
+            "type": "group",
+            "instructions": "",
+            "required": 1,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_hp_services_item_1_icon",
+                "label": "Icon",
+                "name": "icon",
+                "type": "select",
+                "required": 1,
+                "choices": {
+                  "shield": "Shield",
+                  "users": "Users",
+                  "briefcase": "Briefcase",
+                  "compass": "Compass",
+                  "check": "Check"
+                },
+                "default_value": "compass",
+                "allow_null": 0,
+                "multiple": 0,
+                "ui": 0
+              },
+              {
+                "key": "field_hp_services_item_1_title",
+                "label": "Title",
+                "name": "title",
+                "type": "text",
+                "required": 1,
+                "default_value": "Internationale Rekrutierung"
+              },
+              {
+                "key": "field_hp_services_item_1_description",
+                "label": "Description",
+                "name": "description",
+                "type": "textarea",
+                "required": 1,
+                "rows": 2,
+                "default_value": "Zugang zu qualifizierten Fachkräften aus Indien durch strukturierte Talentpools und geprüfte Kandidatenprofile."
+              },
+              {
+                "key": "field_hp_services_item_1_cta",
+                "label": "CTA (optional)",
+                "name": "cta",
+                "type": "group",
+                "instructions": "",
+                "required": 0,
+                "layout": "block",
+                "sub_fields": [
+                  {
+                    "key": "field_hp_services_item_1_cta_link",
+                    "label": "Link",
+                    "name": "link",
+                    "type": "link",
+                    "instructions": "Button text, URL, and open-in-new-tab setting.",
+                    "required": 0,
+                    "return_format": "array",
+                    "default_value": ""
+                  },
+                  {
+                    "key": "field_hp_services_item_1_cta_style",
+                    "label": "Style",
+                    "name": "style",
+                    "type": "select",
+                    "instructions": "Visual style — must match one of the frontend's supported button variants.",
+                    "required": 0,
+                    "choices": {
+                      "primary": "Primary",
+                      "secondary": "Secondary",
+                      "ghost": "Ghost / text link"
+                    },
+                    "default_value": "primary",
+                    "allow_null": 0,
+                    "multiple": 0,
+                    "ui": 0
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "field_hp_services_item_2",
+            "label": "Service 2",
+            "name": "item_2",
+            "type": "group",
+            "instructions": "",
+            "required": 1,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_hp_services_item_2_icon",
+                "label": "Icon",
+                "name": "icon",
+                "type": "select",
+                "required": 1,
+                "choices": {
+                  "shield": "Shield",
+                  "users": "Users",
+                  "briefcase": "Briefcase",
+                  "compass": "Compass",
+                  "check": "Check"
+                },
+                "default_value": "shield",
+                "allow_null": 0,
+                "multiple": 0,
+                "ui": 0
+              },
+              {
+                "key": "field_hp_services_item_2_title",
+                "label": "Title",
+                "name": "title",
+                "type": "text",
+                "required": 1,
+                "default_value": "Qualifikations-anerkennung"
+              },
+              {
+                "key": "field_hp_services_item_2_description",
+                "label": "Description",
+                "name": "description",
+                "type": "textarea",
+                "required": 1,
+                "rows": 2,
+                "default_value": "Unterstützung bei der Anerkennung ausländischer Abschlüsse sowie Abstimmung mit zuständigen Behörden."
+              },
+              {
+                "key": "field_hp_services_item_2_cta",
+                "label": "CTA (optional)",
+                "name": "cta",
+                "type": "group",
+                "instructions": "",
+                "required": 0,
+                "layout": "block",
+                "sub_fields": [
+                  {
+                    "key": "field_hp_services_item_2_cta_link",
+                    "label": "Link",
+                    "name": "link",
+                    "type": "link",
+                    "instructions": "Button text, URL, and open-in-new-tab setting.",
+                    "required": 0,
+                    "return_format": "array",
+                    "default_value": ""
+                  },
+                  {
+                    "key": "field_hp_services_item_2_cta_style",
+                    "label": "Style",
+                    "name": "style",
+                    "type": "select",
+                    "instructions": "Visual style — must match one of the frontend's supported button variants.",
+                    "required": 0,
+                    "choices": {
+                      "primary": "Primary",
+                      "secondary": "Secondary",
+                      "ghost": "Ghost / text link"
+                    },
+                    "default_value": "primary",
+                    "allow_null": 0,
+                    "multiple": 0,
+                    "ui": 0
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "field_hp_services_item_3",
+            "label": "Service 3",
+            "name": "item_3",
+            "type": "group",
+            "instructions": "",
+            "required": 1,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_hp_services_item_3_icon",
+                "label": "Icon",
+                "name": "icon",
+                "type": "select",
+                "required": 1,
+                "choices": {
+                  "shield": "Shield",
+                  "users": "Users",
+                  "briefcase": "Briefcase",
+                  "compass": "Compass",
+                  "check": "Check"
+                },
+                "default_value": "check",
+                "allow_null": 0,
+                "multiple": 0,
+                "ui": 0
+              },
+              {
+                "key": "field_hp_services_item_3_title",
+                "label": "Title",
+                "name": "title",
+                "type": "text",
+                "required": 1,
+                "default_value": "Visa & Immigration"
+              },
+              {
+                "key": "field_hp_services_item_3_description",
+                "label": "Description",
+                "name": "description",
+                "type": "textarea",
+                "required": 1,
+                "rows": 2,
+                "default_value": "Begleitung bei Visa-Prozessen, Aufenthaltsgenehmigungen und behördlichen Anforderungen."
+              },
+              {
+                "key": "field_hp_services_item_3_cta",
+                "label": "CTA (optional)",
+                "name": "cta",
+                "type": "group",
+                "instructions": "",
+                "required": 0,
+                "layout": "block",
+                "sub_fields": [
+                  {
+                    "key": "field_hp_services_item_3_cta_link",
+                    "label": "Link",
+                    "name": "link",
+                    "type": "link",
+                    "instructions": "Button text, URL, and open-in-new-tab setting.",
+                    "required": 0,
+                    "return_format": "array",
+                    "default_value": ""
+                  },
+                  {
+                    "key": "field_hp_services_item_3_cta_style",
+                    "label": "Style",
+                    "name": "style",
+                    "type": "select",
+                    "instructions": "Visual style — must match one of the frontend's supported button variants.",
+                    "required": 0,
+                    "choices": {
+                      "primary": "Primary",
+                      "secondary": "Secondary",
+                      "ghost": "Ghost / text link"
+                    },
+                    "default_value": "primary",
+                    "allow_null": 0,
+                    "multiple": 0,
+                    "ui": 0
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "field_hp_services_item_4",
+            "label": "Service 4",
+            "name": "item_4",
+            "type": "group",
+            "instructions": "",
+            "required": 1,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_hp_services_item_4_icon",
+                "label": "Icon",
+                "name": "icon",
+                "type": "select",
+                "required": 1,
+                "choices": {
+                  "shield": "Shield",
+                  "users": "Users",
+                  "briefcase": "Briefcase",
+                  "compass": "Compass",
+                  "check": "Check"
+                },
+                "default_value": "users",
+                "allow_null": 0,
+                "multiple": 0,
+                "ui": 0
+              },
+              {
+                "key": "field_hp_services_item_4_title",
+                "label": "Title",
+                "name": "title",
+                "type": "text",
+                "required": 1,
+                "default_value": "Sprach- & Integrationsvorbereitung"
+              },
+              {
+                "key": "field_hp_services_item_4_description",
+                "label": "Description",
+                "name": "description",
+                "type": "textarea",
+                "required": 1,
+                "rows": 2,
+                "default_value": "Sprachtraining und kulturelle Vorbereitung der Fachkräfte für eine erfolgreiche Integration."
+              },
+              {
+                "key": "field_hp_services_item_4_cta",
+                "label": "CTA (optional)",
+                "name": "cta",
+                "type": "group",
+                "instructions": "",
+                "required": 0,
+                "layout": "block",
+                "sub_fields": [
+                  {
+                    "key": "field_hp_services_item_4_cta_link",
+                    "label": "Link",
+                    "name": "link",
+                    "type": "link",
+                    "instructions": "Button text, URL, and open-in-new-tab setting.",
+                    "required": 0,
+                    "return_format": "array",
+                    "default_value": ""
+                  },
+                  {
+                    "key": "field_hp_services_item_4_cta_style",
+                    "label": "Style",
+                    "name": "style",
+                    "type": "select",
+                    "instructions": "Visual style — must match one of the frontend's supported button variants.",
+                    "required": 0,
+                    "choices": {
+                      "primary": "Primary",
+                      "secondary": "Secondary",
+                      "ghost": "Ghost / text link"
+                    },
+                    "default_value": "primary",
+                    "allow_null": 0,
+                    "multiple": 0,
+                    "ui": 0
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "field_hp_services_item_5",
+            "label": "Service 5",
+            "name": "item_5",
+            "type": "group",
+            "instructions": "",
+            "required": 1,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_hp_services_item_5_icon",
+                "label": "Icon",
+                "name": "icon",
+                "type": "select",
+                "required": 1,
+                "choices": {
+                  "shield": "Shield",
+                  "users": "Users",
+                  "briefcase": "Briefcase",
+                  "compass": "Compass",
+                  "check": "Check"
+                },
+                "default_value": "briefcase",
+                "allow_null": 0,
+                "multiple": 0,
+                "ui": 0
+              },
+              {
+                "key": "field_hp_services_item_5_title",
+                "label": "Title",
+                "name": "title",
+                "type": "text",
+                "required": 1,
+                "default_value": "Employer Support"
+              },
+              {
+                "key": "field_hp_services_item_5_description",
+                "label": "Description",
+                "name": "description",
+                "type": "textarea",
+                "required": 1,
+                "rows": 2,
+                "default_value": "Unterstützung von Arbeitgebern während des gesamten Rekrutierungs- und Integrationsprozesses."
+              },
+              {
+                "key": "field_hp_services_item_5_cta",
+                "label": "CTA (optional)",
+                "name": "cta",
+                "type": "group",
+                "instructions": "",
+                "required": 0,
+                "layout": "block",
+                "sub_fields": [
+                  {
+                    "key": "field_hp_services_item_5_cta_link",
+                    "label": "Link",
+                    "name": "link",
+                    "type": "link",
+                    "instructions": "Button text, URL, and open-in-new-tab setting.",
+                    "required": 0,
+                    "return_format": "array",
+                    "default_value": ""
+                  },
+                  {
+                    "key": "field_hp_services_item_5_cta_style",
+                    "label": "Style",
+                    "name": "style",
+                    "type": "select",
+                    "instructions": "Visual style — must match one of the frontend's supported button variants.",
+                    "required": 0,
+                    "choices": {
+                      "primary": "Primary",
+                      "secondary": "Secondary",
+                      "ghost": "Ghost / text link"
+                    },
+                    "default_value": "primary",
+                    "allow_null": 0,
+                    "multiple": 0,
+                    "ui": 0
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "field_hp_services_item_6",
+            "label": "Service 6",
+            "name": "item_6",
+            "type": "group",
+            "instructions": "",
+            "required": 1,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_hp_services_item_6_icon",
+                "label": "Icon",
+                "name": "icon",
+                "type": "select",
+                "required": 1,
+                "choices": {
+                  "shield": "Shield",
+                  "users": "Users",
+                  "briefcase": "Briefcase",
+                  "compass": "Compass",
+                  "check": "Check"
+                },
+                "default_value": "briefcase",
+                "allow_null": 0,
+                "multiple": 0,
+                "ui": 0
+              },
+              {
+                "key": "field_hp_services_item_6_title",
+                "label": "Title",
+                "name": "title",
+                "type": "text",
+                "required": 1,
+                "default_value": "Langfristige Workforce-Strategie"
+              },
+              {
+                "key": "field_hp_services_item_6_description",
+                "label": "Description",
+                "name": "description",
+                "type": "textarea",
+                "required": 1,
+                "rows": 2,
+                "default_value": "Aufbau nachhaltiger Talentpipelines für Unternehmen, um Fachkräftebedarf langfristig zu sichern."
+              },
+              {
+                "key": "field_hp_services_item_6_cta",
+                "label": "CTA (optional)",
+                "name": "cta",
+                "type": "group",
+                "instructions": "",
+                "required": 0,
+                "layout": "block",
+                "sub_fields": [
+                  {
+                    "key": "field_hp_services_item_6_cta_link",
+                    "label": "Link",
+                    "name": "link",
+                    "type": "link",
+                    "instructions": "Button text, URL, and open-in-new-tab setting.",
+                    "required": 0,
+                    "return_format": "array",
+                    "default_value": ""
+                  },
+                  {
+                    "key": "field_hp_services_item_6_cta_style",
+                    "label": "Style",
+                    "name": "style",
+                    "type": "select",
+                    "instructions": "Visual style — must match one of the frontend's supported button variants.",
+                    "required": 0,
+                    "choices": {
+                      "primary": "Primary",
+                      "secondary": "Secondary",
+                      "ghost": "Ghost / text link"
+                    },
+                    "default_value": "primary",
+                    "allow_null": 0,
+                    "multiple": 0,
+                    "ui": 0
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "field_hp_services_view_all",
+            "label": "\"View all\" Link (optional)",
+            "name": "view_all_link",
+            "type": "link",
+            "instructions": "Optional link to a full services page.",
+            "required": 0,
+            "return_format": "array",
+            "default_value": {
+              "title": "Alle Leistungen ansehen",
+              "url": "",
+              "target": ""
+            }
+          }
+        ]
+      },
+      {
+        "key": "field_hp_partner_spotlight",
+        "label": "Partner Spotlight",
+        "name": "partner_spotlight",
+        "type": "group",
+        "instructions": "Highlights a named strategic partner (e.g. Magic Billion). No matching Astro component exists yet. ACF Free is active on this install, which doesn't include the Repeater field type — this is a fixed set of slots (Group fields) instead of an add/remove-able list. Leave a slot's Title empty to hide that item on the frontend once the Astro integration reads this field (not yet built).",
+        "required": 0,
+        "layout": "block",
+        "sub_fields": [
+          {
+            "key": "field_hp_partner_eyebrow",
+            "label": "Eyebrow",
+            "name": "eyebrow",
+            "type": "text",
+            "required": 0,
+            "default_value": "Strategische Partnerschaft"
+          },
+          {
+            "key": "field_hp_partner_heading",
+            "label": "Heading",
+            "name": "heading",
+            "type": "text",
+            "required": 0,
+            "default_value": "Unser Partner in Indien"
+          },
+          {
+            "key": "field_hp_partner_description",
+            "label": "Description",
+            "name": "description",
+            "type": "textarea",
+            "required": 0,
+            "rows": 3,
+            "default_value": "Magic Billion ist unser verlässlicher Partner vor Ort in Indien. Sie finden passende Talente, bereiten die Kandidaten auf Leben und Arbeiten in Europa vor und begleiten sie während des gesamten Prozesses. Gemeinsam machen wir internationale Fachkräftegewinnung erfolgreich – für Unternehmen und Kandidaten."
+          },
+          {
+            "key": "field_hp_partner_highlights_item_1",
+            "label": "Highlight 1",
+            "name": "item_1",
+            "type": "group",
+            "instructions": "",
+            "required": 1,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_hp_partner_highlights_item_1_text",
+                "label": "Text",
+                "name": "text",
+                "type": "text",
+                "required": 0,
+                "default_value": "Begleitung über den gesamten Prozess"
+              }
+            ]
+          },
+          {
+            "key": "field_hp_partner_highlights_item_2",
+            "label": "Highlight 2",
+            "name": "item_2",
+            "type": "group",
+            "instructions": "",
+            "required": 1,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_hp_partner_highlights_item_2_text",
+                "label": "Text",
+                "name": "text",
+                "type": "text",
+                "required": 0,
+                "default_value": "Talentidentifikation und Vorauswahl"
+              }
+            ]
+          },
+          {
+            "key": "field_hp_partner_highlights_item_3",
+            "label": "Highlight 3",
+            "name": "item_3",
+            "type": "group",
+            "instructions": "",
+            "required": 1,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_hp_partner_highlights_item_3_text",
+                "label": "Text",
+                "name": "text",
+                "type": "text",
+                "required": 0,
+                "default_value": "Vorbereitung auf Leben und Arbeiten in Europa"
+              }
+            ]
+          },
+          {
+            "key": "field_hp_partner_cta",
+            "label": "CTA (optional)",
+            "name": "cta",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_hp_partner_cta_link",
+                "label": "Link",
+                "name": "link",
+                "type": "link",
+                "instructions": "Button text, URL, and open-in-new-tab setting.",
+                "required": 0,
+                "return_format": "array",
+                "default_value": {
+                  "title": "Magic Billion besuchen",
+                  "url": "",
+                  "target": ""
+                }
+              },
+              {
+                "key": "field_hp_partner_cta_style",
+                "label": "Style",
+                "name": "style",
+                "type": "select",
+                "instructions": "Visual style — must match one of the frontend's supported button variants.",
+                "required": 0,
+                "choices": {
+                  "primary": "Primary",
+                  "secondary": "Secondary",
+                  "ghost": "Ghost / text link"
+                },
+                "default_value": "secondary",
+                "allow_null": 0,
+                "multiple": 0,
+                "ui": 0
+              }
+            ]
+          },
+          {
+            "key": "field_hp_partner_image",
+            "label": "Image",
+            "name": "image",
+            "type": "image",
+            "instructions": "Not yet uploaded to the Media Library.",
+            "required": 0,
+            "return_format": "array",
+            "preview_size": "medium",
+            "default_value": ""
+          }
+        ]
+      },
+      {
+        "key": "field_hp_why_us",
+        "label": "Why Us",
+        "name": "why_us",
+        "type": "group",
+        "instructions": "\"More than headhunting\" value-proposition section. No matching Astro component exists yet. ACF Free is active on this install, which doesn't include the Repeater field type — this is a fixed set of slots (Group fields) instead of an add/remove-able list. Leave a slot's Title empty to hide that item on the frontend once the Astro integration reads this field (not yet built).",
+        "required": 0,
+        "layout": "block",
+        "sub_fields": [
+          {
+            "key": "field_hp_why_us_eyebrow",
+            "label": "Eyebrow",
+            "name": "eyebrow",
+            "type": "text",
+            "required": 0,
+            "default_value": "Partner für die Fachkräfte-Rekrutierung aus Indien"
+          },
+          {
+            "key": "field_hp_why_us_heading",
+            "label": "Heading",
+            "name": "heading",
+            "type": "text",
+            "required": 0,
+            "default_value": "IndiaWorks: Mehr als nur Headhunting"
+          },
+          {
+            "key": "field_hp_why_us_item_1",
+            "label": "Item 1",
+            "name": "item_1",
+            "type": "group",
+            "instructions": "",
+            "required": 1,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_hp_why_us_item_1_title",
+                "label": "Title",
+                "name": "title",
+                "type": "text",
+                "required": 0,
+                "default_value": "Geprüfte Fachkräfte"
+              },
+              {
+                "key": "field_hp_why_us_item_1_description",
+                "label": "Description",
+                "name": "description",
+                "type": "textarea",
+                "required": 0,
+                "rows": 2,
+                "default_value": "Erfahrene und bestens ausgebildete Talente für langfristigen Erfolg."
+              }
+            ]
+          },
+          {
+            "key": "field_hp_why_us_item_2",
+            "label": "Item 2",
+            "name": "item_2",
+            "type": "group",
+            "instructions": "",
+            "required": 1,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_hp_why_us_item_2_title",
+                "label": "Title",
+                "name": "title",
+                "type": "text",
+                "required": 0,
+                "default_value": "Effiziente Vermittlung"
+              },
+              {
+                "key": "field_hp_why_us_item_2_description",
+                "label": "Description",
+                "name": "description",
+                "type": "textarea",
+                "required": 0,
+                "rows": 2,
+                "default_value": "Von der ersten Anfrage bis zur erfolgreichen Integration – alles aus einer Hand."
+              }
+            ]
+          },
+          {
+            "key": "field_hp_why_us_item_3",
+            "label": "Item 3",
+            "name": "item_3",
+            "type": "group",
+            "instructions": "",
+            "required": 1,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_hp_why_us_item_3_title",
+                "label": "Title",
+                "name": "title",
+                "type": "text",
+                "required": 0,
+                "default_value": "Strategische Partnerschaften"
+              },
+              {
+                "key": "field_hp_why_us_item_3_description",
+                "label": "Description",
+                "name": "description",
+                "type": "textarea",
+                "required": 0,
+                "rows": 2,
+                "default_value": "Exklusiver Zugang zu Magic Billion, Indiens führendem Vermittler für internationale Fachkräfte."
+              }
+            ]
+          },
+          {
+            "key": "field_hp_why_us_cta",
+            "label": "CTA (optional)",
+            "name": "cta",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_hp_why_us_cta_link",
+                "label": "Link",
+                "name": "link",
+                "type": "link",
+                "instructions": "Button text, URL, and open-in-new-tab setting.",
+                "required": 0,
+                "return_format": "array",
+                "default_value": {
+                  "title": "Mehr über die Vorteile erfahren",
+                  "url": "",
+                  "target": ""
+                }
+              },
+              {
+                "key": "field_hp_why_us_cta_style",
+                "label": "Style",
+                "name": "style",
+                "type": "select",
+                "instructions": "Visual style — must match one of the frontend's supported button variants.",
+                "required": 0,
+                "choices": {
+                  "primary": "Primary",
+                  "secondary": "Secondary",
+                  "ghost": "Ghost / text link"
+                },
+                "default_value": "secondary",
+                "allow_null": 0,
+                "multiple": 0,
+                "ui": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "field_hp_audience",
+        "label": "Audience",
+        "name": "audience",
+        "type": "group",
+        "instructions": "Maps to AudienceSection.astro. Note: this employer/candidate framing is an Astro-only addition — the existing website organizes by industry instead. Defaults below are carried over from the current Astro mock content, not the old site. ACF Free is active on this install, which doesn't include the Repeater field type — this is a fixed set of slots (Group fields) instead of an add/remove-able list. Leave a slot's Title empty to hide that item on the frontend once the Astro integration reads this field (not yet built).",
+        "required": 1,
+        "layout": "block",
+        "sub_fields": [
+          {
+            "key": "field_hp_audience_heading",
+            "label": "Heading",
+            "name": "heading",
+            "type": "text",
+            "required": 1,
+            "default_value": "Built for both sides of the hire"
+          },
+          {
+            "key": "field_hp_audience_item_1",
+            "label": "Item 1",
+            "name": "item_1",
+            "type": "group",
+            "instructions": "",
+            "required": 1,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_hp_audience_item_1_title",
+                "label": "Title",
+                "name": "title",
+                "type": "text",
+                "required": 0,
+                "default_value": "For employers"
+              },
+              {
+                "key": "field_hp_audience_item_1_description",
+                "label": "Description",
+                "name": "description",
+                "type": "textarea",
+                "required": 0,
+                "rows": 2,
+                "default_value": "Build a reliable pipeline of skilled professionals for healthcare, skilled trades, and technical roles — without building international recruitment expertise in-house."
+              },
+              {
+                "key": "field_hp_audience_item_1_cta",
+                "label": "CTA (optional)",
+                "name": "cta",
+                "type": "group",
+                "instructions": "",
+                "required": 0,
+                "layout": "block",
+                "sub_fields": [
+                  {
+                    "key": "field_hp_audience_item_1_cta_link",
+                    "label": "Link",
+                    "name": "link",
+                    "type": "link",
+                    "instructions": "Button text, URL, and open-in-new-tab setting.",
+                    "required": 0,
+                    "return_format": "array",
+                    "default_value": ""
+                  },
+                  {
+                    "key": "field_hp_audience_item_1_cta_style",
+                    "label": "Style",
+                    "name": "style",
+                    "type": "select",
+                    "instructions": "Visual style — must match one of the frontend's supported button variants.",
+                    "required": 0,
+                    "choices": {
+                      "primary": "Primary",
+                      "secondary": "Secondary",
+                      "ghost": "Ghost / text link"
+                    },
+                    "default_value": "primary",
+                    "allow_null": 0,
+                    "multiple": 0,
+                    "ui": 0
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "field_hp_audience_item_2",
+            "label": "Item 2",
+            "name": "item_2",
+            "type": "group",
+            "instructions": "",
+            "required": 1,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_hp_audience_item_2_title",
+                "label": "Title",
+                "name": "title",
+                "type": "text",
+                "required": 0,
+                "default_value": "For candidates"
+              },
+              {
+                "key": "field_hp_audience_item_2_description",
+                "label": "Description",
+                "name": "description",
+                "type": "textarea",
+                "required": 0,
+                "rows": 2,
+                "default_value": "Get clear guidance on qualification recognition, visa routes, and what to expect at every stage — from application through relocation."
+              },
+              {
+                "key": "field_hp_audience_item_2_cta",
+                "label": "CTA (optional)",
+                "name": "cta",
+                "type": "group",
+                "instructions": "",
+                "required": 0,
+                "layout": "block",
+                "sub_fields": [
+                  {
+                    "key": "field_hp_audience_item_2_cta_link",
+                    "label": "Link",
+                    "name": "link",
+                    "type": "link",
+                    "instructions": "Button text, URL, and open-in-new-tab setting.",
+                    "required": 0,
+                    "return_format": "array",
+                    "default_value": ""
+                  },
+                  {
+                    "key": "field_hp_audience_item_2_cta_style",
+                    "label": "Style",
+                    "name": "style",
+                    "type": "select",
+                    "instructions": "Visual style — must match one of the frontend's supported button variants.",
+                    "required": 0,
+                    "choices": {
+                      "primary": "Primary",
+                      "secondary": "Secondary",
+                      "ghost": "Ghost / text link"
+                    },
+                    "default_value": "primary",
+                    "allow_null": 0,
+                    "multiple": 0,
+                    "ui": 0
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "field_hp_process",
+        "label": "Process",
+        "name": "process",
+        "type": "group",
+        "instructions": "Maps to ProcessSteps.astro. Defaults use the detailed 6-step process from /fuer-unternehmen/prozess/ rather than the homepage's shallow 3-step summary — see open question in docs/phase-4-content-mapping.md. ACF Free is active on this install, which doesn't include the Repeater field type — this is a fixed set of slots (Group fields) instead of an add/remove-able list. Leave a slot's Title empty to hide that item on the frontend once the Astro integration reads this field (not yet built).",
+        "required": 1,
+        "layout": "block",
+        "sub_fields": [
+          {
+            "key": "field_hp_process_heading",
+            "label": "Heading",
+            "name": "heading",
+            "type": "text",
+            "required": 1,
+            "default_value": "Unser erprobter Prozess"
+          },
+          {
+            "key": "field_hp_process_item_1",
+            "label": "Step 1",
+            "name": "item_1",
+            "type": "group",
+            "instructions": "",
+            "required": 1,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_hp_process_item_1_title",
+                "label": "Title",
+                "name": "title",
+                "type": "text",
+                "required": 0,
+                "default_value": "Bedarfsanalyse & Beratung"
+              },
+              {
+                "key": "field_hp_process_item_1_description",
+                "label": "Description",
+                "name": "description",
+                "type": "textarea",
+                "required": 0,
+                "rows": 2,
+                "default_value": "Individuelle Analyse Ihrer Anforderungen durch unsere Key Account Manager. Entwicklung eines maßgeschneiderten Talentprofils für Ihr Unternehmen. Beratung zu Visa, Anerkennungsverfahren, Onboarding und Integration."
+              }
+            ]
+          },
+          {
+            "key": "field_hp_process_item_2",
+            "label": "Step 2",
+            "name": "item_2",
+            "type": "group",
+            "instructions": "",
+            "required": 1,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_hp_process_item_2_title",
+                "label": "Title",
+                "name": "title",
+                "type": "text",
+                "required": 0,
+                "default_value": "Talent Sourcing & Vorauswahl"
+              },
+              {
+                "key": "field_hp_process_item_2_description",
+                "label": "Description",
+                "name": "description",
+                "type": "textarea",
+                "required": 0,
+                "rows": 2,
+                "default_value": "Direkter Zugang zu geprüften Fachkräften über unseren Partner Magic Billion. Vorauswahl auf Basis von Qualifikationen, Sprachkenntnissen und Erfahrung. Abgleich mit den spezifischen Anforderungen Ihres Unternehmens."
+              }
+            ]
+          },
+          {
+            "key": "field_hp_process_item_3",
+            "label": "Step 3",
+            "name": "item_3",
+            "type": "group",
+            "instructions": "",
+            "required": 1,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_hp_process_item_3_title",
+                "label": "Title",
+                "name": "title",
+                "type": "text",
+                "required": 0,
+                "default_value": "Bewerbungsprozess & Eignungsprüfung"
+              },
+              {
+                "key": "field_hp_process_item_3_description",
+                "label": "Description",
+                "name": "description",
+                "type": "textarea",
+                "required": 0,
+                "rows": 2,
+                "default_value": "Koordination und Vorbereitung von Bewerbungsgesprächen. Dokumenten- und Qualifikationsprüfung für Visa- und Anerkennungsverfahren. Übernahme formaler Anerkennungsprozesse und Unterstützung bei Visa-Anträgen."
+              }
+            ]
+          },
+          {
+            "key": "field_hp_process_item_4",
+            "label": "Step 4",
+            "name": "item_4",
+            "type": "group",
+            "instructions": "",
+            "required": 1,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_hp_process_item_4_title",
+                "label": "Title",
+                "name": "title",
+                "type": "text",
+                "required": 0,
+                "default_value": "Upskilling & Vorbereitung"
+              },
+              {
+                "key": "field_hp_process_item_4_description",
+                "label": "Description",
+                "name": "description",
+                "type": "textarea",
+                "required": 0,
+                "rows": 2,
+                "default_value": "Sprachliche Qualifizierung bis B1 mit den indischen Sprach-Instituten. Fachspezifische Sprachvorbereitung und interkulturelles Training. Vermittlung branchenspezifischer Anforderungen für einen reibungslosen Einstieg."
+              }
+            ]
+          },
+          {
+            "key": "field_hp_process_item_5",
+            "label": "Step 5",
+            "name": "item_5",
+            "type": "group",
+            "instructions": "",
+            "required": 1,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_hp_process_item_5_title",
+                "label": "Title",
+                "name": "title",
+                "type": "text",
+                "required": 0,
+                "default_value": "Relocation & Onboarding"
+              },
+              {
+                "key": "field_hp_process_item_5_description",
+                "label": "Description",
+                "name": "description",
+                "type": "textarea",
+                "required": 0,
+                "rows": 2,
+                "default_value": "Organisation der Reise. Persönliche Betreuung durch unsere Key Account Manager. Unterstützung bei Meldepflichten, Bankkonto-Eröffnung und Versicherungen."
+              }
+            ]
+          },
+          {
+            "key": "field_hp_process_item_6",
+            "label": "Step 6",
+            "name": "item_6",
+            "type": "group",
+            "instructions": "",
+            "required": 1,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_hp_process_item_6_title",
+                "label": "Title",
+                "name": "title",
+                "type": "text",
+                "required": 0,
+                "default_value": "Langfristige Integration & Erfolgssicherung"
+              },
+              {
+                "key": "field_hp_process_item_6_description",
+                "label": "Description",
+                "name": "description",
+                "type": "textarea",
+                "required": 0,
+                "rows": 2,
+                "default_value": "Laufende Betreuung in den ersten Monaten zur optimalen Eingliederung. Zugang zum Magic Billion Alumni-Netzwerk für Wissenstransfer. Strategische Beratung für nachhaltige Fachkräftesicherung."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "field_hp_testimonial",
+        "label": "Testimonial",
+        "name": "testimonial",
+        "type": "group",
+        "instructions": "A named, attributable client quote. No matching Astro component exists yet.",
+        "required": 0,
+        "layout": "block",
+        "sub_fields": [
+          {
+            "key": "field_hp_testimonial_quote",
+            "label": "Quote",
+            "name": "quote",
+            "type": "textarea",
+            "required": 0,
+            "rows": 3,
+            "default_value": "Die Auszubildenden sind sehr interessiert und auch fasziniert von den Abläufen, die der Job mit sich bringt. Dadurch ist auch die Motivation zu arbeiten sehr hoch."
+          },
+          {
+            "key": "field_hp_testimonial_author_name",
+            "label": "Author Name",
+            "name": "author_name",
+            "type": "text",
+            "required": 0,
+            "default_value": "Sabine Grom"
+          },
+          {
+            "key": "field_hp_testimonial_author_role",
+            "label": "Author Role / Company",
+            "name": "author_role",
+            "type": "text",
+            "required": 0,
+            "default_value": "Assistenz der Geschäftsführung, Emil Steidle GmbH"
+          }
+        ]
+      },
+      {
+        "key": "field_hp_press_mentions",
+        "label": "Press Mentions",
+        "name": "press_mentions",
+        "type": "group",
+        "instructions": "\"As featured in\" media logo strip. No matching Astro component exists yet. Corresponds to the native WordPress `post` type content identified in Phase 1. ACF Free is active on this install, which doesn't include the Repeater field type — this is a fixed set of slots (Group fields) instead of an add/remove-able list. Leave a slot's Title empty to hide that item on the frontend once the Astro integration reads this field (not yet built).",
+        "required": 0,
+        "layout": "block",
+        "sub_fields": [
+          {
+            "key": "field_hp_press_heading",
+            "label": "Heading",
+            "name": "heading",
+            "type": "text",
+            "required": 0,
+            "default_value": "IndiaWorks ist bekannt aus"
+          },
+          {
+            "key": "field_hp_press_logos_item_1",
+            "label": "Logo 1",
+            "name": "item_1",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_hp_press_logos_item_1_name",
+                "label": "Outlet Name",
+                "name": "name",
+                "type": "text",
+                "required": 0,
+                "default_value": "The Wall Street Journal"
+              },
+              {
+                "key": "field_hp_press_logos_item_1_logo",
+                "label": "Logo Image",
+                "name": "logo",
+                "type": "image",
+                "required": 0,
+                "return_format": "array",
+                "preview_size": "thumbnail"
+              }
+            ]
+          },
+          {
+            "key": "field_hp_press_logos_item_2",
+            "label": "Logo 2",
+            "name": "item_2",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_hp_press_logos_item_2_name",
+                "label": "Outlet Name",
+                "name": "name",
+                "type": "text",
+                "required": 0,
+                "default_value": "SWR"
+              },
+              {
+                "key": "field_hp_press_logos_item_2_logo",
+                "label": "Logo Image",
+                "name": "logo",
+                "type": "image",
+                "required": 0,
+                "return_format": "array",
+                "preview_size": "thumbnail"
+              }
+            ]
+          },
+          {
+            "key": "field_hp_press_logos_item_3",
+            "label": "Logo 3",
+            "name": "item_3",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_hp_press_logos_item_3_name",
+                "label": "Outlet Name",
+                "name": "name",
+                "type": "text",
+                "required": 0,
+                "default_value": "Frankfurter Allgemeine Zeitung"
+              },
+              {
+                "key": "field_hp_press_logos_item_3_logo",
+                "label": "Logo Image",
+                "name": "logo",
+                "type": "image",
+                "required": 0,
+                "return_format": "array",
+                "preview_size": "thumbnail"
+              }
+            ]
+          },
+          {
+            "key": "field_hp_press_logos_item_4",
+            "label": "Logo 4",
+            "name": "item_4",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_hp_press_logos_item_4_name",
+                "label": "Outlet Name",
+                "name": "name",
+                "type": "text",
+                "required": 0,
+                "default_value": "Der Spiegel"
+              },
+              {
+                "key": "field_hp_press_logos_item_4_logo",
+                "label": "Logo Image",
+                "name": "logo",
+                "type": "image",
+                "required": 0,
+                "return_format": "array",
+                "preview_size": "thumbnail"
+              }
+            ]
+          },
+          {
+            "key": "field_hp_press_logos_item_5",
+            "label": "Logo 5",
+            "name": "item_5",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_hp_press_logos_item_5_name",
+                "label": "Outlet Name",
+                "name": "name",
+                "type": "text",
+                "required": 0,
+                "default_value": "BBC"
+              },
+              {
+                "key": "field_hp_press_logos_item_5_logo",
+                "label": "Logo Image",
+                "name": "logo",
+                "type": "image",
+                "required": 0,
+                "return_format": "array",
+                "preview_size": "thumbnail"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "field_hp_featured_content",
+        "label": "Featured Content",
+        "name": "featured_content",
+        "type": "group",
+        "instructions": "Post selection is NOT managed here — FeaturedContent.astro automatically pulls the latest posts from the existing Blog post type (/wp-json/wp/v2/blogs). This group only holds the section heading.",
+        "required": 0,
+        "layout": "block",
+        "sub_fields": [
+          {
+            "key": "field_hp_featured_content_heading",
+            "label": "Section Heading",
+            "name": "heading",
+            "type": "text",
+            "required": 0,
+            "default_value": "Latest insights"
+          }
+        ]
+      },
+      {
+        "key": "field_hp_final_cta",
+        "label": "Final CTA",
+        "name": "final_cta",
+        "type": "group",
+        "instructions": "Maps to CTASection.astro at the bottom of the homepage.",
+        "required": 1,
+        "layout": "block",
+        "sub_fields": [
+          {
+            "key": "field_hp_final_cta_heading",
+            "label": "Heading",
+            "name": "heading",
+            "type": "text",
+            "required": 1,
+            "default_value": "Durchstarten mit IndiaWorks!"
+          },
+          {
+            "key": "field_hp_final_cta_description",
+            "label": "Description",
+            "name": "description",
+            "type": "textarea",
+            "required": 0,
+            "rows": 2,
+            "default_value": "Nutzen Sie unsere bewährten Lösungen und sichern Sie sich qualifizierte Talente für die Zukunft."
+          },
+          {
+            "key": "field_hp_final_cta_cta",
+            "label": "CTA",
+            "name": "cta",
+            "type": "group",
+            "instructions": "",
+            "required": 1,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_hp_final_cta_cta_link",
+                "label": "Link",
+                "name": "link",
+                "type": "link",
+                "instructions": "Button text, URL, and open-in-new-tab setting.",
+                "required": 1,
+                "return_format": "array",
+                "default_value": {
+                  "title": "Unverbindlich anfragen",
+                  "url": "/contact/",
+                  "target": ""
+                }
+              },
+              {
+                "key": "field_hp_final_cta_cta_style",
+                "label": "Style",
+                "name": "style",
+                "type": "select",
+                "instructions": "Visual style — must match one of the frontend's supported button variants.",
+                "required": 1,
+                "choices": {
+                  "primary": "Primary",
+                  "secondary": "Secondary",
+                  "ghost": "Ghost / text link"
+                },
+                "default_value": "primary",
+                "allow_null": 0,
+                "multiple": 0,
+                "ui": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "location": [
+      [
+        {
+          "param": "page_type",
+          "operator": "==",
+          "value": "front_page"
+        }
+      ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "Content for the Astro-rendered public homepage. Attach this by setting a WordPress Page as the site's static front page (Settings → Reading). Does not duplicate Blog or FAQ content. Built with ACF Free-compatible field types only (no Repeater/Flexible Content/Gallery/Clone) — see docs/homepage-acf-fields.md.",
+    "show_in_rest": 1
+  }
+]

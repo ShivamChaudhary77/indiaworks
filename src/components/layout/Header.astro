@@ -1,0 +1,97 @@
+---
+import Logo from './Logo.astro';
+import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
+import { primaryNav, headerCta } from '../../config/navigation';
+
+const currentPath = Astro.url.pathname;
+function isActive(url: string): boolean {
+  if (url === '/') return currentPath === '/';
+  return currentPath.startsWith(url);
+}
+---
+
+<header class="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
+  <div
+    class="relative mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8"
+  >
+    <Logo />
+
+    <nav aria-label="Primary" class="hidden md:block">
+      <ul class="flex items-center gap-8">
+        {
+          primaryNav.map((link) => (
+            <li>
+              <a
+                href={link.url}
+                aria-current={isActive(link.url) ? 'page' : undefined}
+                class:list={[
+                  'text-sm font-medium transition-colors',
+                  isActive(link.url) ? 'text-brand-900' : 'text-slate-600 hover:text-brand-900',
+                ]}
+              >
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="hidden md:block">
+      <Button href={headerCta.url} variant={headerCta.style}>{headerCta.label}</Button>
+    </div>
+
+    <button
+      type="button"
+      class="rounded-md p-2 text-slate-700 hover:bg-surface md:hidden"
+      aria-expanded="false"
+      aria-controls="mobile-nav"
+      data-mobile-nav-toggle
+    >
+      <span class="sr-only">Open menu</span>
+      <span data-icon-open><Icon name="menu" class="h-6 w-6" /></span>
+      <span data-icon-close class="hidden"><Icon name="close" class="h-6 w-6" /></span>
+    </button>
+
+    <div
+      id="mobile-nav"
+      class="absolute inset-x-0 top-full hidden border-t border-slate-200 bg-white shadow-lg md:hidden"
+      data-mobile-nav
+    >
+      <nav aria-label="Mobile" class="flex flex-col gap-1 px-4 py-4 sm:px-6">
+        {
+          primaryNav.map((link) => (
+            <a
+              href={link.url}
+              aria-current={isActive(link.url) ? 'page' : undefined}
+              class="rounded-md px-3 py-2.5 text-base font-medium text-slate-700 hover:bg-surface"
+            >
+              {link.label}
+            </a>
+          ))
+        }
+        <div class="mt-2 px-3">
+          <Button href={headerCta.url} variant={headerCta.style} class="w-full">
+            {headerCta.label}
+          </Button>
+        </div>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('[data-mobile-nav-toggle]');
+  const panel = document.querySelector<HTMLElement>('[data-mobile-nav]');
+  const openIcon = toggle?.querySelector('[data-icon-open]');
+  const closeIcon = toggle?.querySelector('[data-icon-close]');
+
+  toggle?.addEventListener('click', () => {
+    const nowExpanded = toggle.getAttribute('aria-expanded') !== 'true';
+    toggle.setAttribute('aria-expanded', String(nowExpanded));
+    panel?.classList.toggle('hidden', !nowExpanded);
+    openIcon?.classList.toggle('hidden', nowExpanded);
+    closeIcon?.classList.toggle('hidden', !nowExpanded);
+  });
+</script>

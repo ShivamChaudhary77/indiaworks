@@ -1,0 +1,28 @@
+---
+import Section from '../ui/Section.astro';
+import FAQSection from '../faq/FAQSection.astro';
+import type { FAQ } from '../../types/content';
+
+interface Props {
+  heading?: string;
+  faqs: FAQ[];
+}
+
+const { heading = 'Frequently asked questions', faqs } = Astro.props as Props;
+---
+
+{
+  faqs.length > 0 && (
+    <Section containerSize="narrow">
+      <FAQSection
+        heading={heading}
+        items={faqs.map((faq) => ({
+          id: String(faq.id),
+          question: faq.question,
+          answer: faq.answer,
+        }))}
+        viewAllHref="/faq/"
+      />
+    </Section>
+  )
+}

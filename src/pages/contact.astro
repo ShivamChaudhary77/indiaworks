@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/ui/Section.astro';
+import Breadcrumbs from '../components/navigation/Breadcrumbs.astro';
+import Heading from '../components/typography/Heading.astro';
+import Text from '../components/typography/Text.astro';
+import { defaultSEO } from '../lib/seo/normalize';
+import { graph, breadcrumbSchema } from '../lib/seo/schema';
+import { siteConfig } from '../config/site';
+
+const seo = defaultSEO('/contact/', {
+  title: `Contact | ${siteConfig.name}`,
+  description: 'Get in touch with IndiaWorks about hiring skilled professionals from India.',
+});
+
+const breadcrumbs = [
+  { name: 'Home', url: siteConfig.url },
+  { name: 'Contact', url: `${siteConfig.url}/contact/` },
+];
+const structuredData = graph(breadcrumbSchema(breadcrumbs));
+---
+
+<BaseLayout seo={seo} structuredData={structuredData}>
+  <Section spacing="compact" background="surface">
+    <Breadcrumbs items={breadcrumbs} />
+    <Heading as="h1" class="mt-6">Get in touch</Heading>
+    <Text variant="lead" class="mt-4 max-w-2xl">
+      Tell us about the roles you're hiring for, or the questions you have as a candidate — we'll
+      follow up with a realistic next step.
+    </Text>
+  </Section>
+  <Section containerSize="narrow">
+    <Text variant="body">
+      This page is a placeholder while the contact workflow (form, routing, and real contact
+      details) is being finalized. In the meantime, browse our{' '}
+      <a href="/blog/" class="text-brand-700 underline hover:text-brand-900">recruitment guides</a>{
+        ' '
+      }
+      or{' '}
+      <a href="/faq/" class="text-brand-700 underline hover:text-brand-900"
+        >frequently asked questions</a
+      >.
+    </Text>
+  </Section>
+</BaseLayout>

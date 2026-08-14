@@ -1,0 +1,281 @@
+[
+  {
+    "key": "group_contact",
+    "title": "Contact (/kontakt/)",
+    "fields": [
+      {
+        "key": "group_ct_hero",
+        "label": "Hero",
+        "name": "hero",
+        "type": "group",
+        "instructions": "",
+        "required": 0,
+        "layout": "block",
+        "sub_fields": [
+          {
+            "key": "field_ct_hero_heading",
+            "label": "Heading",
+            "name": "heading",
+            "type": "text",
+            "instructions": "",
+            "required": 1,
+            "default_value": "Kontakt",
+            "placeholder": "",
+            "maxlength": "",
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_ct_hero_description",
+            "label": "Description",
+            "name": "description",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "default_value": "Wir würden uns freuen, mit Ihnen zu sprechen. Für mehr Informationen oder ein kostenfreies Beratungsgespräch in dem wir mit Ihnen gemeinsam die Möglichkeiten einer Partnerschaft evaluieren, kontaktieren Sie uns gerne über das Kontaktformular, schreiben Sie uns eine E-Mail oder rufen direkt an.",
+            "placeholder": "",
+            "rows": 3,
+            "new_lines": "",
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          }
+        ],
+        "wrapper": {
+          "width": "",
+          "class": "",
+          "id": ""
+        }
+      },
+      {
+        "key": "group_ct_contact_info",
+        "label": "Contact Info (\"Kontakt aufnehmen\")",
+        "name": "contact_info",
+        "type": "group",
+        "instructions": "",
+        "required": 0,
+        "layout": "block",
+        "sub_fields": [
+          {
+            "key": "field_ct_ci_heading",
+            "label": "Heading",
+            "name": "heading",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "default_value": "Kontakt aufnehmen",
+            "placeholder": "",
+            "maxlength": "",
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_ct_ci_email_label",
+            "label": "Email CTA Label",
+            "name": "email_cta_label",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "default_value": "E-Mail senden",
+            "placeholder": "",
+            "maxlength": "",
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_ct_ci_email",
+            "label": "Email Address",
+            "name": "email",
+            "type": "email",
+            "instructions": "Empty — no literal email address string is visible on the live page (only a \"E-Mail senden\" link/button, likely a mailto: href not resolvable via automated extraction). [CONTENT NEEDS MANUAL REVIEW]",
+            "required": 0,
+            "default_value": "",
+            "placeholder": "",
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_ct_ci_phone",
+            "label": "Phone",
+            "name": "phone",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "default_value": "+49 761 87003544",
+            "placeholder": "",
+            "maxlength": "",
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          }
+        ],
+        "wrapper": {
+          "width": "",
+          "class": "",
+          "id": ""
+        }
+      },
+      {
+        "key": "group_ct_location",
+        "label": "Location (\"Sie finden uns im Herzen von Freiburg\")",
+        "name": "location",
+        "type": "group",
+        "instructions": "",
+        "required": 0,
+        "layout": "block",
+        "sub_fields": [
+          {
+            "key": "field_ct_loc_heading",
+            "label": "Heading",
+            "name": "heading",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "default_value": "Sie finden uns im Herzen von Freiburg",
+            "placeholder": "",
+            "maxlength": "",
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_ct_loc_address",
+            "label": "Address",
+            "name": "address",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "default_value": "Kaiser-Joseph-Str. 254, 79098 Freiburg",
+            "placeholder": "",
+            "maxlength": "",
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_ct_loc_map_link",
+            "label": "Map Link",
+            "name": "map_link",
+            "type": "url",
+            "instructions": "Confirmed as a clickable link to Google Maps; whether an embedded map iframe also exists on the live page is unconfirmed. [CONTENT NEEDS MANUAL REVIEW]",
+            "required": 0,
+            "default_value": "https://maps.app.goo.gl/kTY8zygBYMsCTTNW6",
+            "placeholder": "",
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_ct_loc_hours",
+            "label": "Business Hours",
+            "name": "hours",
+            "type": "text",
+            "instructions": "This page uses \"6:00 bis 22:00 Uhr\"; the Homepage uses \"9:00 bis 22:00 Uhr\" — a real inconsistency on the live site (see docs/existing-site-navigation.md), not reconciled here. Confirm the correct hours with the client before publishing.",
+            "required": 0,
+            "default_value": "Montag bis Sonntag, 6:00 Uhr bis 22:00 Uhr (MEZ)",
+            "placeholder": "",
+            "maxlength": "",
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          }
+        ],
+        "wrapper": {
+          "width": "",
+          "class": "",
+          "id": ""
+        }
+      },
+      {
+        "key": "group_ct_form_intro",
+        "label": "Contact Form Intro Text",
+        "name": "form_intro",
+        "type": "group",
+        "instructions": "Only the editable intro copy is modeled here, not the form fields themselves (Name/E-Mail/Anliegen-Typ/Nachricht) — those belong to whatever form plugin/mechanism is chosen, per the brief's instruction not to model form-plugin functionality as CMS content.",
+        "required": 0,
+        "layout": "block",
+        "sub_fields": [
+          {
+            "key": "field_ct_fi_title",
+            "label": "Form Title",
+            "name": "title",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "default_value": "Beschreiben Sie Ihr Anliegen",
+            "placeholder": "",
+            "maxlength": "",
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_ct_fi_subtitle",
+            "label": "Form Subtitle",
+            "name": "subtitle",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "default_value": "Sprechen wir über Ihren Personalbedarf",
+            "placeholder": "",
+            "maxlength": "",
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          }
+        ],
+        "wrapper": {
+          "width": "",
+          "class": "",
+          "id": ""
+        }
+      }
+    ],
+    "location": [
+      [
+        {
+          "param": "post_type",
+          "operator": "==",
+          "value": "page"
+        }
+      ]
+    ],
+    "menu_order": 160,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 1
+  }
+]

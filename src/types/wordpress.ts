@@ -193,3 +193,125 @@ export interface WPTag {
   slug: string;
   count: number;
 }
+
+/**
+ * The Homepage ACF field group (`acf-json/group_homepage_fields.json`), as returned on
+ * the WordPress Page set as the site's front page (`WORDPRESS_HOME_ID`). Confirmed
+ * against the live response — two empty-state quirks to handle defensively everywhere:
+ * - ACF's Link field returns `''` (empty string) when unset, not `null` or an object
+ *   with empty properties.
+ * - ACF's Image field returns `''` or `null` when unset (both observed live), not `false`.
+ *
+ * Built with ACF Free-compatible fields only — every repeatable list is a fixed set of
+ * numbered `item_N` slots (Group fields), not a true Repeater. See
+ * docs/homepage-wordpress-integration.md and docs/homepage-acf-fields.md.
+ *
+ * Only sections with an existing Astro component are typed here (hero, trust_bar,
+ * services, audience, process, featured_content, final_cta). The remaining ACF
+ * sections (certification_strip, stats, partner_spotlight, why_us, testimonial,
+ * press_mentions) have real content in WordPress but no matching Astro component yet —
+ * intentionally out of scope for this integration, see docs/phase-4-content-mapping.md.
+ */
+export interface WPLinkValue {
+  title: string;
+  url: string;
+  target: string;
+}
+/** Empty Link fields come back as `''`, not an object. */
+export type WPLink = WPLinkValue | '';
+
+export interface WPACFImage {
+  url: string;
+  alt?: string;
+  width?: number;
+  height?: number;
+}
+/** Empty Image fields come back as `''` or `null` (both observed live). */
+export type WPImageValue = WPACFImage | '' | null | false;
+
+export interface WPCtaGroup {
+  link: WPLink;
+  style: string;
+}
+
+export interface WPHomepageTrustItem {
+  label: string;
+  icon: string;
+}
+
+export interface WPHomepageServiceItem {
+  icon: string;
+  title: string;
+  description: string;
+  cta: WPCtaGroup;
+}
+
+export interface WPHomepageAudienceItem {
+  title: string;
+  description: string;
+  cta: WPCtaGroup;
+}
+
+export interface WPHomepageProcessItem {
+  title: string;
+  description: string;
+}
+
+export interface WPHomepageACF {
+  hero: {
+    eyebrow: string;
+    heading: string;
+    description: string;
+    primary_cta: WPCtaGroup;
+    secondary_cta: WPCtaGroup;
+    image: WPImageValue;
+  };
+  trust_bar: {
+    item_1: WPHomepageTrustItem;
+    item_2: WPHomepageTrustItem;
+    item_3: WPHomepageTrustItem;
+    item_4: WPHomepageTrustItem;
+  };
+  services: {
+    heading: string;
+    description: string;
+    item_1: WPHomepageServiceItem;
+    item_2: WPHomepageServiceItem;
+    item_3: WPHomepageServiceItem;
+    item_4: WPHomepageServiceItem;
+    item_5: WPHomepageServiceItem;
+    item_6: WPHomepageServiceItem;
+    view_all_link: WPLink;
+  };
+  audience: {
+    heading: string;
+    item_1: WPHomepageAudienceItem;
+    item_2: WPHomepageAudienceItem;
+  };
+  process: {
+    heading: string;
+    item_1: WPHomepageProcessItem;
+    item_2: WPHomepageProcessItem;
+    item_3: WPHomepageProcessItem;
+    item_4: WPHomepageProcessItem;
+    item_5: WPHomepageProcessItem;
+    item_6: WPHomepageProcessItem;
+  };
+  featured_content: {
+    heading: string;
+  };
+  final_cta: {
+    heading: string;
+    description: string;
+    cta: WPCtaGroup;
+  };
+}
+
+/** The WordPress Page used as the homepage (`WORDPRESS_HOME_ID`). */
+export interface WPHomepage {
+  id: number;
+  slug: string;
+  status: string;
+  title: WPRendered;
+  acf?: WPHomepageACF | [];
+}

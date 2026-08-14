@@ -1,0 +1,622 @@
+[
+  {
+    "key": "group_jobs",
+    "title": "Jobs (/uber-uns/jobs/)",
+    "fields": [
+      {
+        "key": "group_jobs_hero",
+        "label": "Hero",
+        "name": "hero",
+        "type": "group",
+        "instructions": "",
+        "required": 0,
+        "layout": "block",
+        "sub_fields": [
+          {
+            "key": "field_jobs_hero_heading",
+            "label": "Heading",
+            "name": "heading",
+            "type": "text",
+            "instructions": "",
+            "required": 1,
+            "default_value": "Karriere machen bei IndiaWorks",
+            "placeholder": "",
+            "maxlength": "",
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_jobs_hero_subheading",
+            "label": "Subheading",
+            "name": "subheading",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "default_value": "Entfalte dein Potenzial und entdecke die Karrieremöglichkeiten in einem der spannendsten Wirtschaftszweige der nächsten Jahrzehnte.",
+            "placeholder": "",
+            "rows": 2,
+            "new_lines": "",
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          }
+        ],
+        "wrapper": {
+          "width": "",
+          "class": "",
+          "id": ""
+        }
+      },
+      {
+        "key": "group_jobs_company_description",
+        "label": "Company Description",
+        "name": "company_description",
+        "type": "group",
+        "instructions": "",
+        "required": 0,
+        "layout": "block",
+        "sub_fields": [
+          {
+            "key": "field_jobs_cd_p1",
+            "label": "Paragraph 1",
+            "name": "paragraph_1",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "default_value": "IndiaWorks mit Sitz in Freiburg ist ein junges Unternehmen das die erfolgreiche Arbeit des indischen Marktführers Magic Billion in Deutschland und Europa fortsetzt. Wir bringen indische Fachkräfte nahtlos mit deutschen Arbeitgebern zusammen und unterstützen Unternehmen in Branchen wie Pflege, Industrie, Gastronomie und Handwerk bei der Besetzung offener Stellen.",
+            "placeholder": "",
+            "rows": 3,
+            "new_lines": "",
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_jobs_cd_p2",
+            "label": "Paragraph 2",
+            "name": "paragraph_2",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "default_value": "Wir schaffen Brücken zwischen deutschen Unternehmen und hochqualifizierten Talenten aus Indien, um den Fachkräftemangel gezielt zu bekämpfen. Mit uns erleben Sie ein positives, internationales und dynamisches Arbeitsumfeld, in dem Ihre Ideen und Ihr Engagement geschätzt werden.",
+            "placeholder": "",
+            "rows": 3,
+            "new_lines": "",
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_jobs_cd_office",
+            "label": "Office Location",
+            "name": "office_location",
+            "type": "text",
+            "instructions": "Distinct from the Kaiser-Joseph-Str. Freiburg city-center address used sitewide for general contact/legal purposes — this is the actual internal office location per the live Jobs page. [CONTENT NEEDS MANUAL REVIEW] confirm with client which address is authoritative for which purpose.",
+            "required": 0,
+            "default_value": "Kirchzarten bei Freiburg",
+            "placeholder": "",
+            "maxlength": "",
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          }
+        ],
+        "wrapper": {
+          "width": "",
+          "class": "",
+          "id": ""
+        }
+      },
+      {
+        "key": "group_jobs_benefits",
+        "label": "Benefits (\"Was wir bieten\")",
+        "name": "benefits",
+        "type": "group",
+        "instructions": "",
+        "required": 0,
+        "layout": "block",
+        "sub_fields": [
+          {
+            "key": "field_jobs_ben_heading",
+            "label": "Heading",
+            "name": "heading",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "default_value": "Was wir bieten",
+            "placeholder": "",
+            "maxlength": "",
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_jobs_ben_item_1",
+            "label": "Benefit 1",
+            "name": "item_1",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_jobs_ben_item_1_title",
+                "label": "Title",
+                "name": "title",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Weiterbildungsmöglichkeiten",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_jobs_ben_item_1_description",
+                "label": "Description",
+                "name": "description",
+                "type": "textarea",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Wir fördern Ihre berufliche und persönliche Entwicklung durch regelmäßige Schulungen und Trainings.",
+                "placeholder": "",
+                "rows": 2,
+                "new_lines": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              }
+            ],
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_jobs_ben_item_2",
+            "label": "Benefit 2",
+            "name": "item_2",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_jobs_ben_item_2_title",
+                "label": "Title",
+                "name": "title",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Internationales Arbeitsumfeld",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_jobs_ben_item_2_description",
+                "label": "Description",
+                "name": "description",
+                "type": "textarea",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Arbeiten Sie in einem multikulturellen Team und profitieren Sie von der Zusammenarbeit mit Kolleg/innen aus verschiedenen Ländern.",
+                "placeholder": "",
+                "rows": 2,
+                "new_lines": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              }
+            ],
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_jobs_ben_item_3",
+            "label": "Benefit 3",
+            "name": "item_3",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_jobs_ben_item_3_title",
+                "label": "Title",
+                "name": "title",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Hoher Impact, hohe Belohnung",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_jobs_ben_item_3_description",
+                "label": "Description",
+                "name": "description",
+                "type": "textarea",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Ihre Arbeit bei uns hat direkten Einfluss auf den Erfolg internationaler Unternehmen und qualifizierter Fachkräfte.",
+                "placeholder": "",
+                "rows": 2,
+                "new_lines": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              }
+            ],
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_jobs_ben_item_4",
+            "label": "Benefit 4",
+            "name": "item_4",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_jobs_ben_item_4_title",
+                "label": "Title",
+                "name": "title",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Attraktiver Standort",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_jobs_ben_item_4_description",
+                "label": "Description",
+                "name": "description",
+                "type": "textarea",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Unser Büro in Kirchzarten bei Freiburg bietet eine hohe Lebensqualität inmitten einer malerischen Umgebung.",
+                "placeholder": "",
+                "rows": 2,
+                "new_lines": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              }
+            ],
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          }
+        ],
+        "wrapper": {
+          "width": "",
+          "class": "",
+          "id": ""
+        }
+      },
+      {
+        "key": "group_jobs_open_positions",
+        "label": "Open Positions (\"Offene Stellen\")",
+        "name": "open_positions",
+        "type": "group",
+        "instructions": "",
+        "required": 0,
+        "layout": "block",
+        "sub_fields": [
+          {
+            "key": "field_jobs_op_heading",
+            "label": "Heading",
+            "name": "heading",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "default_value": "Offene Stellen",
+            "placeholder": "",
+            "maxlength": "",
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_jobs_pos_item_1",
+            "label": "Position 1",
+            "name": "item_1",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_jobs_pos_item_1_title",
+                "label": "Title",
+                "name": "title",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Head of Sales (m/w/d)",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_jobs_pos_item_1_link",
+                "label": "Link",
+                "name": "link",
+                "type": "url",
+                "instructions": "",
+                "required": 0,
+                "default_value": "/uber-uns/jobs/head-of-sales/",
+                "placeholder": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              }
+            ],
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_jobs_pos_item_2",
+            "label": "Position 2",
+            "name": "item_2",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_jobs_pos_item_2_title",
+                "label": "Title",
+                "name": "title",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Program-Manager (m/w/d)",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_jobs_pos_item_2_link",
+                "label": "Link",
+                "name": "link",
+                "type": "url",
+                "instructions": "",
+                "required": 0,
+                "default_value": "/uber-uns/jobs/program-manager/",
+                "placeholder": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              }
+            ],
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_jobs_pos_item_3",
+            "label": "Position 3",
+            "name": "item_3",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_jobs_pos_item_3_title",
+                "label": "Title",
+                "name": "title",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Praktikum Internationale Fachkräfte (m/w/d)",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_jobs_pos_item_3_link",
+                "label": "Link",
+                "name": "link",
+                "type": "url",
+                "instructions": "",
+                "required": 0,
+                "default_value": "/uber-uns/jobs/praktikum-internationale-fachkraefte/",
+                "placeholder": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              }
+            ],
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_jobs_pos_item_4",
+            "label": "Position 4",
+            "name": "item_4",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+              {
+                "key": "field_jobs_pos_item_4_title",
+                "label": "Title",
+                "name": "title",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "default_value": "Praktikum Deutsch als Fremdsprache (m/w/d)",
+                "placeholder": "",
+                "maxlength": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              },
+              {
+                "key": "field_jobs_pos_item_4_link",
+                "label": "Link",
+                "name": "link",
+                "type": "url",
+                "instructions": "",
+                "required": 0,
+                "default_value": "/uber-uns/jobs/praktikum-deutsch-als-fremdsprache/",
+                "placeholder": "",
+                "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+                }
+              }
+            ],
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_jobs_op_none_open",
+            "label": "No openings currently (show fallback message)",
+            "name": "no_openings",
+            "type": "true_false",
+            "instructions": "DIRECT CONTRADICTION found live: the 4 positions above render immediately above the sentence \"Aktuell haben wir keine offenen Stellen zu besetzen.\" on the current site. Both are captured here so nothing is silently dropped — [CONTENT NEEDS MANUAL REVIEW]: the client must confirm the current true hiring state before this field group goes live, and toggle this field accordingly.",
+            "required": 0,
+            "default_value": 0,
+            "ui": 1,
+            "ui_on_text": "",
+            "ui_off_text": "",
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          },
+          {
+            "key": "field_jobs_op_none_text",
+            "label": "No-openings fallback text",
+            "name": "no_openings_text",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "default_value": "Aktuell haben wir keine offenen Stellen zu besetzen.",
+            "placeholder": "",
+            "maxlength": "",
+            "wrapper": {
+              "width": "",
+              "class": "",
+              "id": ""
+            }
+          }
+        ],
+        "wrapper": {
+          "width": "",
+          "class": "",
+          "id": ""
+        }
+      }
+    ],
+    "location": [
+      [
+        {
+          "param": "post_type",
+          "operator": "==",
+          "value": "page"
+        }
+      ]
+    ],
+    "menu_order": 150,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 1
+  }
+]

@@ -1,0 +1,28 @@
+---
+import Section from '../ui/Section.astro';
+import Heading from '../typography/Heading.astro';
+import Button from '../ui/Button.astro';
+import type { CTA } from '../../types/marketing';
+
+interface Props {
+  heading: string;
+  description?: string;
+  cta: CTA;
+}
+
+const { heading, description, cta } = Astro.props as Props;
+---
+
+<Section background="brand">
+  <div class="mx-auto max-w-2xl text-center">
+    <Heading as="h2" class="text-white">
+      {heading}
+    </Heading>
+    {description && <p class="mt-4 text-lg leading-relaxed text-brand-100">{description}</p>}
+    <div class="mt-8 flex justify-center">
+      <Button href={cta.url} variant="inverted" size="lg">
+        {cta.label}
+      </Button>
+    </div>
+  </div>
+</Section>
