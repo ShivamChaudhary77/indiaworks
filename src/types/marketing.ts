@@ -14,16 +14,6 @@ export interface CTA {
   style: 'primary' | 'secondary' | 'ghost';
 }
 
-export interface NavLink {
-  label: string;
-  url: string;
-}
-
-export interface FooterColumn {
-  heading: string;
-  links: NavLink[];
-}
-
 export interface HeroContent {
   eyebrow?: string;
   heading: string;

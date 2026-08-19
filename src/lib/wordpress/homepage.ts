@@ -1,6 +1,7 @@
 import { WORDPRESS_HOME_ID } from 'astro:env/server';
 import { wpGet } from './client';
 import { getAcf, nonEmpty } from './acf';
+import { resolveWPImage } from './media';
 import type {
   WPHomepage,
   WPHomepageACF,
@@ -17,6 +18,9 @@ import type {
   HomepageAudience,
   HomepageProcess,
   HomepageFinalCta,
+  HomepageCertificationStrip,
+  HomepagePartnerSpotlight,
+  HomepagePressMentions,
 } from '../../types/homepage';
 import type {
   CTA,
@@ -25,7 +29,9 @@ import type {
   ServiceItem,
   AudienceItem,
   ProcessStep,
+  StatItem,
 } from '../../types/marketing';
+import type { TitledCardListContent, TestimonialContent } from '../../types/pages';
 
 /**
  * WordPress adapter for the homepage — fetches the WordPress Page set as the
@@ -82,24 +88,27 @@ const FALLBACK_HERO_IMAGE: HeroContent['image'] = {
 };
 
 /**
- * ACF's Image field returns `''` or `null` when empty (both observed live).
- * `HeroContent.image` is required by the component, so an unset WordPress
- * image falls back to the existing local placeholder graphic rather than
+ * ACF's Image field returns `''`/`null`/`false` when empty (all observed
+ * live), a full `{url,alt,width,height}` object when its Return Format is
+ * "Image Array", or a bare attachment ID when its Return Format is "Image
+ * ID" (confirmed live on the Homepage Hero image, Phase 6A.1 — see
+ * `resolveWPImage` in `src/lib/wordpress/media.ts`, which fetches
+ * `/media/{id}` for that last case). An unset image, or a resolution
+ * failure, falls back to the existing local placeholder graphic rather than
  * inventing a URL or leaving the hero without an image entirely.
  */
-function normalizeHeroImage(image: WPImageValue | undefined): HeroContent['image'] {
-  if (image && typeof image === 'object' && nonEmpty(image.url)) {
-    return {
-      url: image.url,
-      alt: nonEmpty(image.alt) ?? 'IndiaWorks',
-      width: image.width ?? FALLBACK_HERO_IMAGE.width,
-      height: image.height ?? FALLBACK_HERO_IMAGE.height,
-    };
-  }
-  return FALLBACK_HERO_IMAGE;
+async function normalizeHeroImage(image: WPImageValue | undefined): Promise<HeroContent['image']> {
+  const resolved = await resolveWPImage(image, 'IndiaWorks');
+  if (!resolved) return FALLBACK_HERO_IMAGE;
+  return {
+    url: resolved.url,
+    alt: resolved.alt,
+    width: resolved.width || FALLBACK_HERO_IMAGE.width,
+    height: resolved.height || FALLBACK_HERO_IMAGE.height,
+  };
 }
 
-function normalizeHero(acf: WPHomepageACF): HeroContent {
+async function normalizeHero(acf: WPHomepageACF): Promise<HeroContent> {
   const h = acf.hero;
   const primaryCta = normalizeCta(h.primary_cta) ?? {
     label: 'Get in touch',
@@ -112,7 +121,7 @@ function normalizeHero(acf: WPHomepageACF): HeroContent {
     description: nonEmpty(h.description) ?? '',
     primaryCta,
     secondaryCta: normalizeCta(h.secondary_cta) ?? undefined,
-    image: normalizeHeroImage(h.image),
+    image: await normalizeHeroImage(h.image),
   };
 }
 
@@ -187,6 +196,85 @@ function normalizeProcess(acf: WPHomepageACF): HomepageProcess {
   return { heading: nonEmpty(p.heading) ?? 'How it works', steps };
 }
 
+/** Phase 6A.1 — sections with real ACF data that had no Astro component until now (docs/homepage-structure-audit.md). */
+async function normalizeCertificationStrip(
+  acf: WPHomepageACF,
+): Promise<HomepageCertificationStrip | null> {
+  const c = acf.certification_strip;
+  const text = nonEmpty(c?.text);
+  if (!text) return null;
+  const logo = await resolveWPImage(c.logo, text);
+  return { text, logoUrl: logo?.url ?? null };
+}
+
+function normalizeStats(acf: WPHomepageACF): StatItem[] {
+  const s = acf.stats;
+  const items: StatItem[] = [];
+  for (const item of [s?.item_1, s?.item_2]) {
+    const value = nonEmpty(item?.value);
+    const label = nonEmpty(item?.label);
+    if (value && label) items.push({ value, label });
+  }
+  return items;
+}
+
+async function normalizePartnerSpotlight(
+  acf: WPHomepageACF,
+): Promise<HomepagePartnerSpotlight | null> {
+  const p = acf.partner_spotlight;
+  const heading = nonEmpty(p?.heading);
+  if (!heading) return null;
+  const items = [p.item_1, p.item_2, p.item_3]
+    .map((item) => nonEmpty(item?.text))
+    .filter((text): text is string => !!text);
+  const image = await resolveWPImage(p.image, heading);
+  return {
+    eyebrow: nonEmpty(p.eyebrow),
+    heading,
+    description: nonEmpty(p.description),
+    items,
+    cta: normalizeCta(p.cta),
+    imageUrl: image?.url ?? null,
+  };
+}
+
+function normalizeWhyUs(acf: WPHomepageACF): TitledCardListContent | null {
+  const w = acf.why_us;
+  const heading = nonEmpty(w?.heading);
+  if (!heading) return null;
+  const items = [w.item_1, w.item_2, w.item_3]
+    .map(normalizeProcessStep) // same {title, description} shape
+    .filter((item): item is ProcessStep => item !== null);
+  return {
+    eyebrow: nonEmpty(w.eyebrow),
+    heading,
+    items,
+    cta: normalizeCta(w.cta),
+  };
+}
+
+function normalizeTestimonial(acf: WPHomepageACF): TestimonialContent | null {
+  const t = acf.testimonial;
+  const quote = nonEmpty(t?.quote);
+  const name = nonEmpty(t?.author_name);
+  if (!quote || !name) return null;
+  return { quote, name, role: nonEmpty(t.author_role) ?? '', company: '' };
+}
+
+async function normalizePressMentions(acf: WPHomepageACF): Promise<HomepagePressMentions | null> {
+  const p = acf.press_mentions;
+  const heading = nonEmpty(p?.heading);
+  if (!heading) return null;
+  const items = [];
+  for (const item of [p.item_1, p.item_2, p.item_3, p.item_4, p.item_5]) {
+    const name = nonEmpty(item?.name);
+    if (!name) continue;
+    const logo = await resolveWPImage(item.logo, name);
+    items.push({ name, logoUrl: logo?.url ?? null });
+  }
+  return { heading, items };
+}
+
 function normalizeFinalCta(acf: WPHomepageACF): HomepageFinalCta {
   const f = acf.final_cta;
   const cta = normalizeCta(f.cta) ?? {
@@ -224,12 +312,24 @@ export async function getHomepage(): Promise<Homepage | null> {
   }
 
   try {
+    const [hero, certificationStrip, partnerSpotlight, pressMentions] = await Promise.all([
+      normalizeHero(acf),
+      normalizeCertificationStrip(acf),
+      normalizePartnerSpotlight(acf),
+      normalizePressMentions(acf),
+    ]);
     return {
-      hero: normalizeHero(acf),
+      hero,
+      certificationStrip,
+      stats: normalizeStats(acf),
       trustBar: normalizeTrustBar(acf),
       services: normalizeServices(acf),
+      partnerSpotlight,
+      whyUs: normalizeWhyUs(acf),
       audience: normalizeAudience(acf),
       process: normalizeProcess(acf),
+      testimonial: normalizeTestimonial(acf),
+      pressMentions,
       featuredContentHeading: nonEmpty(acf.featured_content?.heading) ?? 'Latest insights',
       finalCta: normalizeFinalCta(acf),
     };

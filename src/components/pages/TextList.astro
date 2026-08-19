@@ -1,0 +1,38 @@
+---
+import Section from '../ui/Section.astro';
+import Heading from '../typography/Heading.astro';
+import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
+import type { TextListContent } from '../../types/pages';
+
+interface Props {
+  content: TextListContent;
+}
+
+const { content } = Astro.props as Props;
+---
+
+<Section background="surface">
+  <Heading as="h2">{content.heading}</Heading>
+  <ul class="mt-8 space-y-4">
+    {
+      content.items.map((item) => (
+        <li class="flex items-start gap-3">
+          <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-700">
+            <Icon name="check" class="h-3.5 w-3.5" />
+          </span>
+          <span class="text-base leading-relaxed text-slate-700">{item}</span>
+        </li>
+      ))
+    }
+  </ul>
+  {
+    content.cta && (
+      <div class="mt-8">
+        <Button href={content.cta.url} variant={content.cta.style}>
+          {content.cta.label}
+        </Button>
+      </div>
+    )
+  }
+</Section>

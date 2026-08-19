@@ -17,11 +17,14 @@ const { heading, posts } = Astro.props as Props;
     <Section background="surface">
       <div class="flex flex-wrap items-end justify-between gap-4">
         <Heading as="h2">{heading}</Heading>
-        <a href="/blog/" class="text-sm font-medium text-brand-700 hover:text-brand-900">
+        <a
+          href="/blog/"
+          class="text-sm font-semibold text-brand-700 transition-colors hover:text-accent-600"
+        >
           View all articles →
         </a>
       </div>
-      <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">
         {posts.map((post) => (
           <BlogCard post={post} />
         ))}

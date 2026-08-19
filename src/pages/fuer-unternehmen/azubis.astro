@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/pages/PageHero.astro';
+import TextList from '../../components/pages/TextList.astro';
+import IntroSection from '../../components/pages/IntroSection.astro';
+import TitledCardGrid from '../../components/pages/TitledCardGrid.astro';
+import CTASection from '../../components/sections/CTASection.astro';
+import { getApprenticesPage } from '../../lib/wordpress/pages';
+import { batch1Pages } from '../../config/pages';
+import { defaultSEO } from '../../lib/seo/normalize';
+import { graph, breadcrumbSchema } from '../../lib/seo/schema';
+import { siteConfig } from '../../config/site';
+
+const page = await getApprenticesPage();
+
+if (!page) {
+  return Astro.rewrite('/404');
+}
+
+const path = batch1Pages.azubis.path;
+const breadcrumbs = [
+  { name: 'Home', url: siteConfig.url },
+  { name: 'Für Unternehmen', url: `${siteConfig.url}${batch1Pages.fuerUnternehmen.path}` },
+  { name: page.hero.heading, url: `${siteConfig.url}${path}` },
+];
+
+const seo = defaultSEO(path, {
+  title: page.hero.heading,
+  description: page.hero.description || undefined,
+});
+const structuredData = graph(breadcrumbSchema(breadcrumbs));
+---
+
+<BaseLayout seo={seo} structuredData={structuredData}>
+  <PageHero content={page.hero} breadcrumbs={breadcrumbs} />
+  {page.whyIndia && <TextList content={page.whyIndia} />}
+  {page.videoFeature && <IntroSection content={page.videoFeature} />}
+  {page.sectors && <IntroSection content={page.sectors} background="default" />}
+  {page.caseStudy && <IntroSection content={page.caseStudy} />}
+  <TitledCardGrid content={page.miniProcess} />
+  {page.finalCta && <CTASection {...page.finalCta} />}
+</BaseLayout>

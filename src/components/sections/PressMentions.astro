@@ -1,0 +1,37 @@
+---
+import Section from '../ui/Section.astro';
+import Text from '../typography/Text.astro';
+import type { HomepagePressMentions } from '../../types/homepage';
+
+interface Props {
+  content: HomepagePressMentions;
+}
+
+const { content } = Astro.props as Props;
+---
+
+{
+  content.items.length > 0 && (
+    <Section spacing="compact">
+      <Text variant="caption" class="text-center">
+        {content.heading}
+      </Text>
+      <ul class="mt-6 flex flex-wrap items-center justify-center gap-x-10 gap-y-4">
+        {content.items.map((item) =>
+          item.logoUrl ? (
+            <li>
+              <img
+                src={item.logoUrl}
+                alt={item.name}
+                loading="lazy"
+                class="h-6 w-auto grayscale opacity-70"
+              />
+            </li>
+          ) : (
+            <li class="text-sm font-semibold text-slate-500">{item.name}</li>
+          ),
+        )}
+      </ul>
+    </Section>
+  )
+}

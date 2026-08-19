@@ -1,0 +1,31 @@
+---
+import Section from '../ui/Section.astro';
+import Heading from '../typography/Heading.astro';
+import Icon from '../ui/Icon.astro';
+import type { LocationListContent } from '../../types/pages';
+
+interface Props {
+  content: LocationListContent;
+}
+
+const { content } = Astro.props as Props;
+---
+
+{
+  content.items.length > 0 && (
+    <Section background="surface">
+      <Heading as="h2">{content.heading}</Heading>
+      <ul class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+        {content.items.map((item) => (
+          <li class="flex items-center gap-2.5 rounded-lg border border-slate-200 bg-white px-4 py-3">
+            <Icon name="compass" class="h-4 w-4 shrink-0 text-brand-700" />
+            <div>
+              <p class="text-sm font-semibold text-slate-900">{item.city}</p>
+              {item.address && <p class="text-xs text-slate-500">{item.address}</p>}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </Section>
+  )
+}

@@ -1,0 +1,35 @@
+---
+import Section from '../ui/Section.astro';
+
+/**
+ * Shape-compatible with (but not imported from) HomepageCertificationStrip
+ * — reused as-is on Über uns for the same real "official partner" fact
+ * (src/lib/wordpress/pages.ts getAboutUsPage(), acf.partnership.text), which
+ * has no logo field, unlike the homepage's certification_strip.
+ */
+interface Props {
+  content: { text: string; logoUrl: string | null };
+}
+
+const { content } = Astro.props as Props;
+---
+
+<Section spacing="compact" class="border-y border-slate-100">
+  <div
+    class="flex flex-col items-center gap-4 text-center sm:flex-row sm:justify-center sm:text-left"
+  >
+    {
+      content.logoUrl && (
+        <img
+          src={content.logoUrl}
+          alt=""
+          width="40"
+          height="40"
+          loading="lazy"
+          class="h-10 w-10 shrink-0 object-contain"
+        />
+      )
+    }
+    <p class="text-sm font-semibold text-slate-700">{content.text}</p>
+  </div>
+</Section>

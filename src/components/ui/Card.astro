@@ -3,14 +3,28 @@ interface Props {
   href?: string;
   /** @default false */
   hoverable?: boolean;
+  /**
+   * Renders a subtle brand-tinted surface instead of white. A dedicated
+   * variant rather than a composed override class — a `bg-*` utility passed
+   * via `class` would fight this component's own hardcoded `bg-white` in
+   * Tailwind's generated stylesheet order (the same cascade ambiguity
+   * documented for `hoverable`'s border-color hover in
+   * docs/phase-6a-homepage-visual-design.md and
+   * docs/phase-6b-batch-1-visual-design.md).
+   * @default false
+   */
+  tint?: boolean;
   class?: string;
 }
 
-const { href, hoverable = false, class: className } = Astro.props;
+const { href, hoverable = false, tint = false, class: className } = Astro.props;
 
 const classes = [
-  'block rounded-lg border border-slate-200 bg-white overflow-hidden',
-  hoverable ? 'transition-colors hover:border-brand-300' : '',
+  'block rounded-xl border overflow-hidden shadow-card',
+  tint ? 'bg-brand-50 border-brand-100' : 'bg-white border-slate-200',
+  hoverable
+    ? 'transition-all duration-200 hover:border-brand-300 hover:shadow-card-hover hover:-translate-y-0.5'
+    : '',
   className,
 ];
 ---

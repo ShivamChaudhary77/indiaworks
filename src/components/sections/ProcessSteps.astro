@@ -13,14 +13,19 @@ const { heading, steps } = Astro.props as Props;
 
 <Section>
   <Heading as="h2">{heading}</Heading>
-  <ol class="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-5">
+  <ol class="relative mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-5 lg:gap-8">
+    <div
+      class="pointer-events-none absolute top-[18px] right-0 left-0 hidden border-t-2 border-dashed border-brand-200 lg:block"
+      aria-hidden="true"
+    >
+    </div>
     {
       steps.map((step, index) => (
         <li class="relative">
-          <span class="flex h-9 w-9 items-center justify-center rounded-full bg-brand-900 text-sm font-semibold text-white">
+          <span class="relative z-10 flex h-9 w-9 items-center justify-center rounded-full bg-brand-900 text-sm font-bold text-white ring-4 ring-white">
             {index + 1}
           </span>
-          <h3 class="mt-4 text-base font-semibold text-slate-900">{step.title}</h3>
+          <h3 class="mt-4 text-base font-bold text-slate-900">{step.title}</h3>
           <p class="mt-2 text-sm leading-relaxed text-slate-600">{step.description}</p>
         </li>
       ))

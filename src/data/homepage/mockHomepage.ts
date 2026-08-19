@@ -14,6 +14,12 @@ import { processSteps } from './process';
  */
 export const mockHomepage: Homepage = {
   hero: heroContent,
+  // Phase 6A.1 sections — no mock content authored for these; the mock is a
+  // resilience fallback for when WordPress is unreachable, not a full-fidelity
+  // content source, so these render as absent (each is optional/nullable on
+  // the `Homepage` type) rather than inventing placeholder content here.
+  certificationStrip: null,
+  stats: [],
   trustBar: trustBarItems,
   services: {
     heading: 'How we help',
@@ -22,6 +28,8 @@ export const mockHomepage: Homepage = {
     items: serviceItems,
     viewAllCta: null,
   },
+  partnerSpotlight: null,
+  whyUs: null,
   audience: {
     heading: 'Built for both sides of the hire',
     items: audienceItems,
@@ -30,6 +38,8 @@ export const mockHomepage: Homepage = {
     heading: 'How it works',
     steps: processSteps,
   },
+  testimonial: null,
+  pressMentions: null,
   featuredContentHeading: 'Latest insights',
   finalCta: {
     heading: 'Ready to build your international hiring pipeline?',

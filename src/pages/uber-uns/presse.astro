@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/pages/PageHero.astro';
+import IntroSection from '../../components/pages/IntroSection.astro';
+import PressList from '../../components/pages/PressList.astro';
+import ContactDetails from '../../components/pages/ContactDetails.astro';
+import { getPressPage } from '../../lib/wordpress/pages';
+import { batch3Pages, batch4Pages } from '../../config/pages';
+import { defaultSEO } from '../../lib/seo/normalize';
+import { graph, breadcrumbSchema } from '../../lib/seo/schema';
+import { siteConfig } from '../../config/site';
+
+const page = await getPressPage();
+
+if (!page) {
+  return Astro.rewrite('/404');
+}
+
+const path = batch3Pages.presse.path;
+const breadcrumbs = [
+  { name: 'Home', url: siteConfig.url },
+  { name: 'Über uns', url: `${siteConfig.url}${batch4Pages.uberUns.path}` },
+  { name: page.hero.heading, url: `${siteConfig.url}${path}` },
+];
+
+const seo = defaultSEO(path, {
+  title: page.hero.heading,
+  description: page.hero.description || undefined,
+});
+const structuredData = graph(breadcrumbSchema(breadcrumbs));
+---
+
+<BaseLayout seo={seo} structuredData={structuredData}>
+  <PageHero content={page.hero} breadcrumbs={breadcrumbs} />
+  {page.featuredItem && <IntroSection content={page.featuredItem} background="default" />}
+  <PressList content={page.pressList} />
+  {page.pressContact && <ContactDetails content={page.pressContact} background="surface" />}
+</BaseLayout>

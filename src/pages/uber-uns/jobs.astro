@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Section from '../../components/ui/Section.astro';
+import PageHero from '../../components/pages/PageHero.astro';
+import TitledCardGrid from '../../components/pages/TitledCardGrid.astro';
+import JobList from '../../components/pages/JobList.astro';
+import Text from '../../components/typography/Text.astro';
+import Icon from '../../components/ui/Icon.astro';
+import { getJobsPage } from '../../lib/wordpress/pages';
+import { batch3Pages, batch4Pages } from '../../config/pages';
+import { defaultSEO } from '../../lib/seo/normalize';
+import { graph, breadcrumbSchema } from '../../lib/seo/schema';
+import { siteConfig } from '../../config/site';
+
+const page = await getJobsPage();
+
+if (!page) {
+  return Astro.rewrite('/404');
+}
+
+const path = batch3Pages.jobs.path;
+const breadcrumbs = [
+  { name: 'Home', url: siteConfig.url },
+  { name: 'Über uns', url: `${siteConfig.url}${batch4Pages.uberUns.path}` },
+  { name: page.hero.heading, url: `${siteConfig.url}${path}` },
+];
+
+const seo = defaultSEO(path, {
+  title: page.hero.heading,
+  description: page.hero.description || undefined,
+});
+const structuredData = graph(breadcrumbSchema(breadcrumbs));
+---
+
+<BaseLayout seo={seo} structuredData={structuredData}>
+  <PageHero content={page.hero} breadcrumbs={breadcrumbs} />
+  {
+    page.companyDescription.length > 0 && (
+      <Section>
+        <div class="max-w-2xl space-y-4">
+          {page.companyDescription.map((paragraph) => (
+            <Text variant="body">{paragraph}</Text>
+          ))}
+          {page.officeLocation && (
+            <p class="flex items-center gap-2 text-sm font-medium text-slate-600">
+              <Icon name="pin" class="h-4 w-4 text-brand-700" />
+              {page.officeLocation}
+            </p>
+          )}
+        </div>
+      </Section>
+    )
+  }
+  <TitledCardGrid content={page.benefits} background="surface" />
+  <JobList content={page.openPositions} background="default" />
+</BaseLayout>

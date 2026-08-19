@@ -1,0 +1,28 @@
+---
+import Section from '../ui/Section.astro';
+import type { StatItem } from '../../types/marketing';
+
+interface Props {
+  items: StatItem[];
+}
+
+const { items } = Astro.props as Props;
+---
+
+{
+  items.length > 0 && (
+    <Section spacing="compact">
+      <dl class="grid gap-8 sm:grid-cols-2">
+        {items.map((item) => (
+          <div class="text-center">
+            <dt class="sr-only">{item.label}</dt>
+            <dd class="text-4xl font-extrabold tracking-tight text-brand-700 sm:text-5xl">
+              {item.value}
+            </dd>
+            <p class="mt-2 text-sm font-medium text-slate-600">{item.label}</p>
+          </div>
+        ))}
+      </dl>
+    </Section>
+  )
+}

@@ -5,10 +5,10 @@
  * (src/lib/wordpress/homepage.ts) to produce and src/pages/index.astro to
  * consume. Components never see WordPress-shaped data, only this.
  *
- * Scope note: only the 8 sections with an existing Astro component are
- * modeled here (matches the approved Phase 4A homepage structure). The
- * Homepage ACF group has additional sections with real content but no
- * matching component yet — see docs/phase-4-content-mapping.md.
+ * Phase 6A.1: the 6 sections that previously had real WordPress ACF data but
+ * no Astro component (documented as a deferred gap since Phase 4C — see
+ * docs/homepage-structure-audit.md) are now modeled here too. Every field
+ * below traces to a real ACF field, verified live — none invented.
  */
 import type {
   HeroContent,
@@ -16,8 +16,10 @@ import type {
   ServiceItem,
   AudienceItem,
   ProcessStep,
+  StatItem,
   CTA,
 } from './marketing';
+import type { TitledCardListContent, TestimonialContent } from './pages';
 
 export interface HomepageServices {
   heading: string;
@@ -42,12 +44,42 @@ export interface HomepageFinalCta {
   cta: CTA;
 }
 
+export interface HomepageCertificationStrip {
+  text: string;
+  logoUrl: string | null;
+}
+
+export interface HomepagePartnerSpotlight {
+  eyebrow: string | null;
+  heading: string;
+  description: string | null;
+  items: string[];
+  cta: CTA | null;
+  imageUrl: string | null;
+}
+
+export interface HomepagePressMentionItem {
+  name: string;
+  logoUrl: string | null;
+}
+
+export interface HomepagePressMentions {
+  heading: string;
+  items: HomepagePressMentionItem[];
+}
+
 export interface Homepage {
   hero: HeroContent;
+  certificationStrip: HomepageCertificationStrip | null;
+  stats: StatItem[];
   trustBar: TrustBarItem[];
   services: HomepageServices;
+  partnerSpotlight: HomepagePartnerSpotlight | null;
+  whyUs: TitledCardListContent | null;
   audience: HomepageAudience;
   process: HomepageProcess;
+  testimonial: TestimonialContent | null;
+  pressMentions: HomepagePressMentions | null;
   /** Section heading only — post data comes from the existing Blog adapter, not this. */
   featuredContentHeading: string;
   finalCta: HomepageFinalCta;

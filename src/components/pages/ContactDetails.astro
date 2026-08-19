@@ -1,0 +1,83 @@
+---
+import Section from '../ui/Section.astro';
+import Heading from '../typography/Heading.astro';
+import Text from '../typography/Text.astro';
+import Card from '../ui/Card.astro';
+import Icon, { type IconName } from '../ui/Icon.astro';
+import type { ContactDetailsContent } from '../../types/pages';
+
+interface Props {
+  content: ContactDetailsContent;
+  /** @default 'default' */
+  background?: 'default' | 'surface';
+  /**
+   * Skip the own <Section> wrapper (background/spacing/container) — for
+   * composing inside a parent-owned layout, e.g. Kontakt's 2-column grid.
+   * @default false
+   */
+  bare?: boolean;
+}
+
+const { content, background = 'default', bare = false } = Astro.props as Props;
+
+const Wrapper = bare ? Fragment : Section;
+const wrapperProps = bare ? {} : { background, spacing: 'compact' as const };
+
+/**
+ * Presentational only — maps a row's real WordPress label to an icon when
+ * recognized, degrades to no icon otherwise. Never determines whether a row
+ * renders (that's already `row.label`/`row.value` from real data).
+ */
+const ROW_ICONS: Record<string, IconName> = {
+  'E-Mail': 'mail',
+  Telefon: 'phone',
+  Adresse: 'pin',
+  Öffnungszeiten: 'clock',
+};
+---
+
+{
+  content.rows.length > 0 && (
+    <Wrapper {...wrapperProps}>
+      <Heading as="h2">{content.heading}</Heading>
+      {content.description && (
+        <Text variant="body" class="mt-3">
+          {content.description}
+        </Text>
+      )}
+      <Card class="mt-6 max-w-md p-6">
+        <dl class="space-y-4">
+          {content.rows.map((row) => {
+            const icon = ROW_ICONS[row.label];
+            return (
+              <div class="flex items-start gap-3">
+                {icon && (
+                  <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-700">
+                    <Icon name={icon} class="h-4 w-4" />
+                  </span>
+                )}
+                <div>
+                  <dt class="text-xs font-medium tracking-wide text-slate-500 uppercase">
+                    {row.label}
+                  </dt>
+                  <dd class="mt-0.5 text-sm font-medium">
+                    {row.href ? (
+                      <a
+                        href={row.href}
+                        class="text-brand-700 transition-colors hover:text-accent-600"
+                      >
+                        {row.value}
+                      </a>
+                    ) : (
+                      <span class="text-slate-700">{row.value}</span>
+                    )}
+                  </dd>
+                </div>
+              </div>
+            );
+          })}
+        </dl>
+      </Card>
+    </Wrapper>
+  )
+}

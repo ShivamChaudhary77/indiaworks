@@ -1,0 +1,71 @@
+---
+import Section from '../ui/Section.astro';
+import Heading from '../typography/Heading.astro';
+import Text from '../typography/Text.astro';
+import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
+import type { HomepagePartnerSpotlight } from '../../types/homepage';
+
+interface Props {
+  content: HomepagePartnerSpotlight;
+}
+
+const { content } = Astro.props as Props;
+const hasImage = Boolean(content.imageUrl);
+---
+
+<Section background="surface">
+  <div class:list={['grid items-center gap-12', hasImage ? 'lg:grid-cols-2 lg:gap-16' : '']}>
+    <div class={hasImage ? '' : 'mx-auto max-w-2xl text-center'}>
+      {
+        content.eyebrow && (
+          <p class="text-sm font-bold tracking-wide text-accent-600 uppercase">{content.eyebrow}</p>
+        )
+      }
+      <Heading as="h2" class="mt-2">
+        {content.heading}
+      </Heading>
+      {
+        content.description && (
+          <Text variant="body" class="mt-4">
+            {content.description}
+          </Text>
+        )
+      }
+      {
+        content.items.length > 0 && (
+          <ul class:list={['mt-6 space-y-3', hasImage ? '' : 'text-left']}>
+            {content.items.map((item) => (
+              <li class="flex items-start gap-2">
+                <Icon name="check" class="mt-0.5 h-5 w-5 shrink-0 text-brand-600" />
+                <span class="text-sm text-slate-700">{item}</span>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+      {
+        content.cta && (
+          <div class="mt-8">
+            <Button href={content.cta.url} variant={content.cta.style}>
+              {content.cta.label}
+            </Button>
+          </div>
+        )
+      }
+    </div>
+
+    {
+      hasImage && (
+        <div class="aspect-[4/3] overflow-hidden rounded-2xl border border-white shadow-card">
+          <img
+            src={content.imageUrl ?? undefined}
+            alt=""
+            loading="lazy"
+            class="h-full w-full object-cover"
+          />
+        </div>
+      )
+    }
+  </div>
+</Section>

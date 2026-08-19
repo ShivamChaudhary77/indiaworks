@@ -2,74 +2,194 @@
 import Logo from './Logo.astro';
 import Button from '../ui/Button.astro';
 import Icon from '../ui/Icon.astro';
-import { primaryNav, headerCta } from '../../config/navigation';
+import { headerCta } from '../../config/navigation';
+import type { NavigationItem } from '../../types/navigation';
+
+interface Props {
+  items: NavigationItem[];
+}
+
+const { items } = Astro.props as Props;
 
 const currentPath = Astro.url.pathname;
-function isActive(url: string): boolean {
-  if (url === '/') return currentPath === '/';
-  return currentPath.startsWith(url);
+
+function isActive(href: string): boolean {
+  if (href === '/') return currentPath === '/';
+  return currentPath === href || currentPath.startsWith(href);
+}
+
+function isItemActive(item: NavigationItem): boolean {
+  return isActive(item.href) || item.children.some(isItemActive);
 }
 ---
 
-<header class="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
+<header class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur">
   <div
-    class="relative mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8"
+    class="relative mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-5 sm:px-6 lg:px-8"
   >
     <Logo />
 
-    <nav aria-label="Primary" class="hidden md:block">
-      <ul class="flex items-center gap-8">
+    <nav aria-label="Primary" class="hidden lg:block">
+      <ul class="flex items-center gap-1">
         {
-          primaryNav.map((link) => (
-            <li>
-              <a
-                href={link.url}
-                aria-current={isActive(link.url) ? 'page' : undefined}
-                class:list={[
-                  'text-sm font-medium transition-colors',
-                  isActive(link.url) ? 'text-brand-900' : 'text-slate-600 hover:text-brand-900',
-                ]}
-              >
-                {link.label}
-              </a>
-            </li>
-          ))
+          items.map((item) => {
+            const active = isItemActive(item);
+            const hasChildren = item.children.length > 0;
+            const submenuId = `submenu-${item.id.replace(/[^a-z0-9]+/gi, '-')}`;
+            return (
+              <li class="group relative">
+                <div class="flex items-center">
+                  <a
+                    href={item.href}
+                    target={item.isExternal ? '_blank' : undefined}
+                    rel={item.isExternal ? 'noopener noreferrer' : undefined}
+                    aria-current={active ? 'page' : undefined}
+                    class:list={[
+                      'relative rounded-md py-1 pl-3 text-sm font-semibold transition-colors',
+                      hasChildren ? 'pr-1' : 'pr-3',
+                      active
+                        ? 'text-brand-800 after:absolute after:inset-x-3 after:-bottom-[21px] after:h-0.5 after:rounded-full after:bg-accent-500 after:content-[""]'
+                        : 'text-slate-600 hover:text-brand-800',
+                    ]}
+                  >
+                    {item.label}
+                  </a>
+                  {hasChildren && (
+                    <button
+                      type="button"
+                      aria-expanded="false"
+                      aria-controls={submenuId}
+                      data-submenu-toggle
+                      class="rounded-md p-1.5 text-slate-500 transition-colors hover:bg-surface hover:text-brand-800"
+                    >
+                      <span class="sr-only">{item.label} — Untermenü</span>
+                      <Icon
+                        name="chevron-down"
+                        class="h-4 w-4 transition-transform group-focus-within:rotate-180 group-hover:rotate-180"
+                        data-submenu-icon
+                      />
+                    </button>
+                  )}
+                </div>
+                {hasChildren && (
+                  <div
+                    id={submenuId}
+                    data-submenu-panel
+                    class="invisible absolute top-full left-0 z-50 mt-2 min-w-56 rounded-xl border border-slate-200 bg-white p-2 opacity-0 shadow-elevated transition-[opacity,visibility] duration-150 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100"
+                  >
+                    <ul>
+                      {item.children.map((child) => (
+                        <li>
+                          <a
+                            href={child.href}
+                            target={child.isExternal ? '_blank' : undefined}
+                            rel={child.isExternal ? 'noopener noreferrer' : undefined}
+                            aria-current={isActive(child.href) ? 'page' : undefined}
+                            class:list={[
+                              'block rounded-lg px-3 py-2 text-sm font-medium transition-colors',
+                              isActive(child.href)
+                                ? 'bg-brand-50 text-brand-800'
+                                : 'text-slate-600 hover:bg-surface hover:text-brand-800',
+                            ]}
+                          >
+                            {child.label}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </li>
+            );
+          })
         }
       </ul>
     </nav>
 
-    <div class="hidden md:block">
+    <div class="hidden lg:block">
       <Button href={headerCta.url} variant={headerCta.style}>{headerCta.label}</Button>
     </div>
 
     <button
       type="button"
-      class="rounded-md p-2 text-slate-700 hover:bg-surface md:hidden"
+      class="rounded-md p-2 text-slate-700 transition-colors hover:bg-surface lg:hidden"
       aria-expanded="false"
       aria-controls="mobile-nav"
       data-mobile-nav-toggle
     >
-      <span class="sr-only">Open menu</span>
+      <span class="sr-only">Menü öffnen</span>
       <span data-icon-open><Icon name="menu" class="h-6 w-6" /></span>
       <span data-icon-close class="hidden"><Icon name="close" class="h-6 w-6" /></span>
     </button>
 
     <div
       id="mobile-nav"
-      class="absolute inset-x-0 top-full hidden border-t border-slate-200 bg-white shadow-lg md:hidden"
+      class="absolute inset-x-0 top-full hidden max-h-[calc(100vh-4.5rem)] overflow-y-auto border-t border-slate-200 bg-white shadow-lg lg:hidden"
       data-mobile-nav
     >
       <nav aria-label="Mobile" class="flex flex-col gap-1 px-4 py-4 sm:px-6">
         {
-          primaryNav.map((link) => (
-            <a
-              href={link.url}
-              aria-current={isActive(link.url) ? 'page' : undefined}
-              class="rounded-md px-3 py-2.5 text-base font-medium text-slate-700 hover:bg-surface"
-            >
-              {link.label}
-            </a>
-          ))
+          items.map((item) => {
+            const active = isItemActive(item);
+            const hasChildren = item.children.length > 0;
+            const panelId = `mobile-submenu-${item.id.replace(/[^a-z0-9]+/gi, '-')}`;
+            return (
+              <div>
+                <div class="flex items-center">
+                  <a
+                    href={item.href}
+                    target={item.isExternal ? '_blank' : undefined}
+                    rel={item.isExternal ? 'noopener noreferrer' : undefined}
+                    aria-current={active ? 'page' : undefined}
+                    data-mobile-nav-link
+                    class:list={[
+                      'flex-1 rounded-md px-3 py-2.5 text-base font-semibold transition-colors',
+                      active ? 'bg-brand-50 text-brand-800' : 'text-slate-700 hover:bg-surface',
+                    ]}
+                  >
+                    {item.label}
+                  </a>
+                  {hasChildren && (
+                    <button
+                      type="button"
+                      aria-expanded="false"
+                      aria-controls={panelId}
+                      data-mobile-submenu-toggle
+                      class="rounded-md p-2.5 text-slate-500 transition-colors hover:bg-surface"
+                    >
+                      <span class="sr-only">{item.label} — Untermenü ein-/ausklappen</span>
+                      <Icon
+                        name="chevron-down"
+                        class="h-5 w-5 transition-transform"
+                        data-mobile-submenu-icon
+                      />
+                    </button>
+                  )}
+                </div>
+                {hasChildren && (
+                  <div id={panelId} data-mobile-submenu-panel class="hidden pl-3">
+                    {item.children.map((child) => (
+                      <a
+                        href={child.href}
+                        target={child.isExternal ? '_blank' : undefined}
+                        rel={child.isExternal ? 'noopener noreferrer' : undefined}
+                        aria-current={isActive(child.href) ? 'page' : undefined}
+                        data-mobile-nav-link
+                        class:list={[
+                          'block rounded-md px-3 py-2 text-sm font-medium transition-colors',
+                          isActive(child.href)
+                            ? 'bg-brand-50 text-brand-800'
+                            : 'text-slate-600 hover:bg-surface',
+                        ]}
+                      >
+                        {child.label}
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </div>
+            );
+          })
         }
         <div class="mt-2 px-3">
           <Button href={headerCta.url} variant={headerCta.style} class="w-full">
@@ -87,11 +207,76 @@ function isActive(url: string): boolean {
   const openIcon = toggle?.querySelector('[data-icon-open]');
   const closeIcon = toggle?.querySelector('[data-icon-close]');
 
+  function closeMobileNav() {
+    toggle?.setAttribute('aria-expanded', 'false');
+    panel?.classList.add('hidden');
+    openIcon?.classList.remove('hidden');
+    closeIcon?.classList.add('hidden');
+  }
+
   toggle?.addEventListener('click', () => {
     const nowExpanded = toggle.getAttribute('aria-expanded') !== 'true';
     toggle.setAttribute('aria-expanded', String(nowExpanded));
     panel?.classList.toggle('hidden', !nowExpanded);
     openIcon?.classList.toggle('hidden', nowExpanded);
     closeIcon?.classList.toggle('hidden', !nowExpanded);
+  });
+
+  panel?.querySelectorAll<HTMLAnchorElement>('[data-mobile-nav-link]').forEach((link) => {
+    link.addEventListener('click', closeMobileNav);
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') {
+      closeMobileNav();
+      toggle.focus();
+    }
+  });
+
+  // Mobile submenu accordions — independent of the drawer's own open/close state.
+  document
+    .querySelectorAll<HTMLButtonElement>('[data-mobile-submenu-toggle]')
+    .forEach((submenuToggle) => {
+      submenuToggle.addEventListener('click', () => {
+        const targetId = submenuToggle.getAttribute('aria-controls');
+        const submenuPanel = targetId ? document.getElementById(targetId) : null;
+        const icon = submenuToggle.querySelector('[data-mobile-submenu-icon]');
+        const nowExpanded = submenuToggle.getAttribute('aria-expanded') !== 'true';
+        submenuToggle.setAttribute('aria-expanded', String(nowExpanded));
+        submenuPanel?.classList.toggle('hidden', !nowExpanded);
+        icon?.classList.toggle('rotate-180', nowExpanded);
+      });
+    });
+
+  // Desktop dropdowns: hover/focus already reveal via CSS; the toggle button
+  // additionally supports an explicit click (touch, or users who prefer not
+  // to rely on hover) and keeps aria-expanded accurate either way.
+  document.querySelectorAll<HTMLButtonElement>('[data-submenu-toggle]').forEach((desktopToggle) => {
+    const item = desktopToggle.closest('li');
+    const targetId = desktopToggle.getAttribute('aria-controls');
+    const desktopPanel = targetId ? document.getElementById(targetId) : null;
+
+    desktopToggle.addEventListener('click', () => {
+      const nowExpanded = desktopToggle.getAttribute('aria-expanded') !== 'true';
+      desktopToggle.setAttribute('aria-expanded', String(nowExpanded));
+      desktopPanel?.classList.toggle('visible', nowExpanded);
+      desktopPanel?.classList.toggle('opacity-100', nowExpanded);
+    });
+
+    item?.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        desktopToggle.setAttribute('aria-expanded', 'false');
+        desktopPanel?.classList.remove('visible', 'opacity-100');
+        desktopToggle.focus();
+      }
+    });
+
+    item?.addEventListener('focusout', (event) => {
+      const next = event.relatedTarget as Node | null;
+      if (!next || !item.contains(next)) {
+        desktopToggle.setAttribute('aria-expanded', 'false');
+        desktopPanel?.classList.remove('visible', 'opacity-100');
+      }
+    });
   });
 </script>

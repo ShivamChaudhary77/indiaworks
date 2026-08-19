@@ -31,7 +31,7 @@ const readingTime = formatReadingTime(post.readingTime);
     {post.category && <Badge variant="brand">{post.category.name}</Badge>}
     <h3
       class:list={[
-        'font-semibold text-slate-900 group-hover:text-brand-700',
+        'font-bold text-slate-900 transition-colors group-hover:text-brand-700',
         variant === 'compact' ? 'text-base' : 'text-lg',
       ]}
     >

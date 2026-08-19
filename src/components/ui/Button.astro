@@ -20,10 +20,14 @@ const {
 } = Astro.props as Props;
 
 const base =
-  'inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600';
+  'inline-flex items-center justify-center gap-2 rounded-lg font-semibold transition-all duration-150 ease-out active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600';
 
+// Primary uses the real IndiaWorks brand's orange accent (the site's
+// consistent "single most important action" color — docs/existing-site-audit.md
+// §9 CTA Structure), not the green brand color, which is reserved for
+// headings/dark surfaces/secondary emphasis.
 const variants: Record<'primary' | 'secondary' | 'ghost' | 'inverted', string> = {
-  primary: 'bg-brand-900 text-white hover:bg-brand-800',
+  primary: 'bg-accent-500 text-white shadow-card hover:bg-accent-600 hover:shadow-card-hover',
   secondary: 'border border-slate-300 text-slate-900 hover:border-brand-700 hover:text-brand-700',
   ghost: 'text-brand-700 hover:text-brand-900',
   // For use on dark backgrounds (e.g. Section background="brand") — 'secondary'
@@ -34,7 +38,7 @@ const variants: Record<'primary' | 'secondary' | 'ghost' | 'inverted', string> =
 const sizes: Record<'default' | 'sm' | 'lg', string> = {
   default: 'px-5 py-2.5 text-sm',
   sm: 'px-3.5 py-2 text-sm',
-  lg: 'px-6 py-3.5 text-base',
+  lg: 'px-7 py-3.5 text-base',
 };
 
 const classes = [base, variants[variant], sizes[size], className];

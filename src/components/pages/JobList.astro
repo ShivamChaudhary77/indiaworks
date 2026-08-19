@@ -1,0 +1,48 @@
+---
+import Section from '../ui/Section.astro';
+import Heading from '../typography/Heading.astro';
+import Text from '../typography/Text.astro';
+import Icon from '../ui/Icon.astro';
+import type { JobListContent } from '../../types/pages';
+
+interface Props {
+  content: JobListContent;
+  /** @default 'surface' */
+  background?: 'default' | 'surface';
+}
+
+const { content, background = 'surface' } = Astro.props as Props;
+---
+
+<Section background={background}>
+  <Heading as="h2">{content.heading}</Heading>
+  {
+    content.items.length > 0 ? (
+      <ul class="mt-8 space-y-3">
+        {content.items.map((item) => (
+          <li>
+            <a
+              href={item.link}
+              class="group flex items-center gap-4 rounded-lg border border-slate-200 bg-white px-5 py-4 transition-colors hover:border-brand-300 hover:shadow-card"
+            >
+              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-700">
+                <Icon name="briefcase" class="h-4 w-4" />
+              </span>
+              <span class="flex-1 text-sm font-semibold text-slate-900">{item.title}</span>
+              <Icon
+                name="arrow-right"
+                class="h-4 w-4 shrink-0 text-brand-700 transition-transform group-hover:translate-x-0.5 group-hover:text-accent-600"
+              />
+            </a>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      content.noOpeningsText && (
+        <Text variant="body" class="mt-6">
+          {content.noOpeningsText}
+        </Text>
+      )
+    )
+  }
+</Section>

@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/pages/PageHero.astro';
+import IntroSection from '../../components/pages/IntroSection.astro';
+import CertificationStrip from '../../components/sections/CertificationStrip.astro';
+import CTASection from '../../components/sections/CTASection.astro';
+import { getAboutUsPage } from '../../lib/wordpress/pages';
+import { batch4Pages } from '../../config/pages';
+import { defaultSEO } from '../../lib/seo/normalize';
+import { graph, breadcrumbSchema } from '../../lib/seo/schema';
+import { siteConfig } from '../../config/site';
+
+const page = await getAboutUsPage();
+
+if (!page) {
+  return Astro.rewrite('/404');
+}
+
+const path = batch4Pages.uberUns.path;
+const breadcrumbs = [
+  { name: 'Home', url: siteConfig.url },
+  { name: page.hero.heading, url: `${siteConfig.url}${path}` },
+];
+
+const seo = defaultSEO(path, {
+  title: page.hero.heading,
+  description: page.hero.description || undefined,
+});
+const structuredData = graph(breadcrumbSchema(breadcrumbs));
+---
+
+<BaseLayout seo={seo} structuredData={structuredData}>
+  <PageHero content={page.hero} breadcrumbs={breadcrumbs} />
+  {page.pressStrip && <IntroSection content={page.pressStrip} background="default" />}
+  {page.vision && <IntroSection content={page.vision} background="surface" />}
+  {
+    page.partnershipText && (
+      <CertificationStrip content={{ text: page.partnershipText, logoUrl: null }} />
+    )
+  }
+  {page.finalCta && <CTASection {...page.finalCta} />}
+</BaseLayout>

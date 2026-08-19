@@ -226,8 +226,16 @@ export interface WPACFImage {
   width?: number;
   height?: number;
 }
-/** Empty Image fields come back as `''` or `null` (both observed live). */
-export type WPImageValue = WPACFImage | '' | null | false;
+/**
+ * Empty Image fields come back as `''` or `null` (both observed live). A
+ * populated field can ALSO come back as a bare attachment ID (`number`) —
+ * observed live on the Homepage Hero image (Phase 6A.1) — when the ACF
+ * field's "Return Format" setting is "Image ID" rather than "Image Array".
+ * Callers must resolve the `number` case via `GET /media/{id}` themselves
+ * (see `resolveWPImage` in `src/lib/wordpress/media.ts`); this raw type
+ * intentionally doesn't hide that an extra request may be required.
+ */
+export type WPImageValue = WPACFImage | number | '' | null | false;
 
 export interface WPCtaGroup {
   link: WPLink;
@@ -257,6 +265,21 @@ export interface WPHomepageProcessItem {
   description: string;
 }
 
+export interface WPHomepageStatItem {
+  value: string;
+  label: string;
+}
+
+/** A plain-text checklist item — `partner_spotlight.item_1..3`. */
+export interface WPHomepageTextItem {
+  text: string;
+}
+
+export interface WPHomepagePressMentionItem {
+  name: string;
+  logo: WPImageValue;
+}
+
 export interface WPHomepageACF {
   hero: {
     eyebrow: string;
@@ -265,6 +288,14 @@ export interface WPHomepageACF {
     primary_cta: WPCtaGroup;
     secondary_cta: WPCtaGroup;
     image: WPImageValue;
+  };
+  certification_strip: {
+    text: string;
+    logo: WPImageValue;
+  };
+  stats: {
+    item_1: WPHomepageStatItem;
+    item_2: WPHomepageStatItem;
   };
   trust_bar: {
     item_1: WPHomepageTrustItem;
@@ -283,6 +314,24 @@ export interface WPHomepageACF {
     item_6: WPHomepageServiceItem;
     view_all_link: WPLink;
   };
+  partner_spotlight: {
+    eyebrow: string;
+    heading: string;
+    description: string;
+    item_1: WPHomepageTextItem;
+    item_2: WPHomepageTextItem;
+    item_3: WPHomepageTextItem;
+    cta: WPCtaGroup;
+    image: WPImageValue;
+  };
+  why_us: {
+    eyebrow: string;
+    heading: string;
+    item_1: WPHomepageProcessItem;
+    item_2: WPHomepageProcessItem;
+    item_3: WPHomepageProcessItem;
+    cta: WPCtaGroup;
+  };
   audience: {
     heading: string;
     item_1: WPHomepageAudienceItem;
@@ -296,6 +345,19 @@ export interface WPHomepageACF {
     item_4: WPHomepageProcessItem;
     item_5: WPHomepageProcessItem;
     item_6: WPHomepageProcessItem;
+  };
+  testimonial: {
+    quote: string;
+    author_name: string;
+    author_role: string;
+  };
+  press_mentions: {
+    heading: string;
+    item_1: WPHomepagePressMentionItem;
+    item_2: WPHomepagePressMentionItem;
+    item_3: WPHomepagePressMentionItem;
+    item_4: WPHomepagePressMentionItem;
+    item_5: WPHomepagePressMentionItem;
   };
   featured_content: {
     heading: string;
@@ -314,4 +376,49 @@ export interface WPHomepage {
   status: string;
   title: WPRendered;
   acf?: WPHomepageACF | [];
+}
+
+/**
+ * A Phase 5A Batch 1 page (Why IndiaWorks / For Companies / Services / Process /
+ * Skilled Workers / Apprentices). `acf` is intentionally untyped at this
+ * boundary: live verification (docs/phase-5a-batch-1.md) found that because
+ * all 17 Phase 4D field groups are still attached to every WordPress Page
+ * (location rules not yet restricted per page — see acf-json/pages docs),
+ * many field NAMES collide across groups and WordPress's REST layer returns
+ * an inconsistent mix of clean name-keyed data and raw ACF-field-key-prefixed
+ * data (e.g. `field_proc_hero_heading`) depending on the field. A precise
+ * static type would be misleading here; `src/lib/wordpress/pages.ts` reads
+ * this defensively by exact known key, per page, instead.
+ */
+export interface WPBatchPage {
+  id: number;
+  slug: string;
+  status: string;
+  title: WPRendered;
+  acf?: Record<string, unknown> | [];
+}
+
+/**
+ * A `wp_navigation` entity (Phase 6C.1). Live inspection found exactly one
+ * entry on this install: `slug: "navigation"`, `title.rendered: "main_menu"`
+ * — the slug is WordPress-generated from the post, NOT the human-chosen
+ * "main_menu" name, so `?slug=main_menu` returns an empty array. Query by
+ * `?slug=navigation` or fetch the collection and match on `title.rendered`
+ * instead (src/lib/wordpress/navigation.ts does the latter, so it keeps
+ * working if the slug ever regenerates, e.g. after a resave).
+ *
+ * `content.rendered` is plain HTML, not Gutenberg block comments — this
+ * entity is a `core/page-list` block (renders the full Page hierarchy
+ * automatically), not a manually curated `core/navigation` menu with
+ * `core/navigation-link` items. That has two real consequences, documented
+ * in docs/phase-6c.1-navigation-header-footer.md: labels are literal
+ * WordPress Page titles (not curated display copy), and only content of
+ * post type `page` can ever appear — the `blog`/`faq` custom post types
+ * structurally cannot be included by this block type.
+ */
+export interface WPNavigation {
+  id: number;
+  slug: string;
+  title: WPRendered;
+  content: WPProtectedRendered;
 }

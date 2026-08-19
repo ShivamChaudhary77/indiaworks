@@ -1,0 +1,51 @@
+---
+import Section from '../ui/Section.astro';
+import Heading from '../typography/Heading.astro';
+import Icon from '../ui/Icon.astro';
+import type { PressListContent } from '../../types/pages';
+
+interface Props {
+  content: PressListContent;
+}
+
+const { content } = Astro.props as Props;
+---
+
+{
+  content.items.length > 0 && (
+    <Section>
+      <Heading as="h2">{content.heading}</Heading>
+      <ul class="mt-8 divide-y divide-slate-200 border-t border-slate-200">
+        {content.items.map((item) => (
+          <li>
+            <a
+              href={item.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group grid gap-1 py-6 transition-colors sm:grid-cols-[9rem_1fr_auto] sm:items-start sm:gap-6"
+            >
+              <p class="text-xs font-medium tracking-wide text-slate-500 uppercase sm:pt-1">
+                {item.date}
+              </p>
+              <div>
+                <h3 class="text-base font-bold text-slate-900 transition-colors group-hover:text-brand-800">
+                  {item.title}
+                </h3>
+                {item.excerpt && (
+                  <p class="mt-1.5 text-sm leading-relaxed text-slate-600">{item.excerpt}</p>
+                )}
+              </div>
+              <span class="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-brand-700 transition-colors group-hover:text-accent-600 sm:mt-1">
+                {item.ctaLabel}
+                <Icon
+                  name="arrow-right"
+                  class="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
+                />
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </Section>
+  )
+}

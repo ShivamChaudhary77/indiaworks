@@ -41,25 +41,25 @@ document and in the field group's location/documentation — not the one origina
 
 ## 1. Pages audited — master table
 
-| # | Page | URL | Field Group Key | Sections | ACF JSON |
-| - | ---- | --- | ---------------- | -------- | -------- |
-| 1 | Why IndiaWorks | `/warum-indiaworks/` | `group_why_indiaworks` | Hero, Reasons, Sustainable Placement, Success Factors, Final CTA | `acf-json/pages/group_why_indiaworks.json` |
-| 2 | For Companies (overview) | `/fuer-unternehmen/` | `group_for_companies` | Hero, Social Proof, Benefits, Solutions (link cards), Industries Teaser, Testimonials (×3), Final CTA | `acf-json/pages/group_for_companies.json` |
-| 3 | Services | `/fuer-unternehmen/leistungen/` | `group_services` | Hero, Advantages, Services (×4), Final CTA | `acf-json/pages/group_services.json` |
-| 4 | Process | `/fuer-unternehmen/prozess/` | `group_process` | Hero, Process (6 steps × 3 sub-bullets), Why Us, Final CTA | `acf-json/pages/group_process.json` |
-| 5 | Skilled Workers | `/fuer-unternehmen/fachkraefte/` | `group_skilled_workers` | Hero, Why India (×6), Sectors Teaser, Testimonial, Final CTA | `acf-json/pages/group_skilled_workers.json` |
-| 6 | Apprentices | `/fuer-unternehmen/azubis/` | `group_apprentices` | Hero, Why India (×5), Video Feature, Sectors Teaser, Case Study, Mini Process (×4), Final CTA | `acf-json/pages/group_apprentices.json` |
-| 7 | Industries (overview) | `/branchen/` | `group_industries_overview` | Hero, Industries (×4, canonical), Why Us (×4), Final CTA | `acf-json/pages/group_industries_overview.json` |
-| 8 | Industry — Healthcare | `/branchen/gesundheitswesen/` | `group_ihc` | Hero, Roles (×4), Process (×4), Testimonials (1 of 4 slots used), Final CTA | `acf-json/pages/group_healthcare.json` |
-| 9 | Industry — Hospitality | `/branchen/gastgewerbe/` | `group_ihg` | Hero, Roles (×4), Process (×4), Testimonials (0 of 4 slots — see Issues), Final CTA | `acf-json/pages/group_hospitality.json` |
-| 10 | Industry — Transport & Logistics | `/branchen/verkehr-logistik/` | `group_itl` | Hero, Roles (×4), Process (×4), Testimonials (1 of 4 slots used), Final CTA | `acf-json/pages/group_transport_logistics.json` |
-| 11 | Industry — Skilled Trades | `/branchen/handwerk/` | `group_ist` | Hero, Roles (×4), Process (×4), Testimonials (4 of 4 slots used), Final CTA | `acf-json/pages/group_skilled_trades.json` |
-| 12 | About Us | `/uber-uns/` | `group_about_us` | Hero, Press Strip (×6 logos), Vision, Partnership Statement, Final CTA | `acf-json/pages/group_about_us.json` |
-| 13 | Team & Locations | `/uber-uns/team-standorte/` | `group_team_locations` | Hero, Leadership Intro, Founders (×2), Team (×10), Advisory Board (×5), Locations (×7), Final CTA | `acf-json/pages/group_team_locations.json` |
-| 14 | Press | `/uber-uns/presse/` | `group_press` | Hero, Featured Item, Press List (×9), Press Contact | `acf-json/pages/group_press.json` |
-| 15 | Jobs | `/uber-uns/jobs/` | `group_jobs` | Hero, Company Description, Benefits (×4), Open Positions (×4) + no-openings fallback | `acf-json/pages/group_jobs.json` |
-| 16 | Contact | `/kontakt/` | `group_contact` | Hero, Contact Info, Location, Form Intro (text only) | `acf-json/pages/group_contact.json` |
-| 17 | News Category | `/category/nachrichten/` | `group_news_category` | Heading override, Intro description, Hero image — all optional | `acf-json/pages/group_news_category.json` |
+| #   | Page                             | URL                              | Field Group Key             | Sections                                                                                              | ACF JSON                                        |
+| --- | -------------------------------- | -------------------------------- | --------------------------- | ----------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| 1   | Why IndiaWorks                   | `/warum-indiaworks/`             | `group_why_indiaworks`      | Hero, Reasons, Sustainable Placement, Success Factors, Final CTA                                      | `acf-json/pages/group_why_indiaworks.json`      |
+| 2   | For Companies (overview)         | `/fuer-unternehmen/`             | `group_for_companies`       | Hero, Social Proof, Benefits, Solutions (link cards), Industries Teaser, Testimonials (×3), Final CTA | `acf-json/pages/group_for_companies.json`       |
+| 3   | Services                         | `/fuer-unternehmen/leistungen/`  | `group_services`            | Hero, Advantages, Services (×4), Final CTA                                                            | `acf-json/pages/group_services.json`            |
+| 4   | Process                          | `/fuer-unternehmen/prozess/`     | `group_process`             | Hero, Process (6 steps × 3 sub-bullets), Why Us, Final CTA                                            | `acf-json/pages/group_process.json`             |
+| 5   | Skilled Workers                  | `/fuer-unternehmen/fachkraefte/` | `group_skilled_workers`     | Hero, Why India (×6), Sectors Teaser, Testimonial, Final CTA                                          | `acf-json/pages/group_skilled_workers.json`     |
+| 6   | Apprentices                      | `/fuer-unternehmen/azubis/`      | `group_apprentices`         | Hero, Why India (×5), Video Feature, Sectors Teaser, Case Study, Mini Process (×4), Final CTA         | `acf-json/pages/group_apprentices.json`         |
+| 7   | Industries (overview)            | `/branchen/`                     | `group_industries_overview` | Hero, Industries (×4, canonical), Why Us (×4), Final CTA                                              | `acf-json/pages/group_industries_overview.json` |
+| 8   | Industry — Healthcare            | `/branchen/gesundheitswesen/`    | `group_ihc`                 | Hero, Roles (×4), Process (×4), Testimonials (1 of 4 slots used), Final CTA                           | `acf-json/pages/group_healthcare.json`          |
+| 9   | Industry — Hospitality           | `/branchen/gastgewerbe/`         | `group_ihg`                 | Hero, Roles (×4), Process (×4), Testimonials (0 of 4 slots — see Issues), Final CTA                   | `acf-json/pages/group_hospitality.json`         |
+| 10  | Industry — Transport & Logistics | `/branchen/verkehr-logistik/`    | `group_itl`                 | Hero, Roles (×4), Process (×4), Testimonials (1 of 4 slots used), Final CTA                           | `acf-json/pages/group_transport_logistics.json` |
+| 11  | Industry — Skilled Trades        | `/branchen/handwerk/`            | `group_ist`                 | Hero, Roles (×4), Process (×4), Testimonials (4 of 4 slots used), Final CTA                           | `acf-json/pages/group_skilled_trades.json`      |
+| 12  | About Us                         | `/uber-uns/`                     | `group_about_us`            | Hero, Press Strip (×6 logos), Vision, Partnership Statement, Final CTA                                | `acf-json/pages/group_about_us.json`            |
+| 13  | Team & Locations                 | `/uber-uns/team-standorte/`      | `group_team_locations`      | Hero, Leadership Intro, Founders (×2), Team (×10), Advisory Board (×5), Locations (×7), Final CTA     | `acf-json/pages/group_team_locations.json`      |
+| 14  | Press                            | `/uber-uns/presse/`              | `group_press`               | Hero, Featured Item, Press List (×9), Press Contact                                                   | `acf-json/pages/group_press.json`               |
+| 15  | Jobs                             | `/uber-uns/jobs/`                | `group_jobs`                | Hero, Company Description, Benefits (×4), Open Positions (×4) + no-openings fallback                  | `acf-json/pages/group_jobs.json`                |
+| 16  | Contact                          | `/kontakt/`                      | `group_contact`             | Hero, Contact Info, Location, Form Intro (text only)                                                  | `acf-json/pages/group_contact.json`             |
+| 17  | News Category                    | `/category/nachrichten/`         | `group_news_category`       | Heading override, Intro description, Hero image — all optional                                        | `acf-json/pages/group_news_category.json`       |
 
 **Status: all 17 audited and modeled.** No page was skipped.
 
@@ -95,7 +95,7 @@ identically (or near-identically) across most/all 17 pages and are **not** dupli
 - **Final CTA block** ("Kontaktieren Sie uns!" / "Durchstarten mit IndiaWorks!" + description +
   button) — appears on nearly every page with minor per-page variation (an extra subheading line,
   different body copy). Modeled per-page (not shared) because the copy genuinely differs page to
-  page — but every page uses the *same field structure* (`heading`, `subheading` where present,
+  page — but every page uses the _same field structure_ (`heading`, `subheading` where present,
   `description`, `cta` link+style group), so a single Astro `CTASection`-style component (already
   built in Phase 4A) can render all of them.
 - **CTA group pattern** (`link` + `style` sub-fields) — used identically everywhere a button
@@ -105,15 +105,15 @@ identically (or near-identically) across most/all 17 pages and are **not** dupli
   one structural template — hero, roles-list, 4-step process, testimonials, final CTA — confirmed by
   directly comparing all 4 live pages section-by-section. **They are still 4 separate JSON files**,
   not one shared ACF field group, because ACF's `default_value` is a property of the field
-  *structure* (shared by every post using that group), not of a specific post — one shared group
+  _structure_ (shared by every post using that group), not of a specific post — one shared group
   cannot hold 4 different sets of real German default content at once. Keeping them as 4 files (a)
   matches the brief's own §28 file-naming example, which lists them separately, and (b) is the only
   way to satisfy §10's requirement that defaults reflect real live content for each of the 4 pages.
-  Their field *keys and structure* are intentionally identical in shape (only the `field_` key
+  Their field _keys and structure_ are intentionally identical in shape (only the `field_` key
   prefix differs: `ihc`/`ihg`/`itl`/`ist`) so a single Astro component can consume all 4.
 - **Testimonials as fixed slots, not free text** — every page with more than one testimonial
   (industry pages, For Companies overview) uses the same `quote`/`name`/`role`/`employer or
-  company`/`image` sub-field shape.
+company`/`image` sub-field shape.
 
 ## 4. Blog/FAQ/Post relationships
 
@@ -130,7 +130,7 @@ No page in this set needs a Relationship or Post Object field:
 ## 5. Location rules — action needed after each page is created
 
 None of these 17 WordPress Pages exist yet (same situation as the Homepage in Phase 4B). Every
-group in this set uses a **placeholder location rule of `Post Type == Page`**, which matches *every*
+group in this set uses a **placeholder location rule of `Post Type == Page`**, which matches _every_
 Page in the WordPress admin — this is intentional and matches the brief's own §26 guidance ("If the
 pages have not yet been created... use a safe structure that I can assign after importing... do not
 invent WordPress Page IDs"), but it means **all 17 groups will show on every Page's edit screen**
@@ -176,7 +176,7 @@ corrected, per the brief's no-rewrite rule:
    haben wir keine offenen Stellen zu besetzen" ("we currently have no open positions"). Both pieces
    of text are modeled in `group_jobs.json` (positions list + a `no_openings` toggle + fallback
    text) rather than guessing which is correct — the client must confirm the true current state.
-4. **Gastgewerbe (Hospitality) testimonial** — automated extraction returned the *same* testimonial
+4. **Gastgewerbe (Hospitality) testimonial** — automated extraction returned the _same_ testimonial
    text as the Healthcare page (Riya/Diako-Krankenhaus), which is almost certainly a fetch artifact
    given every other industry page has a distinct, on-topic testimonial. Rather than risk
    misattributing a nurse's quote to a hospitality-industry page, `group_hospitality.json`'s

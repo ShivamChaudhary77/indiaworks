@@ -1,0 +1,37 @@
+---
+import Section from '../ui/Section.astro';
+import Heading from '../typography/Heading.astro';
+import Text from '../typography/Text.astro';
+import type { IntroSectionContent } from '../../types/pages';
+
+interface Props {
+  content: IntroSectionContent;
+  /** @default 'surface' */
+  background?: 'default' | 'surface';
+}
+
+const { content, background = 'surface' } = Astro.props as Props;
+---
+
+<Section background={background} spacing="compact">
+  <div class="max-w-2xl">
+    <Heading as="h2">{content.heading}</Heading>
+    {
+      content.description && (
+        <Text variant="body" class="mt-4">
+          {content.description}
+        </Text>
+      )
+    }
+    {
+      content.link && (
+        <a
+          href={content.link.url}
+          class="mt-4 inline-block text-sm font-semibold text-brand-700 transition-colors hover:text-accent-600"
+        >
+          {content.link.label} →
+        </a>
+      )
+    }
+  </div>
+</Section>

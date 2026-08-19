@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/pages/PageHero.astro';
+import PersonGrid from '../../components/pages/PersonGrid.astro';
+import LocationList from '../../components/pages/LocationList.astro';
+import CTASection from '../../components/sections/CTASection.astro';
+import { getTeamLocationsPage } from '../../lib/wordpress/pages';
+import { batch3Pages, batch4Pages } from '../../config/pages';
+import { defaultSEO } from '../../lib/seo/normalize';
+import { graph, breadcrumbSchema } from '../../lib/seo/schema';
+import { siteConfig } from '../../config/site';
+
+const page = await getTeamLocationsPage();
+
+if (!page) {
+  return Astro.rewrite('/404');
+}
+
+const path = batch3Pages.teamStandorte.path;
+const breadcrumbs = [
+  { name: 'Home', url: siteConfig.url },
+  { name: 'Über uns', url: `${siteConfig.url}${batch4Pages.uberUns.path}` },
+  { name: page.hero.heading, url: `${siteConfig.url}${path}` },
+];
+
+const seo = defaultSEO(path, {
+  title: page.hero.heading,
+  description: page.hero.description || undefined,
+});
+const structuredData = graph(breadcrumbSchema(breadcrumbs));
+---
+
+<BaseLayout seo={seo} structuredData={structuredData}>
+  <PageHero content={page.hero} breadcrumbs={breadcrumbs} />
+  <PersonGrid content={page.founders} />
+  <PersonGrid content={page.team} background="surface" />
+  <PersonGrid content={page.advisoryBoard} />
+  <LocationList content={page.locations} />
+  {page.finalCta && <CTASection {...page.finalCta} />}
+</BaseLayout>

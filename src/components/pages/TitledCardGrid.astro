@@ -1,0 +1,77 @@
+---
+import Section from '../ui/Section.astro';
+import Heading from '../typography/Heading.astro';
+import Text from '../typography/Text.astro';
+import Card from '../ui/Card.astro';
+import Button from '../ui/Button.astro';
+import type { TitledCardListContent } from '../../types/pages';
+
+interface Props {
+  content: TitledCardListContent;
+  /** @default 'default' */
+  background?: 'default' | 'surface';
+  /**
+   * Renders a ringed step-number badge on each card (reusing
+   * ProcessStepsDetailed's number-badge language) for content that is a
+   * simple ordered sequence rather than an unordered set of items — e.g. the
+   * industry pages' 4-step "process" (title+description only, no sub-steps),
+   * which intentionally reuses this component instead of
+   * ProcessStepsDetailed per docs/phase-5b-batch-2.md §6. No connecting line
+   * is drawn: item count varies 1–4 and the grid's column count changes
+   * across breakpoints, so a fixed-position connector (safe on Prozess's
+   * fixed 6-item/3-column layout) would not reliably track the cards here.
+   * @default false
+   */
+  numbered?: boolean;
+}
+
+const { content, background = 'default', numbered = false } = Astro.props as Props;
+---
+
+<Section background={background}>
+  <div class="max-w-2xl">
+    {
+      content.eyebrow && (
+        <p class="text-sm font-bold tracking-wide text-accent-600 uppercase">{content.eyebrow}</p>
+      )
+    }
+    <Heading as="h2" class={content.eyebrow ? 'mt-2' : ''}>
+      {content.heading}
+    </Heading>
+    {
+      content.intro && (
+        <Text variant="lead" class="mt-4">
+          {content.intro}
+        </Text>
+      )
+    }
+  </div>
+  <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    {
+      content.items.map((item, index) => (
+        // Static top-accent bar, not composed with Card's own `hoverable` border-color
+        // hover (which sets all 4 border sides and would unpredictably fight a
+        // border-top-only hover override in Tailwind's generated stylesheet order —
+        // see the Audience section fix in docs/phase-6a-homepage-visual-design.md).
+        <Card hoverable class="h-full border-t-2 border-t-brand-200 p-6">
+          {numbered && (
+            <span class="mb-3 flex h-8 w-8 items-center justify-center rounded-full bg-brand-900 text-sm font-bold text-white ring-4 ring-white">
+              {index + 1}
+            </span>
+          )}
+          <h3 class="text-lg font-bold text-slate-900">{item.title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600">{item.description}</p>
+        </Card>
+      ))
+    }
+  </div>
+  {
+    content.cta && (
+      <div class="mt-8">
+        <Button href={content.cta.url} variant={content.cta.style}>
+          {content.cta.label}
+        </Button>
+      </div>
+    )
+  }
+</Section>

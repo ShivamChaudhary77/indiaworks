@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/pages/PageHero.astro';
+import TitledCardGrid from '../../components/pages/TitledCardGrid.astro';
+import IntroSection from '../../components/pages/IntroSection.astro';
+import TestimonialGrid from '../../components/pages/TestimonialGrid.astro';
+import CTASection from '../../components/sections/CTASection.astro';
+import { getSkilledWorkersPage } from '../../lib/wordpress/pages';
+import { batch1Pages } from '../../config/pages';
+import { defaultSEO } from '../../lib/seo/normalize';
+import { graph, breadcrumbSchema } from '../../lib/seo/schema';
+import { siteConfig } from '../../config/site';
+
+const page = await getSkilledWorkersPage();
+
+if (!page) {
+  return Astro.rewrite('/404');
+}
+
+const path = batch1Pages.fachkraefte.path;
+const breadcrumbs = [
+  { name: 'Home', url: siteConfig.url },
+  { name: 'Für Unternehmen', url: `${siteConfig.url}${batch1Pages.fuerUnternehmen.path}` },
+  { name: page.hero.heading, url: `${siteConfig.url}${path}` },
+];
+
+const seo = defaultSEO(path, {
+  title: page.hero.heading,
+  description: page.hero.description || undefined,
+});
+const structuredData = graph(breadcrumbSchema(breadcrumbs));
+---
+
+<BaseLayout seo={seo} structuredData={structuredData}>
+  <PageHero content={page.hero} breadcrumbs={breadcrumbs} />
+  <TitledCardGrid content={page.whyIndia} />
+  {page.sectors.heading && <IntroSection content={page.sectors} />}
+  {
+    page.testimonial && (
+      <TestimonialGrid testimonials={[page.testimonial]} background="default" spacing="compact" />
+    )
+  }
+  {page.finalCta && <CTASection {...page.finalCta} />}
+</BaseLayout>

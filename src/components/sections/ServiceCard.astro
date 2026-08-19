@@ -10,20 +10,20 @@ interface Props {
 const { service } = Astro.props as Props;
 ---
 
-<Card class="h-full p-6">
+<Card hoverable class="flex h-full flex-col p-7">
   <span
-    class="flex h-11 w-11 items-center justify-center rounded-md bg-brand-50 text-brand-700"
+    class="flex h-12 w-12 items-center justify-center rounded-full bg-brand-50 text-brand-700"
     aria-hidden="true"
   >
     <Icon name={service.icon} class="h-6 w-6" />
   </span>
-  <h3 class="mt-4 text-lg font-semibold text-slate-900">{service.title}</h3>
-  <p class="mt-2 text-sm leading-relaxed text-slate-600">{service.description}</p>
+  <h3 class="mt-5 text-lg font-bold text-slate-900">{service.title}</h3>
+  <p class="mt-2 flex-1 text-sm leading-relaxed text-slate-600">{service.description}</p>
   {
     service.cta && (
       <a
         href={service.cta.url}
-        class="mt-4 inline-block text-sm font-medium text-brand-700 hover:text-brand-900"
+        class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-700 transition-colors hover:text-accent-600"
       >
         {service.cta.label} →
       </a>

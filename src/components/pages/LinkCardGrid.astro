@@ -1,0 +1,70 @@
+---
+import Section from '../ui/Section.astro';
+import Heading from '../typography/Heading.astro';
+import Text from '../typography/Text.astro';
+import Card from '../ui/Card.astro';
+import Icon from '../ui/Icon.astro';
+import type { LinkCardGridContent } from '../../types/pages';
+
+interface Props {
+  content: LinkCardGridContent;
+  /**
+   * 'feature' renders a stronger navigation-hub treatment (tinted surface,
+   * larger title, orange accent marker, accent-colored link) for cases where
+   * the cards ARE the primary navigation (e.g. Branchen's industry hub),
+   * distinct from the plain informational-link treatment used elsewhere
+   * (e.g. Für Unternehmen's Solutions grid). @default 'default'
+   */
+  variant?: 'default' | 'feature';
+}
+
+const { content, variant = 'default' } = Astro.props as Props;
+const isFeature = variant === 'feature';
+---
+
+<Section>
+  <div class="max-w-2xl">
+    {
+      content.heading1 && (
+        <Text variant="caption" class="text-brand-700">
+          {content.heading1}
+        </Text>
+      )
+    }
+    <Heading as="h2" class:list={content.heading1 ? 'mt-2' : ''}>
+      {content.heading2}
+    </Heading>
+  </div>
+  <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+    {
+      content.items.map((item) => (
+        <Card
+          href={item.link.url}
+          hoverable
+          tint={isFeature}
+          class:list={['group h-full', isFeature ? 'p-7' : 'p-6']}
+        >
+          {isFeature && (
+            <span class="mb-3 block h-1 w-8 rounded-full bg-accent-500" aria-hidden="true" />
+          )}
+          <h3 class:list={['font-bold text-slate-900', isFeature ? 'text-xl' : 'text-lg']}>
+            {item.title}
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600">{item.description}</p>
+          <span
+            class:list={[
+              'mt-4 inline-flex items-center gap-1 text-sm font-semibold transition-colors',
+              isFeature ? 'text-accent-600' : 'text-brand-700 group-hover:text-accent-600',
+            ]}
+          >
+            {item.link.label}
+            <Icon
+              name="arrow-right"
+              class="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
+            />
+          </span>
+        </Card>
+      ))
+    }
+  </div>
+</Section>

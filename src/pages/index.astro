@@ -1,13 +1,19 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/sections/Hero.astro';
+import CertificationStrip from '../components/sections/CertificationStrip.astro';
+import StatsSection from '../components/sections/StatsSection.astro';
 import TrustBar from '../components/sections/TrustBar.astro';
 import ServiceGrid from '../components/sections/ServiceGrid.astro';
+import PartnerSpotlight from '../components/sections/PartnerSpotlight.astro';
 import AudienceSection from '../components/sections/AudienceSection.astro';
 import ProcessSteps from '../components/sections/ProcessSteps.astro';
+import PressMentions from '../components/sections/PressMentions.astro';
 import FeaturedContent from '../components/sections/FeaturedContent.astro';
 import FAQPreview from '../components/sections/FAQPreview.astro';
 import CTASection from '../components/sections/CTASection.astro';
+import TitledCardGrid from '../components/pages/TitledCardGrid.astro';
+import TestimonialGrid from '../components/pages/TestimonialGrid.astro';
 import { content } from '../lib/content';
 import { getHomepage } from '../lib/wordpress/homepage';
 import { mockHomepage } from '../data/homepage/mockHomepage';
@@ -40,14 +46,20 @@ const structuredData = graph(organizationSchema(), websiteSchema());
 
 <BaseLayout seo={seo} structuredData={structuredData}>
   <Hero content={homepage.hero} />
+  {homepage.certificationStrip && <CertificationStrip content={homepage.certificationStrip} />}
+  <StatsSection items={homepage.stats} />
   <TrustBar items={homepage.trustBar} />
   <ServiceGrid
     heading={homepage.services.heading}
     description={homepage.services.description ?? undefined}
     items={homepage.services.items}
   />
+  {homepage.partnerSpotlight && <PartnerSpotlight content={homepage.partnerSpotlight} />}
+  {homepage.whyUs && <TitledCardGrid content={homepage.whyUs} />}
   <AudienceSection heading={homepage.audience.heading} items={homepage.audience.items} />
   <ProcessSteps heading={homepage.process.heading} steps={homepage.process.steps} />
+  {homepage.testimonial && <TestimonialGrid testimonials={[homepage.testimonial]} />}
+  {homepage.pressMentions && <PressMentions content={homepage.pressMentions} />}
   <FeaturedContent heading={homepage.featuredContentHeading} posts={latestPosts} />
   <FAQPreview faqs={faqs.slice(0, 4)} />
   <CTASection

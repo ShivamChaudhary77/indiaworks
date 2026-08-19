@@ -2,15 +2,27 @@
 import { siteConfig } from '../../config/site';
 
 interface Props {
+  /** @default 'default' */
+  variant?: 'default' | 'inverted';
   class?: string;
 }
 
-const { class: className } = Astro.props as Props;
+const { variant = 'default', class: className } = Astro.props as Props;
 ---
 
-<a href="/" class:list={['inline-flex items-center gap-2 font-semibold text-brand-950', className]}>
+<a
+  href="/"
+  class:list={[
+    'inline-flex items-center gap-2 font-semibold',
+    variant === 'inverted' ? 'text-white' : 'text-brand-950',
+    className,
+  ]}
+>
   <span
-    class="flex h-8 w-8 items-center justify-center rounded-md bg-brand-900 text-sm font-bold text-white"
+    class:list={[
+      'flex h-8 w-8 items-center justify-center rounded-md text-sm font-bold',
+      variant === 'inverted' ? 'bg-white text-brand-900' : 'bg-brand-900 text-white',
+    ]}
     aria-hidden="true"
   >
     IW

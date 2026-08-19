@@ -1,0 +1,82 @@
+---
+import Section from '../ui/Section.astro';
+import Heading from '../typography/Heading.astro';
+import Text from '../typography/Text.astro';
+import Button from '../ui/Button.astro';
+
+interface Props {
+  title: string;
+  subtitle?: string | null;
+  /** Skip the own <Section> wrapper — for composing inside a parent-owned layout. @default false */
+  bare?: boolean;
+}
+
+const { title, subtitle, bare = false } = Astro.props as Props;
+
+const Wrapper = bare ? Fragment : Section;
+
+const fieldClass =
+  'w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:border-brand-500 focus:outline-2 focus:outline-offset-1 focus:outline-brand-500';
+const labelClass = 'text-sm font-medium text-slate-700';
+---
+
+<Wrapper>
+  <Heading as="h2">{title}</Heading>
+  {
+    subtitle && (
+      <Text variant="lead" class="mt-3">
+        {subtitle}
+      </Text>
+    )
+  }
+  <form data-contact-form-shell class="mt-8 max-w-xl space-y-5">
+    <div class="grid gap-5 sm:grid-cols-2">
+      <div class="space-y-1.5">
+        <label for="contact-name" class={labelClass}> Name </label>
+        <input type="text" id="contact-name" name="name" autocomplete="name" class={fieldClass} />
+      </div>
+      <div class="space-y-1.5">
+        <label for="contact-email" class={labelClass}> E-Mail </label>
+        <input
+          type="email"
+          id="contact-email"
+          name="email"
+          autocomplete="email"
+          class={fieldClass}
+        />
+      </div>
+    </div>
+    <div class="space-y-1.5">
+      <label for="contact-company" class={labelClass}>
+        Unternehmen <span class="font-normal text-slate-400">(optional)</span>
+      </label>
+      <input
+        type="text"
+        id="contact-company"
+        name="company"
+        autocomplete="organization"
+        class={fieldClass}
+      />
+    </div>
+    <div class="space-y-1.5">
+      <label for="contact-message" class={labelClass}> Nachricht </label>
+      <textarea id="contact-message" name="message" rows="5" class={fieldClass}></textarea>
+    </div>
+    <div class="flex flex-wrap items-center gap-4 pt-1">
+      <Button type="submit">Nachricht senden</Button>
+      <Text variant="small" class="text-slate-500">
+        Formularversand befindet sich aktuell in Entwicklung.
+      </Text>
+    </div>
+  </form>
+</Wrapper>
+
+<script>
+  // Structural placeholder only (Phase 6D — visual design, no backend).
+  // Prevents the browser's default GET-submit behavior, which would
+  // otherwise reload the page with form values appended to the URL and look
+  // like something happened when nothing was actually sent.
+  document.querySelectorAll<HTMLFormElement>('[data-contact-form-shell]').forEach((form) => {
+    form.addEventListener('submit', (event) => event.preventDefault());
+  });
+</script>

@@ -1,0 +1,57 @@
+---
+import Section from '../ui/Section.astro';
+import Heading from '../typography/Heading.astro';
+import Text from '../typography/Text.astro';
+import Button from '../ui/Button.astro';
+import Breadcrumbs from '../navigation/Breadcrumbs.astro';
+import type { PageHeroContent } from '../../types/pages';
+import type { BreadcrumbItem } from '../../lib/seo/schema';
+
+interface Props {
+  content: PageHeroContent;
+  breadcrumbs?: BreadcrumbItem[];
+}
+
+const { content, breadcrumbs } = Astro.props as Props;
+---
+
+<Section
+  background="surface"
+  spacing="none"
+  class="relative overflow-hidden py-12 sm:py-16 lg:py-20"
+>
+  <div
+    class="pointer-events-none absolute -top-16 right-0 -z-10 h-80 w-80 rounded-full bg-brand-100/50 blur-3xl"
+    aria-hidden="true"
+  >
+  </div>
+  {breadcrumbs && breadcrumbs.length > 0 && <Breadcrumbs items={breadcrumbs} />}
+  <div class:list={['max-w-2xl', breadcrumbs && breadcrumbs.length > 0 ? 'mt-6' : '']}>
+    <Heading as="h1" size="h2">
+      {content.heading}
+    </Heading>
+    {
+      content.subheading && (
+        <Text variant="lead" class="mt-3 text-slate-500">
+          {content.subheading}
+        </Text>
+      )
+    }
+    {
+      content.description && (
+        <Text variant="body" class="mt-4">
+          {content.description}
+        </Text>
+      )
+    }
+    {
+      content.cta && (
+        <div class="mt-8">
+          <Button href={content.cta.url} variant={content.cta.style} size="lg">
+            {content.cta.label}
+          </Button>
+        </div>
+      )
+    }
+  </div>
+</Section>
